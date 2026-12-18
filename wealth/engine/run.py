@@ -244,19 +244,29 @@ def run_backtest(market: str, years: int, data=None, end=None, state_dir: Path |
         if pd.notna(prices.close.at[d, bench]):
             led.record_nav(d, float(prices.close.at[d, bench]))
     led.save()
-    stats = performance(pd.DataFrame(led.nav), led)
+    nav = pd.DataFrame(led.nav)
+    # measure from the first day the strategy could invest: before that the data was too short
+    invested = nav[nav["n_positions"].astype(int) > 0]
+    first = invested["date"].iloc[0] if len(invested) else None
+    stats = performance(nav[nav["date"] >= first].reset_index(drop=True) if first else nav, led)
+    stats["invested_from"] = first
+    stats["years_invested"] = round((pd.Timestamp(nav["date"].iloc[-1]) - pd.Timestamp(first)).days / 365.25, 1) if first else 0
     stats.update({"market": market, "years": years, "start": days[0].strftime("%Y-%m-%d"),
                   "end": days[-1].strftime("%Y-%m-%d"), "reviews": len(summaries),
                   "reviews_that_traded": sum(1 for s in summaries if s["orders"]),
                   "universe_size": len(uni), "benchmark": policy["benchmark_name"],
-                  "caveats": caveats(market)})
+                  "caveats": caveats(market, first, days[0].strftime("%Y-%m-%d"))})
     _write_json(out / "summary.json", stats)
     _write_json(out / "reviews.json", summaries)
     return stats
 
 
-def caveats(market: str) -> list[str]:
-    c = ["Survivorship bias: the universe is today's index list, so companies that fell out of it are missing.",
+def caveats(market: str, first=None, start=None) -> list[str]:
+    c = []
+    if first and start and first > start:
+        c.append(f"Returns are measured from {first}, the first day any company had a long enough record to "
+                 f"pass the data step; before that the portfolio was in cash.")
+    c += ["Survivorship bias: the universe is today's index list, so companies that fell out of it are missing.",
          "Fills at the close with a flat cost per side; no taxes modelled.",
          "The analyst is the deterministic template in the backtest (no hindsight from a language model)."]
     if market == "india":

@@ -287,12 +287,23 @@ def render(market: str):
         if not s:
             st.info("No backtest yet. Run it from GitHub: Actions → Wealth run → Run workflow → backtest.")
         else:
+            inv = s.get("invested_from")
             st.caption(f"{s['start']} to {s['end']} · {s['reviews']} quarterly reviews, {s['reviews_that_traded']} "
-                       f"traded · {s['universe_size']} companies in today's list")
+                       f"traded · {s['universe_size']} companies in today's list"
+                       + (f" · measured from {inv} ({s.get('years_invested')} years invested)" if inv else ""))
+            if inv and s.get("years_invested", 0) < 2:
+                st.markdown(f'<div class="note">Only {s.get("years_invested")} years invested: too short to judge the '
+                            f'strategy. Longer histories (SEC filings, Screener.in exports) fix this.</div>',
+                            unsafe_allow_html=True)
             stats_row(s, bench_name)
             st.write("")
             if not bt["nav"].empty:
-                st.altair_chart(index_chart(bt["nav"], bench_name), width="stretch")
+                nv = bt["nav"]
+                if inv:
+                    nv = nv[nv["date"] >= inv].copy()
+                    for c in ("fund_index", "bench_index"):
+                        nv[c] = 100 * nv[c] / nv[c].iloc[0]
+                st.altair_chart(index_chart(nv, bench_name), width="stretch")
             st.markdown("**Read with care**")
             for c in s.get("caveats", []):
                 st.markdown(f"- {c}")

@@ -1,0 +1,4084 @@
+{
+  "date": "2026-12-16",
+  "initial": true,
+  "holdings": [],
+  "candidates": [
+    {
+      "ticker": "HINDZINC.NS",
+      "sector": "Metals & Mining",
+      "score": 0.8234,
+      "pe": 10.8011,
+      "pe_52w_avg": 19.0927,
+      "pe_5y_median": 18.8816,
+      "forward_pe": 10.57,
+      "eps_revision_90d": 0.239
+    },
+    {
+      "ticker": "HINDUNILVR.NS",
+      "sector": "Fast Moving Consumer Goods",
+      "score": 0.7205,
+      "pe": 33.9367,
+      "pe_52w_avg": 40.0777,
+      "pe_5y_median": 54.3256,
+      "forward_pe": 40.62,
+      "eps_revision_90d": -0.0009
+    },
+    {
+      "ticker": "HEROMOTOCO.NS",
+      "sector": "Automobile and Auto Components",
+      "score": 0.6901,
+      "pe": 17.5989,
+      "pe_52w_avg": 21.3721,
+      "pe_5y_median": 23.2827,
+      "forward_pe": 16.29,
+      "eps_revision_90d": 0.0012
+    },
+    {
+      "ticker": "LICI.NS",
+      "sector": "Financial Services",
+      "score": 0.6684,
+      "pe": 8.4335,
+      "pe_52w_avg": 9.8261,
+      "pe_5y_median": 11.7493,
+      "forward_pe": 7.04,
+      "eps_revision_90d": 0.029
+    },
+    {
+      "ticker": "NAUKRI.NS",
+      "sector": "Consumer Services",
+      "score": 0.6234,
+      "pe": 46.4851,
+      "pe_52w_avg": 60.7508,
+      "pe_5y_median": 92.8388,
+      "forward_pe": 53.51,
+      "eps_revision_90d": 0.0069
+    },
+    {
+      "ticker": "DABUR.NS",
+      "sector": "Fast Moving Consumer Goods",
+      "score": 0.6012,
+      "pe": 35.2766,
+      "pe_52w_avg": 41.7579,
+      "pe_5y_median": 51.6935,
+      "forward_pe": 30.07,
+      "eps_revision_90d": 0.0019
+    },
+    {
+      "ticker": "BRITANNIA.NS",
+      "sector": "Fast Moving Consumer Goods",
+      "score": 0.5994,
+      "pe": 44.5116,
+      "pe_52w_avg": 54.8222,
+      "pe_5y_median": 55.0563,
+      "forward_pe": 38.17,
+      "eps_revision_90d": -0.0149
+    },
+    {
+      "ticker": "GODREJCP.NS",
+      "sector": "Fast Moving Consumer Goods",
+      "score": 0.5991,
+      "pe": 46.896,
+      "pe_52w_avg": 55.9514,
+      "pe_5y_median": 62.54,
+      "forward_pe": 33.95,
+      "eps_revision_90d": -0.0302
+    },
+    {
+      "ticker": "TCS.NS",
+      "sector": "Information Technology",
+      "score": 0.5918,
+      "pe": 17.9595,
+      "pe_52w_avg": 18.3302,
+      "pe_5y_median": 28.1596,
+      "forward_pe": 15.54,
+      "eps_revision_90d": -0.0079
+    },
+    {
+      "ticker": "ONGC.NS",
+      "sector": "Oil Gas & Consumable Fuels",
+      "score": 0.5918,
+      "pe": 5.4541,
+      "pe_52w_avg": 7.939,
+      "pe_5y_median": 7.3561,
+      "forward_pe": 5.21,
+      "eps_revision_90d": 0.0632
+    },
+    {
+      "ticker": "WIPRO.NS",
+      "sector": "Information Technology",
+      "score": 0.562,
+      "pe": 14.8209,
+      "pe_52w_avg": 15.7674,
+      "pe_5y_median": 20.4159,
+      "forward_pe": 13.59,
+      "eps_revision_90d": -0.0087
+    },
+    {
+      "ticker": "IRFC.NS",
+      "sector": "Financial Services",
+      "score": 0.5222,
+      "pe": 13.6436,
+      "pe_52w_avg": 18.2504,
+      "pe_5y_median": 24.5132,
+      "forward_pe": 10.6,
+      "eps_revision_90d": 0.0
+    },
+    {
+      "ticker": "CANBK.NS",
+      "sector": "Financial Services",
+      "score": 0.505,
+      "pe": 5.6079,
+      "pe_52w_avg": 6.5083,
+      "pe_5y_median": 6.1547,
+      "forward_pe": 5.24,
+      "eps_revision_90d": null
+    },
+    {
+      "ticker": "ASIANPAINT.NS",
+      "sector": "Consumer Durables",
+      "score": 0.4632,
+      "pe": 51.195,
+      "pe_52w_avg": 58.9632,
+      "pe_5y_median": 61.4379,
+      "forward_pe": 42.33,
+      "eps_revision_90d": -0.0139
+    },
+    {
+      "ticker": "UNITDSPR.NS",
+      "sector": "Fast Moving Consumer Goods",
+      "score": 0.4228,
+      "pe": 54.556,
+      "pe_52w_avg": 56.6585,
+      "pe_5y_median": 64.1974,
+      "forward_pe": 46.99,
+      "eps_revision_90d": -0.03
+    },
+    {
+      "ticker": "BPCL.NS",
+      "sector": "Oil Gas & Consumable Fuels",
+      "score": 0.4,
+      "pe": 8.0327,
+      "pe_52w_avg": 8.4998,
+      "pe_5y_median": 10.0176,
+      "forward_pe": 7.14,
+      "eps_revision_90d": -0.3743
+    },
+    {
+      "ticker": "BAJAJHLDNG.NS",
+      "sector": "Financial Services",
+      "score": 0.3123,
+      "pe": 14.0569,
+      "pe_52w_avg": 15.3619,
+      "pe_5y_median": 17.1609,
+      "forward_pe": null,
+      "eps_revision_90d": null
+    },
+    {
+      "ticker": "SHRIRAMFIN.NS",
+      "sector": "Financial Services",
+      "score": 0.3111,
+      "pe": 14.7983,
+      "pe_52w_avg": 18.5808,
+      "pe_5y_median": 15.213,
+      "forward_pe": 12.34,
+      "eps_revision_90d": 0.0575
+    },
+    {
+      "ticker": "SBIN.NS",
+      "sector": "Financial Services",
+      "score": 0.2497,
+      "pe": 10.9637,
+      "pe_52w_avg": 11.5564,
+      "pe_5y_median": 10.6658,
+      "forward_pe": 10.17,
+      "eps_revision_90d": null
+    }
+  ],
+  "skipped": [
+    {
+      "ticker": "UNITDSPR.NS",
+      "why": "sector cap (Fast Moving Consumer Goods)"
+    },
+    {
+      "ticker": "BPCL.NS",
+      "why": "analysts cut this year's EPS estimate -37% in 90 days (Yahoo Finance): likely a value trap"
+    }
+  ],
+  "orders": [
+    {
+      "ticker": "HINDZINC.NS",
+      "action": "BUY",
+      "value": 653333.3333333333,
+      "kind": "discretionary",
+      "reason": "fills an empty slot",
+      "filled": true
+    },
+    {
+      "ticker": "HINDUNILVR.NS",
+      "action": "BUY",
+      "value": 653333.3333333333,
+      "kind": "discretionary",
+      "reason": "fills an empty slot",
+      "filled": true
+    },
+    {
+      "ticker": "HEROMOTOCO.NS",
+      "action": "BUY",
+      "value": 653333.3333333333,
+      "kind": "discretionary",
+      "reason": "fills an empty slot",
+      "filled": true
+    },
+    {
+      "ticker": "LICI.NS",
+      "action": "BUY",
+      "value": 653333.3333333333,
+      "kind": "discretionary",
+      "reason": "fills an empty slot",
+      "filled": true
+    },
+    {
+      "ticker": "NAUKRI.NS",
+      "action": "BUY",
+      "value": 653333.3333333333,
+      "kind": "discretionary",
+      "reason": "fills an empty slot",
+      "filled": true
+    },
+    {
+      "ticker": "DABUR.NS",
+      "action": "BUY",
+      "value": 653333.3333333333,
+      "kind": "discretionary",
+      "reason": "fills an empty slot",
+      "filled": true
+    },
+    {
+      "ticker": "BRITANNIA.NS",
+      "action": "BUY",
+      "value": 653333.3333333333,
+      "kind": "discretionary",
+      "reason": "fills an empty slot",
+      "filled": true
+    },
+    {
+      "ticker": "GODREJCP.NS",
+      "action": "BUY",
+      "value": 653333.3333333333,
+      "kind": "discretionary",
+      "reason": "fills an empty slot",
+      "filled": true
+    },
+    {
+      "ticker": "TCS.NS",
+      "action": "BUY",
+      "value": 653333.3333333333,
+      "kind": "discretionary",
+      "reason": "fills an empty slot",
+      "filled": true
+    },
+    {
+      "ticker": "ONGC.NS",
+      "action": "BUY",
+      "value": 653333.3333333333,
+      "kind": "discretionary",
+      "reason": "fills an empty slot",
+      "filled": true
+    },
+    {
+      "ticker": "WIPRO.NS",
+      "action": "BUY",
+      "value": 653333.3333333333,
+      "kind": "discretionary",
+      "reason": "fills an empty slot",
+      "filled": true
+    },
+    {
+      "ticker": "IRFC.NS",
+      "action": "BUY",
+      "value": 653333.3333333333,
+      "kind": "discretionary",
+      "reason": "fills an empty slot",
+      "filled": true
+    },
+    {
+      "ticker": "CANBK.NS",
+      "action": "BUY",
+      "value": 653333.3333333333,
+      "kind": "discretionary",
+      "reason": "fills an empty slot",
+      "filled": true
+    },
+    {
+      "ticker": "ASIANPAINT.NS",
+      "action": "BUY",
+      "value": 653333.3333333333,
+      "kind": "discretionary",
+      "reason": "fills an empty slot",
+      "filled": true
+    },
+    {
+      "ticker": "BAJAJHLDNG.NS",
+      "action": "BUY",
+      "value": 653333.3333333333,
+      "kind": "discretionary",
+      "reason": "fills an empty slot",
+      "filled": true
+    }
+  ],
+  "memos": {
+    "HINDZINC.NS": {
+      "why_discounted": "HINDZINC.NS trades at 10.8x trailing earnings against a 52-week average of 19.1x and a 5-year median of 18.9x. Analysts' estimates put it at 10.6x forward earnings, with this year's estimate revised +24% over 90 days. The numbers cannot say why; the usual causes are a sector-wide de-rating or worries about the next few quarters.",
+      "thesis": "Earnings are backed by cash (free cash flow covering 98% of profit) and the balance sheet passed, so a temporary discount on a durable business is the bet.",
+      "falsifier": "Trailing EPS falls for four quarters in a row, or cash conversion drops below 70%, or the P/E stays below its 5-year median while earnings shrink.",
+      "key_risk": "A value trap: the multiple is low because the business is permanently weaker.",
+      "data_points": [
+        {
+          "column": "pe",
+          "value": 10.8011
+        },
+        {
+          "column": "pe_52w_avg",
+          "value": 19.0927
+        },
+        {
+          "column": "pe_5y_median",
+          "value": 18.8816
+        },
+        {
+          "column": "fcf_conversion",
+          "value": 0.9819
+        }
+      ],
+      "written_by": "template",
+      "challenges": []
+    },
+    "HINDUNILVR.NS": {
+      "why_discounted": "HINDUNILVR.NS trades at 33.9x trailing earnings against a 52-week average of 40.1x and a 5-year median of 54.3x. Analysts' estimates put it at 40.6x forward earnings, with this year's estimate revised -0% over 90 days. The numbers cannot say why; the usual causes are a sector-wide de-rating or worries about the next few quarters.",
+      "thesis": "Earnings are backed by cash (free cash flow covering 95% of profit) and the balance sheet passed, so a temporary discount on a durable business is the bet.",
+      "falsifier": "Trailing EPS falls for four quarters in a row, or cash conversion drops below 70%, or the P/E stays below its 5-year median while earnings shrink.",
+      "key_risk": "A value trap: the multiple is low because the business is permanently weaker.",
+      "data_points": [
+        {
+          "column": "pe",
+          "value": 33.9367
+        },
+        {
+          "column": "pe_52w_avg",
+          "value": 40.0777
+        },
+        {
+          "column": "pe_5y_median",
+          "value": 54.3256
+        },
+        {
+          "column": "fcf_conversion",
+          "value": 0.952
+        }
+      ],
+      "written_by": "template",
+      "challenges": [
+        {
+          "issue": "analysts trimmed this year's EPS estimate -0% in 90 days",
+          "action": "note"
+        }
+      ]
+    },
+    "HEROMOTOCO.NS": {
+      "why_discounted": "HEROMOTOCO.NS trades at 17.6x trailing earnings against a 52-week average of 21.4x and a 5-year median of 23.3x. Analysts' estimates put it at 16.3x forward earnings, with this year's estimate revised +0% over 90 days. The numbers cannot say why; the usual causes are a sector-wide de-rating or worries about the next few quarters.",
+      "thesis": "Earnings are backed by cash (free cash flow covering 107% of profit) and the balance sheet passed, so a temporary discount on a durable business is the bet.",
+      "falsifier": "Trailing EPS falls for four quarters in a row, or cash conversion drops below 70%, or the P/E stays below its 5-year median while earnings shrink.",
+      "key_risk": "A value trap: the multiple is low because the business is permanently weaker.",
+      "data_points": [
+        {
+          "column": "pe",
+          "value": 17.5989
+        },
+        {
+          "column": "pe_52w_avg",
+          "value": 21.3721
+        },
+        {
+          "column": "pe_5y_median",
+          "value": 23.2827
+        },
+        {
+          "column": "fcf_conversion",
+          "value": 1.0668
+        }
+      ],
+      "written_by": "template",
+      "challenges": []
+    },
+    "LICI.NS": {
+      "why_discounted": "LICI.NS trades at 8.4x trailing earnings against a 52-week average of 9.8x and a 5-year median of 11.7x. Analysts' estimates put it at 7.0x forward earnings, with this year's estimate revised +3% over 90 days. The numbers cannot say why; the usual causes are a sector-wide de-rating or worries about the next few quarters.",
+      "thesis": "Earnings are backed by cash (a 33% return on equity) and the balance sheet passed, so a temporary discount on a durable business is the bet.",
+      "falsifier": "Trailing EPS falls for four quarters in a row, or cash conversion drops below 70%, or the P/E stays below its 5-year median while earnings shrink.",
+      "key_risk": "A value trap: the multiple is low because the business is permanently weaker.",
+      "data_points": [
+        {
+          "column": "pe",
+          "value": 8.4335
+        },
+        {
+          "column": "pe_52w_avg",
+          "value": 9.8261
+        },
+        {
+          "column": "pe_5y_median",
+          "value": 11.7493
+        },
+        {
+          "column": "roe",
+          "value": 0.3273
+        }
+      ],
+      "written_by": "template",
+      "challenges": []
+    },
+    "NAUKRI.NS": {
+      "why_discounted": "NAUKRI.NS trades at 46.5x trailing earnings against a 52-week average of 60.8x and a 5-year median of 92.8x. Analysts' estimates put it at 53.5x forward earnings, with this year's estimate revised +1% over 90 days. The numbers cannot say why; the usual causes are a sector-wide de-rating or worries about the next few quarters.",
+      "thesis": "Earnings are backed by cash (free cash flow covering 83% of profit) and the balance sheet passed, so a temporary discount on a durable business is the bet.",
+      "falsifier": "Trailing EPS falls for four quarters in a row, or cash conversion drops below 70%, or the P/E stays below its 5-year median while earnings shrink.",
+      "key_risk": "A value trap: the multiple is low because the business is permanently weaker.",
+      "data_points": [
+        {
+          "column": "pe",
+          "value": 46.4851
+        },
+        {
+          "column": "pe_52w_avg",
+          "value": 60.7508
+        },
+        {
+          "column": "pe_5y_median",
+          "value": 92.8388
+        },
+        {
+          "column": "fcf_conversion",
+          "value": 0.8258
+        }
+      ],
+      "written_by": "template",
+      "challenges": []
+    },
+    "DABUR.NS": {
+      "why_discounted": "DABUR.NS trades at 35.3x trailing earnings against a 52-week average of 41.8x and a 5-year median of 51.7x. Analysts' estimates put it at 30.1x forward earnings, with this year's estimate revised +0% over 90 days. The numbers cannot say why; the usual causes are a sector-wide de-rating or worries about the next few quarters.",
+      "thesis": "Earnings are backed by cash (free cash flow covering 91% of profit) and the balance sheet passed, so a temporary discount on a durable business is the bet.",
+      "falsifier": "Trailing EPS falls for four quarters in a row, or cash conversion drops below 70%, or the P/E stays below its 5-year median while earnings shrink.",
+      "key_risk": "A value trap: the multiple is low because the business is permanently weaker.",
+      "data_points": [
+        {
+          "column": "pe",
+          "value": 35.2766
+        },
+        {
+          "column": "pe_52w_avg",
+          "value": 41.7579
+        },
+        {
+          "column": "pe_5y_median",
+          "value": 51.6935
+        },
+        {
+          "column": "fcf_conversion",
+          "value": 0.9128
+        }
+      ],
+      "written_by": "template",
+      "challenges": []
+    },
+    "BRITANNIA.NS": {
+      "why_discounted": "BRITANNIA.NS trades at 44.5x trailing earnings against a 52-week average of 54.8x and a 5-year median of 55.1x. Analysts' estimates put it at 38.2x forward earnings, with this year's estimate revised -1% over 90 days. The numbers cannot say why; the usual causes are a sector-wide de-rating or worries about the next few quarters.",
+      "thesis": "Earnings are backed by cash (free cash flow covering 95% of profit) and the balance sheet passed, so a temporary discount on a durable business is the bet.",
+      "falsifier": "Trailing EPS falls for four quarters in a row, or cash conversion drops below 70%, or the P/E stays below its 5-year median while earnings shrink.",
+      "key_risk": "A value trap: the multiple is low because the business is permanently weaker.",
+      "data_points": [
+        {
+          "column": "pe",
+          "value": 44.5116
+        },
+        {
+          "column": "pe_52w_avg",
+          "value": 54.8222
+        },
+        {
+          "column": "pe_5y_median",
+          "value": 55.0563
+        },
+        {
+          "column": "fcf_conversion",
+          "value": 0.9547
+        }
+      ],
+      "written_by": "template",
+      "challenges": [
+        {
+          "issue": "analysts trimmed this year's EPS estimate -1% in 90 days",
+          "action": "note"
+        }
+      ]
+    },
+    "GODREJCP.NS": {
+      "why_discounted": "GODREJCP.NS trades at 46.9x trailing earnings against a 52-week average of 56.0x and a 5-year median of 62.5x. Analysts' estimates put it at 34.0x forward earnings, with this year's estimate revised -3% over 90 days. The numbers cannot say why; the usual causes are a sector-wide de-rating or worries about the next few quarters.",
+      "thesis": "Earnings are backed by cash (free cash flow covering 179% of profit) and the balance sheet passed, so a temporary discount on a durable business is the bet.",
+      "falsifier": "Trailing EPS falls for four quarters in a row, or cash conversion drops below 70%, or the P/E stays below its 5-year median while earnings shrink.",
+      "key_risk": "A value trap: the multiple is low because the business is permanently weaker.",
+      "data_points": [
+        {
+          "column": "pe",
+          "value": 46.896
+        },
+        {
+          "column": "pe_52w_avg",
+          "value": 55.9514
+        },
+        {
+          "column": "pe_5y_median",
+          "value": 62.54
+        },
+        {
+          "column": "fcf_conversion",
+          "value": 1.7947
+        }
+      ],
+      "written_by": "template",
+      "challenges": [
+        {
+          "issue": "analysts trimmed this year's EPS estimate -3% in 90 days",
+          "action": "note"
+        }
+      ]
+    },
+    "TCS.NS": {
+      "why_discounted": "TCS.NS trades at 18.0x trailing earnings against a 52-week average of 18.3x and a 5-year median of 28.2x. Analysts' estimates put it at 15.5x forward earnings, with this year's estimate revised -1% over 90 days. The numbers cannot say why; the usual causes are a sector-wide de-rating or worries about the next few quarters.",
+      "thesis": "Earnings are backed by cash (free cash flow covering 94% of profit) and the balance sheet passed, so a temporary discount on a durable business is the bet.",
+      "falsifier": "Trailing EPS falls for four quarters in a row, or cash conversion drops below 70%, or the P/E stays below its 5-year median while earnings shrink.",
+      "key_risk": "A value trap: the multiple is low because the business is permanently weaker.",
+      "data_points": [
+        {
+          "column": "pe",
+          "value": 17.9595
+        },
+        {
+          "column": "pe_52w_avg",
+          "value": 18.3302
+        },
+        {
+          "column": "pe_5y_median",
+          "value": 28.1596
+        },
+        {
+          "column": "fcf_conversion",
+          "value": 0.9367
+        }
+      ],
+      "written_by": "template",
+      "challenges": [
+        {
+          "issue": "analysts trimmed this year's EPS estimate -1% in 90 days",
+          "action": "note"
+        }
+      ]
+    },
+    "ONGC.NS": {
+      "why_discounted": "ONGC.NS trades at 5.5x trailing earnings against a 52-week average of 7.9x and a 5-year median of 7.4x. Analysts' estimates put it at 5.2x forward earnings, with this year's estimate revised +6% over 90 days. The numbers cannot say why; the usual causes are a sector-wide de-rating or worries about the next few quarters.",
+      "thesis": "Earnings are backed by cash (free cash flow covering 111% of profit) and the balance sheet passed, so a temporary discount on a durable business is the bet.",
+      "falsifier": "Trailing EPS falls for four quarters in a row, or cash conversion drops below 70%, or the P/E stays below its 5-year median while earnings shrink.",
+      "key_risk": "A value trap: the multiple is low because the business is permanently weaker.",
+      "data_points": [
+        {
+          "column": "pe",
+          "value": 5.4541
+        },
+        {
+          "column": "pe_52w_avg",
+          "value": 7.939
+        },
+        {
+          "column": "pe_5y_median",
+          "value": 7.3561
+        },
+        {
+          "column": "fcf_conversion",
+          "value": 1.1092
+        }
+      ],
+      "written_by": "template",
+      "challenges": []
+    },
+    "WIPRO.NS": {
+      "why_discounted": "WIPRO.NS trades at 14.8x trailing earnings against a 52-week average of 15.8x and a 5-year median of 20.4x. Analysts' estimates put it at 13.6x forward earnings, with this year's estimate revised -1% over 90 days. The numbers cannot say why; the usual causes are a sector-wide de-rating or worries about the next few quarters.",
+      "thesis": "Earnings are backed by cash (free cash flow covering 121% of profit) and the balance sheet passed, so a temporary discount on a durable business is the bet.",
+      "falsifier": "Trailing EPS falls for four quarters in a row, or cash conversion drops below 70%, or the P/E stays below its 5-year median while earnings shrink.",
+      "key_risk": "A value trap: the multiple is low because the business is permanently weaker.",
+      "data_points": [
+        {
+          "column": "pe",
+          "value": 14.8209
+        },
+        {
+          "column": "pe_52w_avg",
+          "value": 15.7674
+        },
+        {
+          "column": "pe_5y_median",
+          "value": 20.4159
+        },
+        {
+          "column": "fcf_conversion",
+          "value": 1.2141
+        }
+      ],
+      "written_by": "template",
+      "challenges": [
+        {
+          "issue": "analysts trimmed this year's EPS estimate -1% in 90 days",
+          "action": "note"
+        }
+      ]
+    },
+    "IRFC.NS": {
+      "why_discounted": "IRFC.NS trades at 13.6x trailing earnings against a 52-week average of 18.3x and a 5-year median of 24.5x. Analysts' estimates put it at 10.6x forward earnings, with this year's estimate revised +0% over 90 days. The numbers cannot say why; the usual causes are a sector-wide de-rating or worries about the next few quarters.",
+      "thesis": "Earnings are backed by cash (free cash flow covering -55% of profit) and the balance sheet passed, so a temporary discount on a durable business is the bet.",
+      "falsifier": "Trailing EPS falls for four quarters in a row, or cash conversion drops below 70%, or the P/E stays below its 5-year median while earnings shrink.",
+      "key_risk": "A value trap: the multiple is low because the business is permanently weaker.",
+      "data_points": [
+        {
+          "column": "pe",
+          "value": 13.6436
+        },
+        {
+          "column": "pe_52w_avg",
+          "value": 18.2504
+        },
+        {
+          "column": "pe_5y_median",
+          "value": 24.5132
+        },
+        {
+          "column": "fcf_conversion",
+          "value": -0.5474
+        }
+      ],
+      "written_by": "template",
+      "challenges": []
+    },
+    "CANBK.NS": {
+      "why_discounted": "CANBK.NS trades at 5.6x trailing earnings against a 52-week average of 6.5x and a 5-year median of 6.2x. Analysts' estimates put it at 5.2x forward earnings. The numbers cannot say why; the usual causes are a sector-wide de-rating or worries about the next few quarters.",
+      "thesis": "Earnings are backed by cash (free cash flow covering 154% of profit) and the balance sheet passed, so a temporary discount on a durable business is the bet.",
+      "falsifier": "Trailing EPS falls for four quarters in a row, or cash conversion drops below 70%, or the P/E stays below its 5-year median while earnings shrink.",
+      "key_risk": "A value trap: the multiple is low because the business is permanently weaker.",
+      "data_points": [
+        {
+          "column": "pe",
+          "value": 5.6079
+        },
+        {
+          "column": "pe_52w_avg",
+          "value": 6.5083
+        },
+        {
+          "column": "pe_5y_median",
+          "value": 6.1547
+        },
+        {
+          "column": "fcf_conversion",
+          "value": 1.5443
+        }
+      ],
+      "written_by": "template",
+      "challenges": []
+    },
+    "ASIANPAINT.NS": {
+      "why_discounted": "ASIANPAINT.NS trades at 51.2x trailing earnings against a 52-week average of 59.0x and a 5-year median of 61.4x. Analysts' estimates put it at 42.3x forward earnings, with this year's estimate revised -1% over 90 days. The numbers cannot say why; the usual causes are a sector-wide de-rating or worries about the next few quarters.",
+      "thesis": "Earnings are backed by cash (free cash flow covering 88% of profit) and the balance sheet passed, so a temporary discount on a durable business is the bet.",
+      "falsifier": "Trailing EPS falls for four quarters in a row, or cash conversion drops below 70%, or the P/E stays below its 5-year median while earnings shrink.",
+      "key_risk": "A value trap: the multiple is low because the business is permanently weaker.",
+      "data_points": [
+        {
+          "column": "pe",
+          "value": 51.195
+        },
+        {
+          "column": "pe_52w_avg",
+          "value": 58.9632
+        },
+        {
+          "column": "pe_5y_median",
+          "value": 61.4379
+        },
+        {
+          "column": "fcf_conversion",
+          "value": 0.8773
+        }
+      ],
+      "written_by": "template",
+      "challenges": [
+        {
+          "issue": "analysts trimmed this year's EPS estimate -1% in 90 days",
+          "action": "note"
+        }
+      ]
+    },
+    "BAJAJHLDNG.NS": {
+      "why_discounted": "BAJAJHLDNG.NS trades at 14.1x trailing earnings against a 52-week average of 15.4x and a 5-year median of 17.2x. The numbers cannot say why; the usual causes are a sector-wide de-rating or worries about the next few quarters.",
+      "thesis": "Earnings are backed by cash (free cash flow covering 20% of profit) and the balance sheet passed, so a temporary discount on a durable business is the bet.",
+      "falsifier": "Trailing EPS falls for four quarters in a row, or cash conversion drops below 70%, or the P/E stays below its 5-year median while earnings shrink.",
+      "key_risk": "A value trap: the multiple is low because the business is permanently weaker.",
+      "data_points": [
+        {
+          "column": "pe",
+          "value": 14.0569
+        },
+        {
+          "column": "pe_52w_avg",
+          "value": 15.3619
+        },
+        {
+          "column": "pe_5y_median",
+          "value": 17.1609
+        },
+        {
+          "column": "fcf_conversion",
+          "value": 0.2034
+        }
+      ],
+      "written_by": "template",
+      "challenges": []
+    }
+  },
+  "budget": {
+    "used_before": 0,
+    "max": 2,
+    "available": true,
+    "used_by_this_review": false
+  },
+  "outcome": "15 orders: discretionary",
+  "target_weight": 0.06533333333333333,
+  "analyst": "template",
+  "analyst_log": [],
+  "note": "buys scaled to 100% of target: not enough cash above the buffer",
+  "screen_summary": {
+    "universe": 101,
+    "assessed": 96,
+    "eligible": 19,
+    "funnel": {
+      "universe": 101,
+      "after_data": 96,
+      "after_valuation": 41,
+      "after_quality": 20,
+      "after_balance_sheet": 19
+    }
+  },
+  "screen": [
+    {
+      "ticker": "HDFCBANK.NS",
+      "sector": "Financial Services",
+      "price": 879.0,
+      "pe": 19.2131,
+      "pe_52w_avg": 17.8007,
+      "pe_5y_median": 21.0732,
+      "pe_5y_pct": 0.3466,
+      "eps_growth": 0.0207,
+      "fcf_conversion": 1.581,
+      "roe": 0.0863,
+      "debt_equity": 0.8134,
+      "interest_cover": null,
+      "history_years": 3.7,
+      "basis": "fiscal year",
+      "score": null,
+      "eligible": false,
+      "return_52w": -0.11844346452474541,
+      "forward_pe": null,
+      "eps_revision_90d": null,
+      "target_upside": null,
+      "n_analysts": null,
+      "estimates_source": null,
+      "headlines": null,
+      "fails": [
+        "P/E 19.2 is above its 52-week average 17.8",
+        "return on equity 9% below 10%"
+      ]
+    },
+    {
+      "ticker": "ICICIBANK.NS",
+      "sector": "Financial Services",
+      "price": 1633.300048828125,
+      "pe": 20.0577,
+      "pe_52w_avg": 18.6289,
+      "pe_5y_median": 19.8924,
+      "pe_5y_pct": 0.5713,
+      "eps_growth": 0.1446,
+      "fcf_conversion": 2.2425,
+      "roe": 0.1512,
+      "debt_equity": 0.7568,
+      "interest_cover": null,
+      "history_years": 3.7,
+      "basis": "4 quarters",
+      "score": null,
+      "eligible": false,
+      "return_52w": 0.18768186941565146,
+      "forward_pe": null,
+      "eps_revision_90d": null,
+      "target_upside": null,
+      "n_analysts": null,
+      "estimates_source": null,
+      "headlines": null,
+      "fails": [
+        "P/E 20.1 is above its 52-week average 18.6"
+      ]
+    },
+    {
+      "ticker": "SBIN.NS",
+      "sector": "Financial Services",
+      "price": 1074.0,
+      "pe": 10.9637,
+      "pe_52w_avg": 11.5564,
+      "pe_5y_median": 10.6658,
+      "pe_5y_pct": 0.5884,
+      "eps_growth": 0.1271,
+      "fcf_conversion": 0.3818,
+      "roe": 0.1347,
+      "debt_equity": 1.1038,
+      "interest_cover": null,
+      "history_years": 3.7,
+      "basis": "4 quarters",
+      "score": 0.2497,
+      "eligible": true,
+      "return_52w": 0.11950802869832589,
+      "forward_pe": 10.17,
+      "eps_revision_90d": null,
+      "target_upside": 0.1515,
+      "n_analysts": 39,
+      "estimates_source": "Yahoo Finance",
+      "headlines": [
+        {
+          "title": "South Korea\u2019s K Bank Taps Japan\u2019s SBI for Yen Stablecoin Transfer Tests",
+          "publisher": "Unchained",
+          "date": "2026-12-14"
+        },
+        {
+          "title": "What SBI Card Holders Got Wrong Before The Slide",
+          "publisher": "Simply Wall St.",
+          "date": "2026-12-12"
+        },
+        {
+          "title": "Ripple Partner SBI Is Down $111 Million on an XRP Stock. What Went Wrong?",
+          "publisher": "24/7 Wall St.",
+          "date": "2026-12-11"
+        },
+        {
+          "title": "3 Indian Bank Stocks Facing The Real Test Of Higher For Longer Rates",
+          "publisher": "Simply Wall St.",
+          "date": "2026-12-04"
+        },
+        {
+          "title": "India\u2019s Central Bank Rolls Back Special Dollar Support for Oil Refiners",
+          "publisher": "Oilprice.com",
+          "date": "2026-12-01"
+        }
+      ],
+      "fails": []
+    },
+    {
+      "ticker": "KOTAKBANK.NS",
+      "sector": "Financial Services",
+      "price": 517.0,
+      "pe": 23.9574,
+      "pe_52w_avg": 20.8601,
+      "pe_5y_median": 20.5511,
+      "pe_5y_pct": 0.8039,
+      "eps_growth": -0.0305,
+      "fcf_conversion": 1.1903,
+      "roe": 0.1102,
+      "debt_equity": 0.6319,
+      "interest_cover": null,
+      "history_years": 3.7,
+      "basis": "4 quarters",
+      "score": null,
+      "eligible": false,
+      "return_52w": 0.21492689199263193,
+      "forward_pe": null,
+      "eps_revision_90d": null,
+      "target_upside": null,
+      "n_analysts": null,
+      "estimates_source": null,
+      "headlines": null,
+      "fails": [
+        "P/E 24.0 is above its 52-week average 20.9",
+        "P/E 24.0 is above its 5-year median 20.6 (x1.1)",
+        "P/E 24.0 is over 1.5x the sector median 15.0"
+      ]
+    },
+    {
+      "ticker": "AXISBANK.NS",
+      "sector": "Financial Services",
+      "price": 1440.0,
+      "pe": 15.025,
+      "pe_52w_avg": 14.5139,
+      "pe_5y_median": 14.2472,
+      "pe_5y_pct": 0.634,
+      "eps_growth": 0.0628,
+      "fcf_conversion": 0.2864,
+      "roe": 0.1296,
+      "debt_equity": 1.4037,
+      "interest_cover": null,
+      "history_years": 3.7,
+      "basis": "4 quarters",
+      "score": null,
+      "eligible": false,
+      "return_52w": 0.12861507363110047,
+      "forward_pe": null,
+      "eps_revision_90d": null,
+      "target_upside": null,
+      "n_analysts": null,
+      "estimates_source": null,
+      "headlines": null,
+      "fails": [
+        "P/E 15.0 is above its 52-week average 14.5"
+      ]
+    },
+    {
+      "ticker": "BAJFINANCE.NS",
+      "sector": "Financial Services",
+      "price": 1079.199951171875,
+      "pe": 31.0204,
+      "pe_52w_avg": 33.3227,
+      "pe_5y_median": 35.0708,
+      "pe_5y_pct": 0.2098,
+      "eps_growth": 0.2972,
+      "fcf_conversion": -4.1213,
+      "roe": 0.1761,
+      "debt_equity": 3.5089,
+      "interest_cover": null,
+      "history_years": 3.7,
+      "basis": "4 quarters",
+      "score": null,
+      "eligible": false,
+      "return_52w": 0.06147333354424789,
+      "forward_pe": null,
+      "eps_revision_90d": null,
+      "target_upside": null,
+      "n_analysts": null,
+      "estimates_source": null,
+      "headlines": null,
+      "fails": [
+        "P/E 31.0 is over 1.5x the sector median 15.0"
+      ]
+    },
+    {
+      "ticker": "BAJAJFINSV.NS",
+      "sector": "Financial Services",
+      "price": 1872.4000244140625,
+      "pe": 28.2797,
+      "pe_52w_avg": 31.6163,
+      "pe_5y_median": 36.5782,
+      "pe_5y_pct": 0.0547,
+      "eps_growth": 0.2038,
+      "fcf_conversion": -6.9834,
+      "roe": 0.1269,
+      "debt_equity": 5.0775,
+      "interest_cover": 1.9855,
+      "history_years": 3.7,
+      "basis": "4 quarters",
+      "score": null,
+      "eligible": false,
+      "return_52w": -0.09524038443389105,
+      "forward_pe": null,
+      "eps_revision_90d": null,
+      "target_upside": null,
+      "n_analysts": null,
+      "estimates_source": null,
+      "headlines": null,
+      "fails": [
+        "P/E 28.3 is over 1.5x the sector median 15.0"
+      ]
+    },
+    {
+      "ticker": "HDFCLIFE.NS",
+      "sector": "Financial Services",
+      "price": 612.6500244140625,
+      "pe": 64.6255,
+      "pe_52w_avg": 69.5681,
+      "pe_5y_median": 90.4368,
+      "pe_5y_pct": 0.1334,
+      "eps_growth": 0.1272,
+      "fcf_conversion": null,
+      "roe": 0.1052,
+      "debt_equity": 0.1592,
+      "interest_cover": null,
+      "history_years": 3.7,
+      "basis": "4 quarters",
+      "score": null,
+      "eligible": false,
+      "return_52w": -0.19694585816194976,
+      "forward_pe": null,
+      "eps_revision_90d": null,
+      "target_upside": null,
+      "n_analysts": null,
+      "estimates_source": null,
+      "headlines": null,
+      "fails": [
+        "P/E 64.6 outside 5-60",
+        "P/E 64.6 is over 1.5x the sector median 15.0"
+      ]
+    },
+    {
+      "ticker": "SBILIFE.NS",
+      "sector": "Financial Services",
+      "price": 1804.0999755859375,
+      "pe": 68.1822,
+      "pe_52w_avg": 74.7846,
+      "pe_5y_median": 77.7815,
+      "pe_5y_pct": 0.0627,
+      "eps_growth": 0.0993,
+      "fcf_conversion": null,
+      "roe": 0.1293,
+      "debt_equity": null,
+      "interest_cover": null,
+      "history_years": 3.7,
+      "basis": "4 quarters",
+      "score": null,
+      "eligible": false,
+      "return_52w": -0.10073770337193233,
+      "forward_pe": null,
+      "eps_revision_90d": null,
+      "target_upside": null,
+      "n_analysts": null,
+      "estimates_source": null,
+      "headlines": null,
+      "fails": [
+        "P/E 68.2 outside 5-60",
+        "P/E 68.2 is over 1.5x the sector median 15.0"
+      ]
+    },
+    {
+      "ticker": "SHRIRAMFIN.NS",
+      "sector": "Financial Services",
+      "price": 887.9000244140625,
+      "pe": 14.7983,
+      "pe_52w_avg": 18.5808,
+      "pe_5y_median": 15.213,
+      "pe_5y_pct": 0.4333,
+      "eps_growth": 0.1823,
+      "fcf_conversion": -3.2938,
+      "roe": 0.1139,
+      "debt_equity": 1.4598,
+      "interest_cover": null,
+      "history_years": 3.7,
+      "basis": "4 quarters",
+      "score": 0.3111,
+      "eligible": true,
+      "return_52w": 0.04865951531007795,
+      "forward_pe": 12.34,
+      "eps_revision_90d": 0.0575,
+      "target_upside": 0.2694,
+      "n_analysts": 34,
+      "estimates_source": "Yahoo Finance",
+      "headlines": [
+        {
+          "title": "Mitsubishi UFJ Financial Group (TSE:8306) Stock May Be 36% Undervalued Following Stake Review Denial",
+          "publisher": "Simply Wall St.",
+          "date": "2026-10-15"
+        },
+        {
+          "title": "Shriram Finance denies reports of potential MUFG stake hike",
+          "publisher": "Retail Banker International",
+          "date": "2026-10-14"
+        },
+        {
+          "title": "BofA to take 49.9% stake in Jio Credit for $1.9 billion in India push",
+          "publisher": "Reuters",
+          "date": "2026-08-12"
+        },
+        {
+          "title": "Shriram Finance Ltd (BOM:511218) Q1 2027 Earnings Call Highlights: Robust Profit Growth and ...",
+          "publisher": "GuruFocus.com",
+          "date": "2026-07-24"
+        },
+        {
+          "title": "India's Shriram Finance expects lower borrowing costs after profit surge",
+          "publisher": "Reuters",
+          "date": "2026-07-24"
+        }
+      ],
+      "fails": []
+    },
+    {
+      "ticker": "JIOFIN.NS",
+      "sector": "Financial Services",
+      "price": 210.5500030517578,
+      "pe": 80.057,
+      "pe_52w_avg": 91.0739,
+      "pe_5y_median": 120.8957,
+      "pe_5y_pct": 0.0768,
+      "eps_growth": 0.0354,
+      "fcf_conversion": -5.5154,
+      "roe": 0.0132,
+      "debt_equity": 0.3189,
+      "interest_cover": 2.4396,
+      "history_years": 3.7,
+      "basis": "4 quarters",
+      "score": null,
+      "eligible": false,
+      "return_52w": -0.28188951471432233,
+      "forward_pe": null,
+      "eps_revision_90d": null,
+      "target_upside": null,
+      "n_analysts": null,
+      "estimates_source": null,
+      "headlines": null,
+      "fails": [
+        "P/E 80.1 outside 5-60",
+        "P/E 80.1 is over 1.5x the sector median 15.0",
+        "return on equity 1% below 10%"
+      ]
+    },
+    {
+      "ticker": "BANKBARODA.NS",
+      "sector": "Financial Services",
+      "price": 287.20001220703125,
+      "pe": 7.5124,
+      "pe_52w_avg": 6.991,
+      "pe_5y_median": 6.8443,
+      "pe_5y_pct": 0.8084,
+      "eps_growth": -0.0457,
+      "fcf_conversion": 0.8855,
+      "roe": 0.1131,
+      "debt_equity": 1.0497,
+      "interest_cover": null,
+      "history_years": 3.7,
+      "basis": "4 quarters",
+      "score": null,
+      "eligible": false,
+      "return_52w": -0.009142638746531428,
+      "forward_pe": null,
+      "eps_revision_90d": null,
+      "target_upside": null,
+      "n_analysts": null,
+      "estimates_source": null,
+      "headlines": null,
+      "fails": [
+        "P/E 7.5 is above its 52-week average 7.0"
+      ]
+    },
+    {
+      "ticker": "CANBK.NS",
+      "sector": "Financial Services",
+      "price": 126.01000213623047,
+      "pe": 5.6079,
+      "pe_52w_avg": 6.5083,
+      "pe_5y_median": 6.1547,
+      "pe_5y_pct": 0.203,
+      "eps_growth": 0.1618,
+      "fcf_conversion": 1.5443,
+      "roe": 0.1593,
+      "debt_equity": 1.3116,
+      "interest_cover": null,
+      "history_years": 3.7,
+      "basis": "4 quarters",
+      "score": 0.505,
+      "eligible": true,
+      "return_52w": -0.13803953737030705,
+      "forward_pe": 5.24,
+      "eps_revision_90d": null,
+      "target_upside": 0.1866,
+      "n_analysts": 21,
+      "estimates_source": "Yahoo Finance",
+      "headlines": [
+        {
+          "title": "3 Indian Bank Stocks Retail Investors Are Watching For Higher Rate Margins",
+          "publisher": "Simply Wall St.",
+          "date": "2026-11-22"
+        },
+        {
+          "title": "Avaada secures $1.3bn in financing for 2.15GW renewable energy projects",
+          "publisher": "Energy Monitor",
+          "date": "2026-08-03"
+        },
+        {
+          "title": "Avaada secures $1.3bn in financing for 2.15GW renewable energy projects",
+          "publisher": "Power Technology",
+          "date": "2026-08-03"
+        },
+        {
+          "title": "Canara Bank (BOM:532483) Q1 2027 Earnings Call Highlights: Strong Growth in Global Business and ...",
+          "publisher": "GuruFocus.com",
+          "date": "2026-07-28"
+        }
+      ],
+      "fails": []
+    },
+    {
+      "ticker": "PNB.NS",
+      "sector": "Financial Services",
+      "price": 143.10000610351562,
+      "pe": 7.2091,
+      "pe_52w_avg": 6.8437,
+      "pe_5y_median": 11.8222,
+      "pe_5y_pct": 0.3113,
+      "eps_growth": 0.2089,
+      "fcf_conversion": 0.3343,
+      "roe": 0.142,
+      "debt_equity": 0.8562,
+      "interest_cover": null,
+      "history_years": 3.7,
+      "basis": "4 quarters",
+      "score": null,
+      "eligible": false,
+      "return_52w": 0.21446154527514327,
+      "forward_pe": null,
+      "eps_revision_90d": null,
+      "target_upside": null,
+      "n_analysts": null,
+      "estimates_source": null,
+      "headlines": null,
+      "fails": [
+        "P/E 7.2 is above its 52-week average 6.8"
+      ]
+    },
+    {
+      "ticker": "CHOLAFIN.NS",
+      "sector": "Financial Services",
+      "price": 1745.699951171875,
+      "pe": 23.9399,
+      "pe_52w_avg": 28.8406,
+      "pe_5y_median": 33.2112,
+      "pe_5y_pct": 0.0285,
+      "eps_growth": 0.4411,
+      "fcf_conversion": -7.7162,
+      "roe": 0.1802,
+      "debt_equity": 6.7159,
+      "interest_cover": null,
+      "history_years": 3.7,
+      "basis": "4 quarters",
+      "score": null,
+      "eligible": false,
+      "return_52w": 0.008375693397048023,
+      "forward_pe": null,
+      "eps_revision_90d": null,
+      "target_upside": null,
+      "n_analysts": null,
+      "estimates_source": null,
+      "headlines": null,
+      "fails": [
+        "P/E 23.9 is over 1.5x the sector median 15.0"
+      ]
+    },
+    {
+      "ticker": "ICICIGI.NS",
+      "sector": "Financial Services",
+      "price": 1660.0,
+      "pe": 32.5426,
+      "pe_52w_avg": 34.3017,
+      "pe_5y_median": 39.2915,
+      "pe_5y_pct": 0.0798,
+      "eps_growth": 0.0151,
+      "fcf_conversion": null,
+      "roe": 0.1357,
+      "debt_equity": 0.0019,
+      "interest_cover": null,
+      "history_years": 3.7,
+      "basis": "4 quarters",
+      "score": null,
+      "eligible": false,
+      "return_52w": -0.14666120478431777,
+      "forward_pe": null,
+      "eps_revision_90d": null,
+      "target_upside": null,
+      "n_analysts": null,
+      "estimates_source": null,
+      "headlines": null,
+      "fails": [
+        "P/E 32.5 is over 1.5x the sector median 15.0"
+      ]
+    },
+    {
+      "ticker": "LICI.NS",
+      "sector": "Financial Services",
+      "price": 414.0,
+      "pe": 8.4335,
+      "pe_52w_avg": 9.8261,
+      "pe_5y_median": 11.7493,
+      "pe_5y_pct": 0.0239,
+      "eps_growth": 0.2851,
+      "fcf_conversion": null,
+      "roe": 0.3273,
+      "debt_equity": null,
+      "interest_cover": null,
+      "history_years": 3.7,
+      "basis": "4 quarters",
+      "score": 0.6684,
+      "eligible": true,
+      "return_52w": -0.03827169027219646,
+      "forward_pe": 7.04,
+      "eps_revision_90d": 0.029,
+      "target_upside": 0.2615,
+      "n_analysts": 23,
+      "estimates_source": "Yahoo Finance",
+      "headlines": [
+        {
+          "title": "India\u2019s LIC may reconsider banking entry if rules change, CEO says",
+          "publisher": "Retail Banker International",
+          "date": "2026-11-10"
+        },
+        {
+          "title": "Life Insurance Corporation of India (BOM:543526) (Q2 2027) Earnings Call Highlights: VNB Margin ...",
+          "publisher": "GuruFocus.com",
+          "date": "2026-11-07"
+        },
+        {
+          "title": "Indian government approves Fairfax as buyer for majority IDBI stake",
+          "publisher": "Retail Banker International",
+          "date": "2026-10-15"
+        },
+        {
+          "title": "Update: Fairfax Financial Approved to Acquire  Majority Stake in Troubled Indian Bank",
+          "publisher": "MT Newswires",
+          "date": "2026-10-14"
+        },
+        {
+          "title": "Fairfax Financial Buying Majority Stake in India\u2019s IDBI Bank",
+          "publisher": "The Wall Street Journal",
+          "date": "2026-10-14"
+        }
+      ],
+      "fails": []
+    },
+    {
+      "ticker": "PFC.NS",
+      "sector": "Financial Services",
+      "price": 313.20001220703125,
+      "pe": 3.9238,
+      "pe_52w_avg": 5.195,
+      "pe_5y_median": 6.0055,
+      "pe_5y_pct": 0.0433,
+      "eps_growth": 0.1457,
+      "fcf_conversion": -2.8563,
+      "roe": 0.1793,
+      "debt_equity": 6.9381,
+      "interest_cover": 1.6072,
+      "history_years": 3.7,
+      "basis": "4 quarters",
+      "score": null,
+      "eligible": false,
+      "return_52w": -0.08554740961450735,
+      "forward_pe": null,
+      "eps_revision_90d": null,
+      "target_upside": null,
+      "n_analysts": null,
+      "estimates_source": null,
+      "headlines": null,
+      "fails": [
+        "P/E 3.9 outside 5-60"
+      ]
+    },
+    {
+      "ticker": "RECLTD.NS",
+      "sector": "Financial Services",
+      "price": 282.0,
+      "pe": 4.9292,
+      "pe_52w_avg": 5.5753,
+      "pe_5y_median": 6.5847,
+      "pe_5y_pct": 0.0741,
+      "eps_growth": -0.0497,
+      "fcf_conversion": -1.9639,
+      "roe": 0.1586,
+      "debt_equity": 5.6348,
+      "interest_cover": null,
+      "history_years": 3.7,
+      "basis": "4 quarters",
+      "score": null,
+      "eligible": false,
+      "return_52w": -0.17748287886902758,
+      "forward_pe": null,
+      "eps_revision_90d": null,
+      "target_upside": null,
+      "n_analysts": null,
+      "estimates_source": null,
+      "headlines": null,
+      "fails": [
+        "P/E 4.9 outside 5-60"
+      ]
+    },
+    {
+      "ticker": "IRFC.NS",
+      "sector": "Financial Services",
+      "price": 76.94999694824219,
+      "pe": 13.6436,
+      "pe_52w_avg": 18.2504,
+      "pe_5y_median": 24.5132,
+      "pe_5y_pct": 0.0844,
+      "eps_growth": 0.1325,
+      "fcf_conversion": -0.5474,
+      "roe": 0.1217,
+      "debt_equity": 7.1233,
+      "interest_cover": null,
+      "history_years": 3.7,
+      "basis": "4 quarters",
+      "score": 0.5222,
+      "eligible": true,
+      "return_52w": -0.32286169164436285,
+      "forward_pe": 10.6,
+      "eps_revision_90d": 0.0,
+      "target_upside": -0.2203,
+      "n_analysts": 1,
+      "estimates_source": "Yahoo Finance",
+      "headlines": [
+        {
+          "title": "Indian Railway Finance Corp Ltd (BOM:543257) (Q1 2027) Earnings Call Highlights: Record Revenue ...",
+          "publisher": "GuruFocus.com",
+          "date": "2026-08-01"
+        },
+        {
+          "title": "Indian Railway Finance Corp Ltd (BOM:543257) Q4 2026 Earnings Call Highlights: Record Revenue ...",
+          "publisher": "GuruFocus.com",
+          "date": "2026-05-19"
+        },
+        {
+          "title": "Indian Railway Finance Corp Ltd (BOM:543257) Q3 2026 Earnings Call Highlights: Strong Growth in ...",
+          "publisher": "GuruFocus.com",
+          "date": "2026-01-23"
+        }
+      ],
+      "fails": []
+    },
+    {
+      "ticker": "BAJAJHLDNG.NS",
+      "sector": "Financial Services",
+      "price": 11736.0,
+      "pe": 14.0569,
+      "pe_52w_avg": 15.3619,
+      "pe_5y_median": 17.1609,
+      "pe_5y_pct": 0.1482,
+      "eps_growth": 0.425,
+      "fcf_conversion": 0.2034,
+      "roe": 0.1259,
+      "debt_equity": 0.0,
+      "interest_cover": null,
+      "history_years": 3.7,
+      "basis": "4 quarters",
+      "score": 0.3123,
+      "eligible": true,
+      "return_52w": 0.060833408659495714,
+      "forward_pe": null,
+      "eps_revision_90d": null,
+      "target_upside": null,
+      "n_analysts": null,
+      "estimates_source": "Yahoo Finance",
+      "headlines": [],
+      "fails": []
+    },
+    {
+      "ticker": "TCS.NS",
+      "sector": "Information Technology",
+      "price": 2562.10009765625,
+      "pe": 17.9595,
+      "pe_52w_avg": 18.3302,
+      "pe_5y_median": 28.1596,
+      "pe_5y_pct": 0.1539,
+      "eps_growth": 0.0631,
+      "fcf_conversion": 0.9367,
+      "roe": 0.4337,
+      "debt_equity": 0.0992,
+      "interest_cover": 52.9744,
+      "history_years": 3.7,
+      "basis": "4 quarters",
+      "score": 0.5918,
+      "eligible": true,
+      "return_52w": -0.201415061352478,
+      "forward_pe": 15.54,
+      "eps_revision_90d": -0.0079,
+      "target_upside": -0.0554,
+      "n_analysts": 41,
+      "estimates_source": "Yahoo Finance",
+      "headlines": [
+        {
+          "title": "Indian IT Stocks Gaining Attention as AI Trade Crowding Starts to Crack",
+          "publisher": "Simply Wall St.",
+          "date": "2026-12-14"
+        },
+        {
+          "title": "Can Best Buy (BBY) Stay Reasonable On Future Cash Flow?",
+          "publisher": "Simply Wall St.",
+          "date": "2026-11-24"
+        },
+        {
+          "title": "CORPWATCH: India's IT giants turn captive tech centres into billion-dollar deals",
+          "publisher": "IntelliNews",
+          "date": "2026-11-23"
+        },
+        {
+          "title": "From pilot to fleet: Automa 2026 on scaling digital offshore",
+          "publisher": "Offshore Technology",
+          "date": "2026-10-20"
+        },
+        {
+          "title": "Satya Nadella went from H-1B worker to Microsoft CEO. The Trump administration just shut that path for his employees",
+          "publisher": "Fortune",
+          "date": "2026-10-12"
+        }
+      ],
+      "fails": []
+    },
+    {
+      "ticker": "INFY.NS",
+      "sector": "Information Technology",
+      "price": 1127.800048828125,
+      "pe": 1392.3457,
+      "pe_52w_avg": 1576.8996,
+      "pe_5y_median": 2027.1052,
+      "pe_5y_pct": 0.073,
+      "eps_growth": 0.0658,
+      "fcf_conversion": 1.1105,
+      "roe": 0.3196,
+      "debt_equity": 0.0499,
+      "interest_cover": 95.2083,
+      "history_years": 3.7,
+      "basis": "4 quarters",
+      "score": null,
+      "eligible": false,
+      "return_52w": -0.2946841470743433,
+      "forward_pe": null,
+      "eps_revision_90d": null,
+      "target_upside": null,
+      "n_analysts": null,
+      "estimates_source": null,
+      "headlines": null,
+      "fails": [
+        "P/E 1392.3 outside 5-60",
+        "P/E 1392.3 is over 1.5x the sector median 21.6"
+      ]
+    },
+    {
+      "ticker": "HCLTECH.NS",
+      "sector": "Information Technology",
+      "price": 1462.0,
+      "pe": 21.6272,
+      "pe_52w_avg": 21.2597,
+      "pe_5y_median": 24.4968,
+      "pe_5y_pct": 0.244,
+      "eps_growth": 0.0548,
+      "fcf_conversion": 1.2287,
+      "roe": 0.2408,
+      "debt_equity": 0.079,
+      "interest_cover": 33.899,
+      "history_years": 3.7,
+      "basis": "4 quarters",
+      "score": null,
+      "eligible": false,
+      "return_52w": -0.11800191751136802,
+      "forward_pe": null,
+      "eps_revision_90d": null,
+      "target_upside": null,
+      "n_analysts": null,
+      "estimates_source": null,
+      "headlines": null,
+      "fails": [
+        "P/E 21.6 is above its 52-week average 21.3"
+      ]
+    },
+    {
+      "ticker": "WIPRO.NS",
+      "sector": "Information Technology",
+      "price": 188.6699981689453,
+      "pe": 14.8209,
+      "pe_52w_avg": 15.7674,
+      "pe_5y_median": 20.4159,
+      "pe_5y_pct": 0.1072,
+      "eps_growth": 0.0168,
+      "fcf_conversion": 1.2141,
+      "roe": 0.1657,
+      "debt_equity": 0.2781,
+      "interest_cover": 20.0348,
+      "history_years": 3.7,
+      "basis": "4 quarters",
+      "score": 0.562,
+      "eligible": true,
+      "return_52w": -0.26704480989556256,
+      "forward_pe": 13.59,
+      "eps_revision_90d": -0.0087,
+      "target_upside": -0.0692,
+      "n_analysts": 39,
+      "estimates_source": "Yahoo Finance",
+      "headlines": [
+        {
+          "title": "Asian Equities Traded in the US as American Depositary Receipts Edge Lower in Tuesday Trading",
+          "publisher": "MT Newswires",
+          "date": "2026-12-08"
+        },
+        {
+          "title": "Asian Equities Traded in the US as American Depositary Receipts Decline in Monday Trading",
+          "publisher": "MT Newswires",
+          "date": "2026-12-07"
+        },
+        {
+          "title": "Musk Says AI \u201cProbably Doubles the Productivity of White Collar Work.\u201d That\u2019s a Warning for Accenture",
+          "publisher": "TIKR",
+          "date": "2026-12-04"
+        },
+        {
+          "title": "Does Wipro Finance Deal Change The Bull Case For BP (LSE:BP.)?",
+          "publisher": "Simply Wall St.",
+          "date": "2026-12-01"
+        },
+        {
+          "title": "BP (LSE:BP.) Stock Could Trade Below Fair Value on Cash Flow",
+          "publisher": "Simply Wall St.",
+          "date": "2026-12-01"
+        }
+      ],
+      "fails": []
+    },
+    {
+      "ticker": "TECHM.NS",
+      "sector": "Information Technology",
+      "price": 945.0,
+      "pe": 60.7522,
+      "pe_52w_avg": 59.3688,
+      "pe_5y_median": 60.9059,
+      "pe_5y_pct": 0.4869,
+      "eps_growth": 0.2987,
+      "fcf_conversion": 1.4233,
+      "roe": 0.1862,
+      "debt_equity": 0.0736,
+      "interest_cover": 21.2324,
+      "history_years": 3.7,
+      "basis": "4 quarters",
+      "score": null,
+      "eligible": false,
+      "return_52w": 0.21029715006933292,
+      "forward_pe": null,
+      "eps_revision_90d": null,
+      "target_upside": null,
+      "n_analysts": null,
+      "estimates_source": null,
+      "headlines": null,
+      "fails": [
+        "P/E 60.8 outside 5-60",
+        "P/E 60.8 is above its 52-week average 59.4",
+        "P/E 60.8 is over 1.5x the sector median 21.6"
+      ]
+    },
+    {
+      "ticker": "LTIM.NS",
+      "sector": "Information Technology",
+      "price": null,
+      "pe": null,
+      "pe_52w_avg": null,
+      "pe_5y_median": null,
+      "pe_5y_pct": null,
+      "eps_growth": null,
+      "fcf_conversion": null,
+      "roe": null,
+      "debt_equity": null,
+      "interest_cover": null,
+      "history_years": null,
+      "basis": null,
+      "score": null,
+      "eligible": false,
+      "return_52w": null,
+      "forward_pe": null,
+      "eps_revision_90d": null,
+      "target_upside": null,
+      "n_analysts": null,
+      "estimates_source": null,
+      "headlines": null,
+      "fails": [
+        "no price",
+        "only 0 years of reported results (need 3)",
+        "no positive trailing earnings",
+        "earnings trend not assessed",
+        "cash conversion not assessed",
+        "debt/equity not assessed"
+      ]
+    },
+    {
+      "ticker": "RELIANCE.NS",
+      "sector": "Oil Gas & Consumable Fuels",
+      "price": 1240.0,
+      "pe": 20.4351,
+      "pe_52w_avg": 24.5861,
+      "pe_5y_median": 26.3843,
+      "pe_5y_pct": 0.0011,
+      "eps_growth": 0.1789,
+      "fcf_conversion": 0.5173,
+      "roe": 0.0869,
+      "debt_equity": 0.4292,
+      "interest_cover": 5.2023,
+      "history_years": 3.7,
+      "basis": "4 quarters",
+      "score": null,
+      "eligible": false,
+      "return_52w": -0.18922454543894507,
+      "forward_pe": null,
+      "eps_revision_90d": null,
+      "target_upside": null,
+      "n_analysts": null,
+      "estimates_source": null,
+      "headlines": null,
+      "fails": [
+        "P/E 20.4 is over 1.5x the sector median 7.5",
+        "free cash flow only 52% of net income over 3 years"
+      ]
+    },
+    {
+      "ticker": "ONGC.NS",
+      "sector": "Oil Gas & Consumable Fuels",
+      "price": 214.50999450683594,
+      "pe": 5.4541,
+      "pe_52w_avg": 7.939,
+      "pe_5y_median": 7.3561,
+      "pe_5y_pct": 0.0239,
+      "eps_growth": 0.3656,
+      "fcf_conversion": 1.1092,
+      "roe": 0.1235,
+      "debt_equity": 0.4569,
+      "interest_cover": 6.4957,
+      "history_years": 3.7,
+      "basis": "4 quarters",
+      "score": 0.5918,
+      "eligible": true,
+      "return_52w": -0.10561208396354937,
+      "forward_pe": 5.21,
+      "eps_revision_90d": 0.0632,
+      "target_upside": 0.3383,
+      "n_analysts": 29,
+      "estimates_source": "Yahoo Finance",
+      "headlines": [
+        {
+          "title": "Reliance joins ONGC and Repsol in deal to boost Venezuelan oil output",
+          "publisher": "Offshore Technology",
+          "date": "2026-12-17"
+        },
+        {
+          "title": "India\u2019s Reliance Joins $7.5 Billion Oil Project in Venezuela",
+          "publisher": "Oilprice.com",
+          "date": "2026-12-17"
+        },
+        {
+          "title": "Repsol, ONGC, Reliance take equal stakes in Venezuela oil venture",
+          "publisher": "IntelliNews",
+          "date": "2026-12-17"
+        },
+        {
+          "title": "Reliance to pay India $1.8bn in KG-D6 gas dispute",
+          "publisher": "IntelliNews",
+          "date": "2026-12-14"
+        },
+        {
+          "title": "Oil India Stock And Saudi Aramco Shares In Focus As China Buys More Russian Oil",
+          "publisher": "Simply Wall St.",
+          "date": "2026-12-13"
+        }
+      ],
+      "fails": []
+    },
+    {
+      "ticker": "BPCL.NS",
+      "sector": "Oil Gas & Consumable Fuels",
+      "price": 297.04998779296875,
+      "pe": 8.0327,
+      "pe_52w_avg": 8.4998,
+      "pe_5y_median": 10.0176,
+      "pe_5y_pct": 0.4185,
+      "eps_growth": 0.1849,
+      "fcf_conversion": 1.0035,
+      "roe": 0.1558,
+      "debt_equity": 0.6216,
+      "interest_cover": 8.0188,
+      "history_years": 3.7,
+      "basis": "4 quarters",
+      "score": 0.4,
+      "eligible": true,
+      "return_52w": -0.16335727923984622,
+      "forward_pe": 7.14,
+      "eps_revision_90d": -0.3743,
+      "target_upside": 0.1213,
+      "n_analysts": 31,
+      "estimates_source": "Yahoo Finance",
+      "headlines": [
+        {
+          "title": "Surprised By Bharat Petroleum's Slide? What Investors Overlooked",
+          "publisher": "Simply Wall St.",
+          "date": "2026-12-10"
+        },
+        {
+          "title": "Indian Oil Stock And Dividend Yield In Focus After Dangote Refinery IPO",
+          "publisher": "Simply Wall St.",
+          "date": "2026-11-28"
+        },
+        {
+          "title": "3 Oil Stocks Retail Investors Are Watching After The Latest Crude Price Swing",
+          "publisher": "Simply Wall St.",
+          "date": "2026-11-06"
+        },
+        {
+          "title": "Indian Refiner BPCL Buys U.S. WTI Crude Oil Cargo",
+          "publisher": "Oilprice.com",
+          "date": "2026-11-03"
+        },
+        {
+          "title": "What Bharat Petroleum Holders Got Wrong Before The Slide",
+          "publisher": "Simply Wall St.",
+          "date": "2026-10-20"
+        }
+      ],
+      "fails": []
+    },
+    {
+      "ticker": "IOC.NS",
+      "sector": "Oil Gas & Consumable Fuels",
+      "price": 142.94000244140625,
+      "pe": 4.1673,
+      "pe_52w_avg": 9.7589,
+      "pe_5y_median": 12.9255,
+      "pe_5y_pct": 0.0422,
+      "eps_growth": 2.4752,
+      "fcf_conversion": 0.8338,
+      "roe": 0.2025,
+      "debt_equity": 0.6,
+      "interest_cover": 8.9146,
+      "history_years": 3.7,
+      "basis": "4 quarters",
+      "score": null,
+      "eligible": false,
+      "return_52w": -0.1231212363766323,
+      "forward_pe": null,
+      "eps_revision_90d": null,
+      "target_upside": null,
+      "n_analysts": null,
+      "estimates_source": null,
+      "headlines": null,
+      "fails": [
+        "P/E 4.2 outside 5-60"
+      ]
+    },
+    {
+      "ticker": "GAIL.NS",
+      "sector": "Oil Gas & Consumable Fuels",
+      "price": 187.25999450683594,
+      "pe": 9.748,
+      "pe_52w_avg": 10.7894,
+      "pe_5y_median": 12.581,
+      "pe_5y_pct": 0.2474,
+      "eps_growth": 0.0148,
+      "fcf_conversion": 0.3452,
+      "roe": 0.1305,
+      "debt_equity": 0.2501,
+      "interest_cover": 15.2364,
+      "history_years": 3.7,
+      "basis": "4 quarters",
+      "score": null,
+      "eligible": false,
+      "return_52w": 0.11537313233430035,
+      "forward_pe": null,
+      "eps_revision_90d": null,
+      "target_upside": null,
+      "n_analysts": null,
+      "estimates_source": null,
+      "headlines": null,
+      "fails": [
+        "free cash flow only 35% of net income over 3 years"
+      ]
+    },
+    {
+      "ticker": "COALINDIA.NS",
+      "sector": "Oil Gas & Consumable Fuels",
+      "price": 382.20001220703125,
+      "pe": 7.0608,
+      "pe_52w_avg": 7.9285,
+      "pe_5y_median": 7.1679,
+      "pe_5y_pct": 0.488,
+      "eps_growth": -0.0604,
+      "fcf_conversion": 0.4606,
+      "roe": 0.2617,
+      "debt_equity": 0.1229,
+      "interest_cover": 34.4802,
+      "history_years": 3.7,
+      "basis": "4 quarters",
+      "score": null,
+      "eligible": false,
+      "return_52w": 0.007512866897747994,
+      "forward_pe": null,
+      "eps_revision_90d": null,
+      "target_upside": null,
+      "n_analysts": null,
+      "estimates_source": null,
+      "headlines": null,
+      "fails": [
+        "free cash flow only 46% of net income over 3 years"
+      ]
+    },
+    {
+      "ticker": "HINDUNILVR.NS",
+      "sector": "Fast Moving Consumer Goods",
+      "price": 2175.0,
+      "pe": 33.9367,
+      "pe_52w_avg": 40.0777,
+      "pe_5y_median": 54.3256,
+      "pe_5y_pct": 0.1323,
+      "eps_growth": 0.4142,
+      "fcf_conversion": 0.952,
+      "roe": 0.3085,
+      "debt_equity": 0.0342,
+      "interest_cover": 46.6518,
+      "history_years": 3.7,
+      "basis": "4 quarters",
+      "score": 0.7205,
+      "eligible": true,
+      "return_52w": -0.057012789941469744,
+      "forward_pe": 40.62,
+      "eps_revision_90d": -0.0009,
+      "target_upside": 0.0283,
+      "n_analysts": 35,
+      "estimates_source": "Yahoo Finance",
+      "headlines": [
+        {
+          "title": "Tata Consumer Products Stock And The Canada India Tariff Shift",
+          "publisher": "Simply Wall St.",
+          "date": "2026-12-13"
+        },
+        {
+          "title": "3 Indian Consumer Staples Stocks With Pricing Power When Inflation Stays High",
+          "publisher": "Simply Wall St.",
+          "date": "2026-11-15"
+        },
+        {
+          "title": "Hindustan Unilever Q2 profit rises 6% on strong demand offsets rising costs",
+          "publisher": "Investing.com",
+          "date": "2026-10-28"
+        },
+        {
+          "title": "India regulator accuses Nestl\u00e9, Unilever of misleading health claims",
+          "publisher": "Just Drinks",
+          "date": "2026-10-19"
+        },
+        {
+          "title": "India regulator accuses Nestl\u00e9, Unilever of misleading health claims",
+          "publisher": "Just Food",
+          "date": "2026-10-19"
+        }
+      ],
+      "fails": []
+    },
+    {
+      "ticker": "ITC.NS",
+      "sector": "Fast Moving Consumer Goods",
+      "price": 298.70001220703125,
+      "pe": 19.8208,
+      "pe_52w_avg": 14.8811,
+      "pe_5y_median": 25.2045,
+      "pe_5y_pct": 0.4162,
+      "eps_growth": -0.4569,
+      "fcf_conversion": 0.5962,
+      "roe": null,
+      "debt_equity": 0.0069,
+      "interest_cover": 202.1221,
+      "history_years": 3.7,
+      "basis": "4 quarters",
+      "score": null,
+      "eligible": false,
+      "return_52w": -0.25520503354004065,
+      "forward_pe": null,
+      "eps_revision_90d": null,
+      "target_upside": null,
+      "n_analysts": null,
+      "estimates_source": null,
+      "headlines": null,
+      "fails": [
+        "P/E 19.8 is above its 52-week average 14.9",
+        "trailing EPS down -46% on a year ago",
+        "free cash flow only 60% of net income over 3 years"
+      ]
+    },
+    {
+      "ticker": "NESTLEIND.NS",
+      "sector": "Fast Moving Consumer Goods",
+      "price": 1315.0,
+      "pe": 62.1749,
+      "pe_52w_avg": 74.6832,
+      "pe_5y_median": 87.6639,
+      "pe_5y_pct": 0.0211,
+      "eps_growth": 0.2718,
+      "fcf_conversion": null,
+      "roe": null,
+      "debt_equity": 0.0804,
+      "interest_cover": null,
+      "history_years": 5.0,
+      "basis": "4 quarters",
+      "score": null,
+      "eligible": false,
+      "return_52w": 0.08159232372748382,
+      "forward_pe": null,
+      "eps_revision_90d": null,
+      "target_upside": null,
+      "n_analysts": null,
+      "estimates_source": null,
+      "headlines": null,
+      "fails": [
+        "P/E 62.2 outside 5-60",
+        "cash conversion not assessed"
+      ]
+    },
+    {
+      "ticker": "TATACONSUM.NS",
+      "sector": "Fast Moving Consumer Goods",
+      "price": 1152.9000244140625,
+      "pe": 67.1462,
+      "pe_52w_avg": 75.5687,
+      "pe_5y_median": 83.4839,
+      "pe_5y_pct": 0.1688,
+      "eps_growth": 0.3147,
+      "fcf_conversion": 1.3025,
+      "roe": 0.0769,
+      "debt_equity": 0.1133,
+      "interest_cover": 18.8091,
+      "history_years": 3.7,
+      "basis": "4 quarters",
+      "score": null,
+      "eligible": false,
+      "return_52w": 0.005406883671575491,
+      "forward_pe": null,
+      "eps_revision_90d": null,
+      "target_upside": null,
+      "n_analysts": null,
+      "estimates_source": null,
+      "headlines": null,
+      "fails": [
+        "P/E 67.1 outside 5-60",
+        "P/E 67.1 is over 1.5x the sector median 44.5"
+      ]
+    },
+    {
+      "ticker": "BRITANNIA.NS",
+      "sector": "Fast Moving Consumer Goods",
+      "price": 4935.0,
+      "pe": 44.5116,
+      "pe_52w_avg": 54.8222,
+      "pe_5y_median": 55.0563,
+      "pe_5y_pct": 0.0399,
+      "eps_growth": 0.2258,
+      "fcf_conversion": 0.9547,
+      "roe": 0.6285,
+      "debt_equity": 0.6156,
+      "interest_cover": 32.4658,
+      "history_years": 3.7,
+      "basis": "4 quarters",
+      "score": 0.5994,
+      "eligible": true,
+      "return_52w": -0.16128484024473144,
+      "forward_pe": 38.17,
+      "eps_revision_90d": -0.0149,
+      "target_upside": 0.1521,
+      "n_analysts": 32,
+      "estimates_source": "Yahoo Finance",
+      "headlines": [
+        {
+          "title": "Tata Consumer Products Stock And The Canada India Tariff Shift",
+          "publisher": "Simply Wall St.",
+          "date": "2026-12-13"
+        },
+        {
+          "title": "The Hottest Trade Is to Ship Tons of Copper From the U.S. to China",
+          "publisher": "The Wall Street Journal",
+          "date": "2026-11-30"
+        },
+        {
+          "title": "3 Indian Consumer Staples Stocks With Pricing Power When Inflation Stays High",
+          "publisher": "Simply Wall St.",
+          "date": "2026-11-15"
+        },
+        {
+          "title": "Britannia Industries Ltd (BOM:500825) (Q2 2027) Earnings Call Highlights: Revenue Jumps 16. ...",
+          "publisher": "GuruFocus.com",
+          "date": "2026-11-07"
+        },
+        {
+          "title": "Indian Consumer Staples Stocks With Pricing Power As Inflation Heats Up",
+          "publisher": "Simply Wall St.",
+          "date": "2026-09-22"
+        }
+      ],
+      "fails": []
+    },
+    {
+      "ticker": "DABUR.NS",
+      "sector": "Fast Moving Consumer Goods",
+      "price": 401.79998779296875,
+      "pe": 35.2766,
+      "pe_52w_avg": 41.7579,
+      "pe_5y_median": 51.6935,
+      "pe_5y_pct": 0.0707,
+      "eps_growth": 0.1447,
+      "fcf_conversion": 0.9128,
+      "roe": 0.1762,
+      "debt_equity": 0.1257,
+      "interest_cover": 18.5545,
+      "history_years": 3.7,
+      "basis": "4 quarters",
+      "score": 0.6012,
+      "eligible": true,
+      "return_52w": -0.20214459308330857,
+      "forward_pe": 30.07,
+      "eps_revision_90d": 0.0019,
+      "target_upside": 0.1525,
+      "n_analysts": 35,
+      "estimates_source": "Yahoo Finance",
+      "headlines": [
+        {
+          "title": "3 Indian Consumer Staples Stocks With Pricing Power When Inflation Stays High",
+          "publisher": "Simply Wall St.",
+          "date": "2026-11-15"
+        },
+        {
+          "title": "Dabur India Ltd (BOM:500096) (Q2 FY27) Earnings Call Highlights: Double-Digit Growth Streak ...",
+          "publisher": "GuruFocus.com",
+          "date": "2026-11-06"
+        },
+        {
+          "title": "Dabur gets stay order on FSSAI directive from India court",
+          "publisher": "Just Food",
+          "date": "2026-08-10"
+        },
+        {
+          "title": "India's Dabur posts quarterly profit rise as price hikes counter cost inflation",
+          "publisher": "Reuters",
+          "date": "2026-07-29"
+        },
+        {
+          "title": "U.S. drug regulator flags data integrity, maintenance lapses at Dabur India plant",
+          "publisher": "Reuters",
+          "date": "2026-05-29"
+        }
+      ],
+      "fails": []
+    },
+    {
+      "ticker": "GODREJCP.NS",
+      "sector": "Fast Moving Consumer Goods",
+      "price": 906.5,
+      "pe": 46.896,
+      "pe_52w_avg": 55.9514,
+      "pe_5y_median": 62.54,
+      "pe_5y_pct": 0.0811,
+      "eps_growth": 0.0674,
+      "fcf_conversion": 1.7947,
+      "roe": 0.1567,
+      "debt_equity": 0.4,
+      "interest_cover": 8.9547,
+      "history_years": 3.7,
+      "basis": "4 quarters",
+      "score": 0.5991,
+      "eligible": true,
+      "return_52w": -0.19693483275351376,
+      "forward_pe": 33.95,
+      "eps_revision_90d": -0.0302,
+      "target_upside": 0.1553,
+      "n_analysts": 34,
+      "estimates_source": "Yahoo Finance",
+      "headlines": [
+        {
+          "title": "Godrej Consumer Products Ltd (BOM:532424) (Q1 2027) Earnings Call Highlights: Strong Revenue ...",
+          "publisher": "GuruFocus.com",
+          "date": "2026-08-07"
+        },
+        {
+          "title": "India's FMCG sector faces margin squeeze as costs spike amid strong demand, price hikes",
+          "publisher": "Reuters",
+          "date": "2026-07-22"
+        }
+      ],
+      "fails": []
+    },
+    {
+      "ticker": "UNITDSPR.NS",
+      "sector": "Fast Moving Consumer Goods",
+      "price": 1420.0,
+      "pe": 54.556,
+      "pe_52w_avg": 56.6585,
+      "pe_5y_median": 64.1974,
+      "pe_5y_pct": 0.0935,
+      "eps_growth": 0.1682,
+      "fcf_conversion": 0.8457,
+      "roe": 0.2039,
+      "debt_equity": 0.0475,
+      "interest_cover": 16.3592,
+      "history_years": 3.7,
+      "basis": "4 quarters",
+      "score": 0.4228,
+      "eligible": true,
+      "return_52w": -0.0107287335600742,
+      "forward_pe": 46.99,
+      "eps_revision_90d": -0.03,
+      "target_upside": 0.1022,
+      "n_analysts": 25,
+      "estimates_source": "Yahoo Finance",
+      "headlines": [
+        {
+          "title": "Allied Blenders gets visit from India tax officials",
+          "publisher": "Just Drinks",
+          "date": "2026-10-23"
+        },
+        {
+          "title": "Diageo complies with India regulator following rebuke over flavouring",
+          "publisher": "Just Drinks",
+          "date": "2026-08-18"
+        },
+        {
+          "title": "European Stocks Close Mixed in Tuesday Trading as US-Iran Talks Falter Again",
+          "publisher": "MT Newswires",
+          "date": "2026-08-11"
+        },
+        {
+          "title": "$1.6M Worth of Diageo Whisky, Vodka Bottles Seized in India",
+          "publisher": "The Daily Pour",
+          "date": "2026-08-10"
+        },
+        {
+          "title": "United Spirits Ltd (BOM:532432) Q1 2027 Earnings Call Highlights: Strong Profit Growth Amidst ...",
+          "publisher": "GuruFocus.com",
+          "date": "2026-07-25"
+        }
+      ],
+      "fails": []
+    },
+    {
+      "ticker": "VBL.NS",
+      "sector": "Fast Moving Consumer Goods",
+      "price": 416.79998779296875,
+      "pe": 40.5842,
+      "pe_52w_avg": 48.5963,
+      "pe_5y_median": 67.1537,
+      "pe_5y_pct": 0.0674,
+      "eps_growth": 0.2935,
+      "fcf_conversion": -0.0652,
+      "roe": 0.1595,
+      "debt_equity": 0.16,
+      "interest_cover": 21.3414,
+      "history_years": 4.0,
+      "basis": "4 quarters",
+      "score": null,
+      "eligible": false,
+      "return_52w": -0.11610646043328421,
+      "forward_pe": null,
+      "eps_revision_90d": null,
+      "target_upside": null,
+      "n_analysts": null,
+      "estimates_source": null,
+      "headlines": null,
+      "fails": [
+        "free cash flow only -7% of net income over 3 years"
+      ]
+    },
+    {
+      "ticker": "MARUTI.NS",
+      "sector": "Automobile and Auto Components",
+      "price": 13600.0,
+      "pe": 31.7883,
+      "pe_52w_avg": 29.802,
+      "pe_5y_median": 30.0279,
+      "pe_5y_pct": 0.5621,
+      "eps_growth": -0.0724,
+      "fcf_conversion": 0.5124,
+      "roe": 0.1234,
+      "debt_equity": 0.0008,
+      "interest_cover": 66.7992,
+      "history_years": 3.7,
+      "basis": "4 quarters",
+      "score": null,
+      "eligible": false,
+      "return_52w": -0.15106117353308368,
+      "forward_pe": null,
+      "eps_revision_90d": null,
+      "target_upside": null,
+      "n_analysts": null,
+      "estimates_source": null,
+      "headlines": null,
+      "fails": [
+        "P/E 31.8 is above its 52-week average 29.8",
+        "free cash flow only 51% of net income over 3 years"
+      ]
+    },
+    {
+      "ticker": "M&M.NS",
+      "sector": "Automobile and Auto Components",
+      "price": 3489.199951171875,
+      "pe": 20.2085,
+      "pe_52w_avg": 23.9074,
+      "pe_5y_median": 26.8381,
+      "pe_5y_pct": 0.301,
+      "eps_growth": 0.5006,
+      "fcf_conversion": -0.5022,
+      "roe": 0.198,
+      "debt_equity": 1.5737,
+      "interest_cover": 3.8321,
+      "history_years": 3.7,
+      "basis": "4 quarters",
+      "score": null,
+      "eligible": false,
+      "return_52w": -0.04034763197889746,
+      "forward_pe": null,
+      "eps_revision_90d": null,
+      "target_upside": null,
+      "n_analysts": null,
+      "estimates_source": null,
+      "headlines": null,
+      "fails": [
+        "free cash flow only -50% of net income over 3 years",
+        "debt/equity 1.57 above 1.5",
+        "interest cover 3.8x below 4.0x"
+      ]
+    },
+    {
+      "ticker": "BAJAJ-AUTO.NS",
+      "sector": "Automobile and Auto Components",
+      "price": 10480.0,
+      "pe": 22.3502,
+      "pe_52w_avg": 30.832,
+      "pe_5y_median": 32.7746,
+      "pe_5y_pct": 0.0627,
+      "eps_growth": 0.7897,
+      "fcf_conversion": 0.2104,
+      "roe": 0.3571,
+      "debt_equity": 0.7212,
+      "interest_cover": 12.247,
+      "history_years": 3.7,
+      "basis": "4 quarters",
+      "score": null,
+      "eligible": false,
+      "return_52w": 0.16951233121303422,
+      "forward_pe": null,
+      "eps_revision_90d": null,
+      "target_upside": null,
+      "n_analysts": null,
+      "estimates_source": null,
+      "headlines": null,
+      "fails": [
+        "free cash flow only 21% of net income over 3 years"
+      ]
+    },
+    {
+      "ticker": "EICHERMOT.NS",
+      "sector": "Automobile and Auto Components",
+      "price": 8430.0,
+      "pe": 38.7533,
+      "pe_52w_avg": 39.103,
+      "pe_5y_median": 35.7896,
+      "pe_5y_pct": 0.7389,
+      "eps_growth": 0.262,
+      "fcf_conversion": 0.6579,
+      "roe": 0.2304,
+      "debt_equity": 0.0198,
+      "interest_cover": 94.9517,
+      "history_years": 3.7,
+      "basis": "4 quarters",
+      "score": null,
+      "eligible": false,
+      "return_52w": 0.18349010248490805,
+      "forward_pe": null,
+      "eps_revision_90d": null,
+      "target_upside": null,
+      "n_analysts": null,
+      "estimates_source": null,
+      "headlines": null,
+      "fails": [
+        "free cash flow only 66% of net income over 3 years"
+      ]
+    },
+    {
+      "ticker": "HEROMOTOCO.NS",
+      "sector": "Automobile and Auto Components",
+      "price": 5273.5,
+      "pe": 17.5989,
+      "pe_52w_avg": 21.3721,
+      "pe_5y_median": 23.2827,
+      "pe_5y_pct": 0.0468,
+      "eps_growth": 0.3702,
+      "fcf_conversion": 1.0668,
+      "roe": 0.2564,
+      "debt_equity": 0.0606,
+      "interest_cover": 95.7248,
+      "history_years": 3.7,
+      "basis": "4 quarters",
+      "score": 0.6901,
+      "eligible": true,
+      "return_52w": -0.12122979503416098,
+      "forward_pe": 16.29,
+      "eps_revision_90d": 0.0012,
+      "target_upside": 0.1529,
+      "n_analysts": 37,
+      "estimates_source": "Yahoo Finance",
+      "headlines": [
+        {
+          "title": "Hero MotoCorp Ltd (BOM:500182) (Q1 2027) Earnings Call Highlights: Revenue Surges 36% on Record ...",
+          "publisher": "GuruFocus.com",
+          "date": "2026-08-07"
+        },
+        {
+          "title": "TVS Isn\u2019t Just Winning India, It\u2019s Building A Global Motorcycle Empire",
+          "publisher": "RideApart",
+          "date": "2026-08-05"
+        },
+        {
+          "title": "Castrol India's quarterly profit jumps on strong retail, industrial demand",
+          "publisher": "Reuters",
+          "date": "2026-08-04"
+        },
+        {
+          "title": "Hero Just Swiped Left On Zero\u2019s Latest Funding Round. Here\u2019s Why",
+          "publisher": "RideApart",
+          "date": "2026-07-22"
+        },
+        {
+          "title": "Hero MotoCorp Ltd (BOM:500182) Q3 2026 Earnings Call Highlights: Record Revenue and Market ...",
+          "publisher": "GuruFocus.com",
+          "date": "2026-02-07"
+        }
+      ],
+      "fails": []
+    },
+    {
+      "ticker": "TVSMOTOR.NS",
+      "sector": "Automobile and Auto Components",
+      "price": 4340.0,
+      "pe": 53.8796,
+      "pe_52w_avg": 66.5095,
+      "pe_5y_median": 69.2648,
+      "pe_5y_pct": 0.1095,
+      "eps_growth": 0.712,
+      "fcf_conversion": -0.395,
+      "roe": 0.3372,
+      "debt_equity": 3.4767,
+      "interest_cover": 3.4837,
+      "history_years": 3.7,
+      "basis": "4 quarters",
+      "score": null,
+      "eligible": false,
+      "return_52w": 0.20071932494120892,
+      "forward_pe": null,
+      "eps_revision_90d": null,
+      "target_upside": null,
+      "n_analysts": null,
+      "estimates_source": null,
+      "headlines": null,
+      "fails": [
+        "P/E 53.9 is over 1.5x the sector median 34.3",
+        "free cash flow only -40% of net income over 3 years",
+        "debt/equity 3.48 above 1.5",
+        "interest cover 3.5x below 4.0x"
+      ]
+    },
+    {
+      "ticker": "MOTHERSON.NS",
+      "sector": "Automobile and Auto Components",
+      "price": 168.3699951171875,
+      "pe": 37.5826,
+      "pe_52w_avg": 36.5791,
+      "pe_5y_median": 39.0048,
+      "pe_5y_pct": 0.4299,
+      "eps_growth": 0.2207,
+      "fcf_conversion": 1.0019,
+      "roe": 0.1042,
+      "debt_equity": 0.5087,
+      "interest_cover": 4.7594,
+      "history_years": 3.7,
+      "basis": "4 quarters",
+      "score": null,
+      "eligible": false,
+      "return_52w": 0.4421412858003213,
+      "forward_pe": null,
+      "eps_revision_90d": null,
+      "target_upside": null,
+      "n_analysts": null,
+      "estimates_source": null,
+      "headlines": null,
+      "fails": [
+        "P/E 37.6 is above its 52-week average 36.6"
+      ]
+    },
+    {
+      "ticker": "BOSCHLTD.NS",
+      "sector": "Automobile and Auto Components",
+      "price": 58100.0,
+      "pe": 64.6842,
+      "pe_52w_avg": 51.6429,
+      "pe_5y_median": 45.2971,
+      "pe_5y_pct": 0.9966,
+      "eps_growth": 0.3146,
+      "fcf_conversion": 0.6656,
+      "roe": 0.3455,
+      "debt_equity": 0.0268,
+      "interest_cover": 113.6258,
+      "history_years": 3.7,
+      "basis": "4 quarters",
+      "score": null,
+      "eligible": false,
+      "return_52w": 0.5796628602501359,
+      "forward_pe": null,
+      "eps_revision_90d": null,
+      "target_upside": null,
+      "n_analysts": null,
+      "estimates_source": null,
+      "headlines": null,
+      "fails": [
+        "P/E 64.7 outside 5-60",
+        "P/E 64.7 is above its 52-week average 51.6",
+        "P/E 64.7 is above its 5-year median 45.3 (x1.1)",
+        "P/E 64.7 is over 1.5x the sector median 34.3",
+        "free cash flow only 67% of net income over 3 years"
+      ]
+    },
+    {
+      "ticker": "TMPV.NS",
+      "sector": "Automobile and Auto Components",
+      "price": 257.45001220703125,
+      "pe": null,
+      "pe_52w_avg": null,
+      "pe_5y_median": null,
+      "pe_5y_pct": null,
+      "eps_growth": -1.085,
+      "fcf_conversion": 0.2706,
+      "roe": -0.0234,
+      "debt_equity": 0.8444,
+      "interest_cover": 0.2814,
+      "history_years": 3.7,
+      "basis": "4 quarters",
+      "score": null,
+      "eligible": false,
+      "return_52w": -0.2531186449381282,
+      "forward_pe": null,
+      "eps_revision_90d": null,
+      "target_upside": null,
+      "n_analysts": null,
+      "estimates_source": null,
+      "headlines": null,
+      "fails": [
+        "under 2 years of P/E history",
+        "no positive trailing earnings",
+        "trailing EPS down -108% on a year ago",
+        "free cash flow only 27% of net income over 3 years",
+        "interest cover 0.3x below 4.0x"
+      ]
+    },
+    {
+      "ticker": "HYUNDAI.NS",
+      "sector": "Automobile and Auto Components",
+      "price": 1931.0,
+      "pe": 34.2984,
+      "pe_52w_avg": 31.395,
+      "pe_5y_median": 30.1383,
+      "pe_5y_pct": 0.8011,
+      "eps_growth": -0.1889,
+      "fcf_conversion": 0.4727,
+      "roe": 0.2245,
+      "debt_equity": 0.0312,
+      "interest_cover": 52.7637,
+      "history_years": 3.7,
+      "basis": "4 quarters",
+      "score": null,
+      "eligible": false,
+      "return_52w": -0.15381244522348814,
+      "forward_pe": null,
+      "eps_revision_90d": null,
+      "target_upside": null,
+      "n_analysts": null,
+      "estimates_source": null,
+      "headlines": null,
+      "fails": [
+        "P/E 34.3 is above its 52-week average 31.4",
+        "P/E 34.3 is above its 5-year median 30.1 (x1.1)",
+        "trailing EPS down -19% on a year ago",
+        "free cash flow only 47% of net income over 3 years"
+      ]
+    },
+    {
+      "ticker": "SUNPHARMA.NS",
+      "sector": "Healthcare",
+      "price": 2084.300048828125,
+      "pe": 45.6083,
+      "pe_52w_avg": 38.4379,
+      "pe_5y_median": 38.4449,
+      "pe_5y_pct": 0.9225,
+      "eps_growth": 0.0022,
+      "fcf_conversion": 0.9594,
+      "roe": 0.1228,
+      "debt_equity": 0.0363,
+      "interest_cover": 45.4097,
+      "history_years": 3.7,
+      "basis": "4 quarters",
+      "score": null,
+      "eligible": false,
+      "return_52w": 0.17359236983565607,
+      "forward_pe": null,
+      "eps_revision_90d": null,
+      "target_upside": null,
+      "n_analysts": null,
+      "estimates_source": null,
+      "headlines": null,
+      "fails": [
+        "P/E 45.6 is above its 52-week average 38.4",
+        "P/E 45.6 is above its 5-year median 38.4 (x1.1)"
+      ]
+    },
+    {
+      "ticker": "CIPLA.NS",
+      "sector": "Healthcare",
+      "price": 1508.4000244140625,
+      "pe": 42.0988,
+      "pe_52w_avg": 27.5358,
+      "pe_5y_median": 29.6089,
+      "pe_5y_pct": 0.9612,
+      "eps_growth": -0.4508,
+      "fcf_conversion": 0.5351,
+      "roe": 0.0818,
+      "debt_equity": 0.0198,
+      "interest_cover": 64.3422,
+      "history_years": 3.7,
+      "basis": "4 quarters",
+      "score": null,
+      "eligible": false,
+      "return_52w": 0.011941533020036532,
+      "forward_pe": null,
+      "eps_revision_90d": null,
+      "target_upside": null,
+      "n_analysts": null,
+      "estimates_source": null,
+      "headlines": null,
+      "fails": [
+        "P/E 42.1 is above its 52-week average 27.5",
+        "P/E 42.1 is above its 5-year median 29.6 (x1.1)",
+        "trailing EPS down -45% on a year ago",
+        "free cash flow only 54% of net income over 3 years"
+      ]
+    },
+    {
+      "ticker": "DRREDDY.NS",
+      "sector": "Healthcare",
+      "price": 1371.0,
+      "pe": 40.8157,
+      "pe_52w_avg": 25.0148,
+      "pe_5y_median": 19.7131,
+      "pe_5y_pct": 0.9783,
+      "eps_growth": -0.5044,
+      "fcf_conversion": 0.3118,
+      "roe": 0.0725,
+      "debt_equity": 0.1872,
+      "interest_cover": 8.8217,
+      "history_years": 3.7,
+      "basis": "4 quarters",
+      "score": null,
+      "eligible": false,
+      "return_52w": 0.1001444822002826,
+      "forward_pe": null,
+      "eps_revision_90d": null,
+      "target_upside": null,
+      "n_analysts": null,
+      "estimates_source": null,
+      "headlines": null,
+      "fails": [
+        "P/E 40.8 is above its 52-week average 25.0",
+        "P/E 40.8 is above its 5-year median 19.7 (x1.1)",
+        "trailing EPS down -50% on a year ago",
+        "free cash flow only 31% of net income over 3 years"
+      ]
+    },
+    {
+      "ticker": "APOLLOHOSP.NS",
+      "sector": "Healthcare",
+      "price": 9566.0,
+      "pe": 61.3755,
+      "pe_52w_avg": 66.8679,
+      "pe_5y_median": 88.1464,
+      "pe_5y_pct": 0.0935,
+      "eps_growth": 0.5499,
+      "fcf_conversion": 0.4901,
+      "roe": 0.2114,
+      "debt_equity": 0.7685,
+      "interest_cover": 7.6629,
+      "history_years": 3.7,
+      "basis": "4 quarters",
+      "score": null,
+      "eligible": false,
+      "return_52w": 0.34903398674375974,
+      "forward_pe": null,
+      "eps_revision_90d": null,
+      "target_upside": null,
+      "n_analysts": null,
+      "estimates_source": null,
+      "headlines": null,
+      "fails": [
+        "P/E 61.4 outside 5-60",
+        "free cash flow only 49% of net income over 3 years"
+      ]
+    },
+    {
+      "ticker": "DIVISLAB.NS",
+      "sector": "Healthcare",
+      "price": 12602.0,
+      "pe": 99.4398,
+      "pe_52w_avg": 80.0911,
+      "pe_5y_median": 77.0689,
+      "pe_5y_pct": 0.9282,
+      "eps_growth": 0.5356,
+      "fcf_conversion": 0.1087,
+      "roe": 0.1869,
+      "debt_equity": 0.0003,
+      "interest_cover": 143.8387,
+      "history_years": 3.7,
+      "basis": "4 quarters",
+      "score": null,
+      "eligible": false,
+      "return_52w": 1.0022243406418814,
+      "forward_pe": null,
+      "eps_revision_90d": null,
+      "target_upside": null,
+      "n_analysts": null,
+      "estimates_source": null,
+      "headlines": null,
+      "fails": [
+        "P/E 99.4 outside 5-60",
+        "P/E 99.4 is above its 52-week average 80.1",
+        "P/E 99.4 is above its 5-year median 77.1 (x1.1)",
+        "P/E 99.4 is over 1.5x the sector median 53.5",
+        "free cash flow only 11% of net income over 3 years"
+      ]
+    },
+    {
+      "ticker": "TORNTPHARM.NS",
+      "sector": "Healthcare",
+      "price": 5184.5,
+      "pe": 87.576,
+      "pe_52w_avg": 75.4028,
+      "pe_5y_median": 67.1295,
+      "pe_5y_pct": 0.9989,
+      "eps_growth": 0.0483,
+      "fcf_conversion": 1.2479,
+      "roe": 0.1156,
+      "debt_equity": 0.7678,
+      "interest_cover": 4.1749,
+      "history_years": 3.7,
+      "basis": "4 quarters",
+      "score": null,
+      "eligible": false,
+      "return_52w": 0.377427703848249,
+      "forward_pe": null,
+      "eps_revision_90d": null,
+      "target_upside": null,
+      "n_analysts": null,
+      "estimates_source": null,
+      "headlines": null,
+      "fails": [
+        "P/E 87.6 outside 5-60",
+        "P/E 87.6 is above its 52-week average 75.4",
+        "P/E 87.6 is above its 5-year median 67.1 (x1.1)",
+        "P/E 87.6 is over 1.5x the sector median 53.5"
+      ]
+    },
+    {
+      "ticker": "ZYDUSLIFE.NS",
+      "sector": "Healthcare",
+      "price": 1253.199951171875,
+      "pe": 30.0961,
+      "pe_52w_avg": 22.9656,
+      "pe_5y_median": 25.5663,
+      "pe_5y_pct": 0.7161,
+      "eps_growth": -0.074,
+      "fcf_conversion": 0.5082,
+      "roe": 0.1503,
+      "debt_equity": 0.5021,
+      "interest_cover": 10.3663,
+      "history_years": 3.7,
+      "basis": "4 quarters",
+      "score": null,
+      "eligible": false,
+      "return_52w": 0.36180380458774786,
+      "forward_pe": null,
+      "eps_revision_90d": null,
+      "target_upside": null,
+      "n_analysts": null,
+      "estimates_source": null,
+      "headlines": null,
+      "fails": [
+        "P/E 30.1 is above its 52-week average 23.0",
+        "P/E 30.1 is above its 5-year median 25.6 (x1.1)",
+        "free cash flow only 51% of net income over 3 years"
+      ]
+    },
+    {
+      "ticker": "MAXHEALTH.NS",
+      "sector": "Healthcare",
+      "price": 1106.5,
+      "pe": 78.3086,
+      "pe_52w_avg": 79.5519,
+      "pe_5y_median": 84.6679,
+      "pe_5y_pct": 0.4436,
+      "eps_growth": 0.2834,
+      "fcf_conversion": 0.2735,
+      "roe": 0.1219,
+      "debt_equity": 0.3349,
+      "interest_cover": 7.6613,
+      "history_years": 3.7,
+      "basis": "4 quarters",
+      "score": null,
+      "eligible": false,
+      "return_52w": 0.02958969970497316,
+      "forward_pe": null,
+      "eps_revision_90d": null,
+      "target_upside": null,
+      "n_analysts": null,
+      "estimates_source": null,
+      "headlines": null,
+      "fails": [
+        "P/E 78.3 outside 5-60",
+        "free cash flow only 27% of net income over 3 years"
+      ]
+    },
+    {
+      "ticker": "TATASTEEL.NS",
+      "sector": "Metals & Mining",
+      "price": 162.25999450683594,
+      "pe": 17.4473,
+      "pe_52w_avg": 43.6182,
+      "pe_5y_median": 21.9156,
+      "pe_5y_pct": 0.1526,
+      "eps_growth": 2.3942,
+      "fcf_conversion": 3.0753,
+      "roe": 0.1118,
+      "debt_equity": 0.9868,
+      "interest_cover": 3.4567,
+      "history_years": 3.7,
+      "basis": "4 quarters",
+      "score": null,
+      "eligible": false,
+      "return_52w": 0.009896037567752591,
+      "forward_pe": null,
+      "eps_revision_90d": null,
+      "target_upside": null,
+      "n_analysts": null,
+      "estimates_source": null,
+      "headlines": null,
+      "fails": [
+        "P/E 17.4 is over 1.5x the sector median 11.0",
+        "interest cover 3.5x below 4.0x"
+      ]
+    },
+    {
+      "ticker": "JSWSTEEL.NS",
+      "sector": "Metals & Mining",
+      "price": 1312.5,
+      "pe": 11.2855,
+      "pe_52w_avg": 44.6058,
+      "pe_5y_median": 45.2625,
+      "pe_5y_pct": 0.0091,
+      "eps_growth": 7.1215,
+      "fcf_conversion": 0.4325,
+      "roe": 0.251,
+      "debt_equity": 0.7975,
+      "interest_cover": 5.7579,
+      "history_years": 3.7,
+      "basis": "4 quarters",
+      "score": null,
+      "eligible": false,
+      "return_52w": 0.18478059410487901,
+      "forward_pe": null,
+      "eps_revision_90d": null,
+      "target_upside": null,
+      "n_analysts": null,
+      "estimates_source": null,
+      "headlines": null,
+      "fails": [
+        "free cash flow only 43% of net income over 3 years"
+      ]
+    },
+    {
+      "ticker": "HINDALCO.NS",
+      "sector": "Metals & Mining",
+      "price": 925.0,
+      "pe": 10.7259,
+      "pe_52w_avg": 13.7697,
+      "pe_5y_median": 12.9064,
+      "pe_5y_pct": 0.2486,
+      "eps_growth": 0.1993,
+      "fcf_conversion": -0.1961,
+      "roe": 0.1202,
+      "debt_equity": 0.7085,
+      "interest_cover": 7.8726,
+      "history_years": 3.7,
+      "basis": "4 quarters",
+      "score": null,
+      "eligible": false,
+      "return_52w": 0.13790130670341538,
+      "forward_pe": null,
+      "eps_revision_90d": null,
+      "target_upside": null,
+      "n_analysts": null,
+      "estimates_source": null,
+      "headlines": null,
+      "fails": [
+        "free cash flow only -20% of net income over 3 years"
+      ]
+    },
+    {
+      "ticker": "VEDL.NS",
+      "sector": "Metals & Mining",
+      "price": 226.77999877929688,
+      "pe": 4.1421,
+      "pe_52w_avg": 10.1399,
+      "pe_5y_median": 11.8473,
+      "pe_5y_pct": 0.0,
+      "eps_growth": 0.4166,
+      "fcf_conversion": 1.6408,
+      "roe": 1.6873,
+      "debt_equity": 2.4381,
+      "interest_cover": 9.5062,
+      "history_years": 3.7,
+      "basis": "4 quarters",
+      "score": null,
+      "eligible": false,
+      "return_52w": -0.5606316224885598,
+      "forward_pe": null,
+      "eps_revision_90d": null,
+      "target_upside": null,
+      "n_analysts": null,
+      "estimates_source": null,
+      "headlines": null,
+      "fails": [
+        "P/E 4.1 outside 5-60",
+        "debt/equity 2.44 above 1.5"
+      ]
+    },
+    {
+      "ticker": "JINDALSTEL.NS",
+      "sector": "Metals & Mining",
+      "price": 1101.0,
+      "pe": 38.0969,
+      "pe_52w_avg": 39.5284,
+      "pe_5y_median": 24.8478,
+      "pe_5y_pct": 0.7891,
+      "eps_growth": 0.0384,
+      "fcf_conversion": -0.3847,
+      "roe": 0.0545,
+      "debt_equity": 0.4269,
+      "interest_cover": 2.8853,
+      "history_years": 3.7,
+      "basis": "4 quarters",
+      "score": null,
+      "eligible": false,
+      "return_52w": 0.0979258211033256,
+      "forward_pe": null,
+      "eps_revision_90d": null,
+      "target_upside": null,
+      "n_analysts": null,
+      "estimates_source": null,
+      "headlines": null,
+      "fails": [
+        "P/E 38.1 is above its 5-year median 24.8 (x1.1)",
+        "P/E 38.1 is over 1.5x the sector median 11.0",
+        "free cash flow only -38% of net income over 3 years",
+        "interest cover 2.9x below 4.0x"
+      ]
+    },
+    {
+      "ticker": "HINDZINC.NS",
+      "sector": "Metals & Mining",
+      "price": 532.5,
+      "pe": 10.8011,
+      "pe_52w_avg": 19.0927,
+      "pe_5y_median": 18.8816,
+      "pe_5y_pct": 0.0091,
+      "eps_growth": 1.0123,
+      "fcf_conversion": 0.9819,
+      "roe": 0.6951,
+      "debt_equity": 0.2221,
+      "interest_cover": 47.2907,
+      "history_years": 3.7,
+      "basis": "4 quarters",
+      "score": 0.8234,
+      "eligible": true,
+      "return_52w": 0.08352830760674745,
+      "forward_pe": 10.57,
+      "eps_revision_90d": 0.239,
+      "target_upside": 0.1995,
+      "n_analysts": 14,
+      "estimates_source": "Yahoo Finance",
+      "headlines": [
+        {
+          "title": "Hindustan Zinc approves $8.5bn expansion to double metal production",
+          "publisher": "Mining Technology",
+          "date": "2026-11-18"
+        },
+        {
+          "title": "Inox Green to acquire Wind World India\u2019s IPP and O&M assets",
+          "publisher": "Power Technology",
+          "date": "2026-02-19"
+        },
+        {
+          "title": "Hindustan Zinc Ltd (BOM:500188) Q3 2026 Earnings Call Highlights: Record Revenue and Profit ...",
+          "publisher": "GuruFocus.com",
+          "date": "2026-01-22"
+        }
+      ],
+      "fails": []
+    },
+    {
+      "ticker": "BEL.NS",
+      "sector": "Capital Goods",
+      "price": 423.20001220703125,
+      "pe": 48.3657,
+      "pe_52w_avg": 52.6626,
+      "pe_5y_median": 52.1376,
+      "pe_5y_pct": 0.3216,
+      "eps_growth": 0.2019,
+      "fcf_conversion": 0.2678,
+      "roe": 0.2437,
+      "debt_equity": 0.0032,
+      "interest_cover": 1150.6631,
+      "history_years": 3.7,
+      "basis": "4 quarters",
+      "score": null,
+      "eligible": false,
+      "return_52w": 0.08666067259501986,
+      "forward_pe": null,
+      "eps_revision_90d": null,
+      "target_upside": null,
+      "n_analysts": null,
+      "estimates_source": null,
+      "headlines": null,
+      "fails": [
+        "free cash flow only 27% of net income over 3 years"
+      ]
+    },
+    {
+      "ticker": "HAL.NS",
+      "sector": "Capital Goods",
+      "price": 5485.0,
+      "pe": 38.2603,
+      "pe_52w_avg": 34.125,
+      "pe_5y_median": 35.4098,
+      "pe_5y_pct": 0.7229,
+      "eps_growth": 0.1462,
+      "fcf_conversion": 1.0642,
+      "roe": 0.2179,
+      "debt_equity": 0.0002,
+      "interest_cover": 2187.8185,
+      "history_years": 3.7,
+      "basis": "4 quarters",
+      "score": null,
+      "eligible": false,
+      "return_52w": 0.2746920752963049,
+      "forward_pe": null,
+      "eps_revision_90d": null,
+      "target_upside": null,
+      "n_analysts": null,
+      "estimates_source": null,
+      "headlines": null,
+      "fails": [
+        "P/E 38.3 is above its 52-week average 34.1"
+      ]
+    },
+    {
+      "ticker": "ABB.NS",
+      "sector": "Capital Goods",
+      "price": 7448.0,
+      "pe": 52.2337,
+      "pe_52w_avg": 69.3101,
+      "pe_5y_median": 87.2686,
+      "pe_5y_pct": 0.0674,
+      "eps_growth": 0.6145,
+      "fcf_conversion": 0.6829,
+      "roe": 0.3235,
+      "debt_equity": 0.0155,
+      "interest_cover": 131.0718,
+      "history_years": 4.0,
+      "basis": "4 quarters",
+      "score": null,
+      "eligible": false,
+      "return_52w": 0.4555403556771547,
+      "forward_pe": null,
+      "eps_revision_90d": null,
+      "target_upside": null,
+      "n_analysts": null,
+      "estimates_source": null,
+      "headlines": null,
+      "fails": [
+        "free cash flow only 68% of net income over 3 years"
+      ]
+    },
+    {
+      "ticker": "SIEMENS.NS",
+      "sector": "Capital Goods",
+      "price": 3765.0,
+      "pe": 40.6851,
+      "pe_52w_avg": 51.9467,
+      "pe_5y_median": 48.0191,
+      "pe_5y_pct": 0.1812,
+      "eps_growth": 0.5648,
+      "fcf_conversion": 0.3693,
+      "roe": 0.2085,
+      "debt_equity": 0.0244,
+      "interest_cover": 50.4822,
+      "history_years": 4.2,
+      "basis": "4 quarters",
+      "score": null,
+      "eligible": false,
+      "return_52w": 0.1750203037806748,
+      "forward_pe": null,
+      "eps_revision_90d": null,
+      "target_upside": null,
+      "n_analysts": null,
+      "estimates_source": null,
+      "headlines": null,
+      "fails": [
+        "free cash flow only 37% of net income over 3 years"
+      ]
+    },
+    {
+      "ticker": "CGPOWER.NS",
+      "sector": "Capital Goods",
+      "price": null,
+      "pe": null,
+      "pe_52w_avg": null,
+      "pe_5y_median": null,
+      "pe_5y_pct": null,
+      "eps_growth": null,
+      "fcf_conversion": null,
+      "roe": null,
+      "debt_equity": null,
+      "interest_cover": null,
+      "history_years": null,
+      "basis": null,
+      "score": null,
+      "eligible": false,
+      "return_52w": null,
+      "forward_pe": null,
+      "eps_revision_90d": null,
+      "target_upside": null,
+      "n_analysts": null,
+      "estimates_source": null,
+      "headlines": null,
+      "fails": [
+        "no price",
+        "only 0 years of reported results (need 3)",
+        "no positive trailing earnings",
+        "earnings trend not assessed",
+        "cash conversion not assessed",
+        "debt/equity not assessed"
+      ]
+    },
+    {
+      "ticker": "MAZDOCK.NS",
+      "sector": "Capital Goods",
+      "price": 1873.800048828125,
+      "pe": 30.8191,
+      "pe_52w_avg": 36.83,
+      "pe_5y_median": 41.2933,
+      "pe_5y_pct": 0.0844,
+      "eps_growth": 0.0162,
+      "fcf_conversion": -0.1239,
+      "roe": 0.2345,
+      "debt_equity": 0.0775,
+      "interest_cover": 38.3106,
+      "history_years": 3.7,
+      "basis": "4 quarters",
+      "score": null,
+      "eligible": false,
+      "return_52w": -0.24719779224929317,
+      "forward_pe": null,
+      "eps_revision_90d": null,
+      "target_upside": null,
+      "n_analysts": null,
+      "estimates_source": null,
+      "headlines": null,
+      "fails": [
+        "free cash flow only -12% of net income over 3 years"
+      ]
+    },
+    {
+      "ticker": "SOLARINDS.NS",
+      "sector": "Capital Goods",
+      "price": 19985.0,
+      "pe": 79.8985,
+      "pe_52w_avg": 97.7644,
+      "pe_5y_median": 101.3905,
+      "pe_5y_pct": 0.1781,
+      "eps_growth": 0.8715,
+      "fcf_conversion": 0.3195,
+      "roe": 0.295,
+      "debt_equity": 0.2833,
+      "interest_cover": 19.482,
+      "history_years": 3.7,
+      "basis": "4 quarters",
+      "score": null,
+      "eligible": false,
+      "return_52w": 0.6070279832743648,
+      "forward_pe": null,
+      "eps_revision_90d": null,
+      "target_upside": null,
+      "n_analysts": null,
+      "estimates_source": null,
+      "headlines": null,
+      "fails": [
+        "P/E 79.9 outside 5-60",
+        "P/E 79.9 is over 1.5x the sector median 44.5",
+        "free cash flow only 32% of net income over 3 years"
+      ]
+    },
+    {
+      "ticker": "LT.NS",
+      "sector": "Construction",
+      "price": 4290.0,
+      "pe": 33.0458,
+      "pe_52w_avg": 34.413,
+      "pe_5y_median": 36.6261,
+      "pe_5y_pct": 0.1836,
+      "eps_growth": 0.188,
+      "fcf_conversion": 0.6884,
+      "roe": 0.1581,
+      "debt_equity": 1.2413,
+      "interest_cover": 14.0114,
+      "history_years": 3.7,
+      "basis": "4 quarters",
+      "score": null,
+      "eligible": false,
+      "return_52w": 0.07317073170731714,
+      "forward_pe": null,
+      "eps_revision_90d": null,
+      "target_upside": null,
+      "n_analysts": null,
+      "estimates_source": null,
+      "headlines": null,
+      "fails": [
+        "free cash flow only 69% of net income over 3 years"
+      ]
+    },
+    {
+      "ticker": "ULTRACEMCO.NS",
+      "sector": "Construction Materials",
+      "price": 11990.0,
+      "pe": 40.0963,
+      "pe_52w_avg": 48.2184,
+      "pe_5y_median": 48.2892,
+      "pe_5y_pct": 0.0684,
+      "eps_growth": 0.4578,
+      "fcf_conversion": 0.4278,
+      "roe": 0.1196,
+      "debt_equity": 0.398,
+      "interest_cover": 6.9495,
+      "history_years": 3.7,
+      "basis": "4 quarters",
+      "score": null,
+      "eligible": false,
+      "return_52w": 0.050464342036095955,
+      "forward_pe": null,
+      "eps_revision_90d": null,
+      "target_upside": null,
+      "n_analysts": null,
+      "estimates_source": null,
+      "headlines": null,
+      "fails": [
+        "free cash flow only 43% of net income over 3 years"
+      ]
+    },
+    {
+      "ticker": "GRASIM.NS",
+      "sector": "Construction Materials",
+      "price": 3137.10009765625,
+      "pe": 43.4201,
+      "pe_52w_avg": 44.924,
+      "pe_5y_median": 32.0517,
+      "pe_5y_pct": 0.6933,
+      "eps_growth": 0.3018,
+      "fcf_conversion": -6.8541,
+      "roe": 0.0458,
+      "debt_equity": 2.3922,
+      "interest_cover": 5.1656,
+      "history_years": 3.7,
+      "basis": "4 quarters",
+      "score": null,
+      "eligible": false,
+      "return_52w": 0.1424253815208485,
+      "forward_pe": null,
+      "eps_revision_90d": null,
+      "target_upside": null,
+      "n_analysts": null,
+      "estimates_source": null,
+      "headlines": null,
+      "fails": [
+        "P/E 43.4 is above its 5-year median 32.1 (x1.1)",
+        "free cash flow only -685% of net income over 3 years",
+        "debt/equity 2.39 above 1.5"
+      ]
+    },
+    {
+      "ticker": "AMBUJACEM.NS",
+      "sector": "Construction Materials",
+      "price": 351.0,
+      "pe": 31.0895,
+      "pe_52w_avg": 25.5869,
+      "pe_5y_median": 33.8093,
+      "pe_5y_pct": 0.2834,
+      "eps_growth": -0.3552,
+      "fcf_conversion": -0.4974,
+      "roe": 0.047,
+      "debt_equity": 0.0168,
+      "interest_cover": 10.9052,
+      "history_years": 4.0,
+      "basis": "4 quarters",
+      "score": null,
+      "eligible": false,
+      "return_52w": -0.3415251701753629,
+      "forward_pe": null,
+      "eps_revision_90d": null,
+      "target_upside": null,
+      "n_analysts": null,
+      "estimates_source": null,
+      "headlines": null,
+      "fails": [
+        "P/E 31.1 is above its 52-week average 25.6",
+        "trailing EPS down -36% on a year ago",
+        "free cash flow only -50% of net income over 3 years"
+      ]
+    },
+    {
+      "ticker": "SHREECEM.NS",
+      "sector": "Construction Materials",
+      "price": 23395.0,
+      "pe": 53.3098,
+      "pe_52w_avg": 65.8775,
+      "pe_5y_median": 69.2196,
+      "pe_5y_pct": 0.3626,
+      "eps_growth": 0.4103,
+      "fcf_conversion": 0.5412,
+      "roe": 0.0664,
+      "debt_equity": 0.0913,
+      "interest_cover": 10.1144,
+      "history_years": 3.7,
+      "basis": "4 quarters",
+      "score": null,
+      "eligible": false,
+      "return_52w": -0.10363984674329507,
+      "forward_pe": null,
+      "eps_revision_90d": null,
+      "target_upside": null,
+      "n_analysts": null,
+      "estimates_source": null,
+      "headlines": null,
+      "fails": [
+        "free cash flow only 54% of net income over 3 years"
+      ]
+    },
+    {
+      "ticker": "NTPC.NS",
+      "sector": "Power",
+      "price": 318.6000061035156,
+      "pe": 10.3948,
+      "pe_52w_avg": 13.2844,
+      "pe_5y_median": 14.5585,
+      "pe_5y_pct": 0.0148,
+      "eps_growth": 0.2686,
+      "fcf_conversion": 0.3547,
+      "roe": 0.1392,
+      "debt_equity": 1.3094,
+      "interest_cover": 3.2036,
+      "history_years": 3.7,
+      "basis": "4 quarters",
+      "score": null,
+      "eligible": false,
+      "return_52w": -0.003908081838821187,
+      "forward_pe": null,
+      "eps_revision_90d": null,
+      "target_upside": null,
+      "n_analysts": null,
+      "estimates_source": null,
+      "headlines": null,
+      "fails": [
+        "free cash flow only 35% of net income over 3 years",
+        "interest cover 3.2x below 4.0x"
+      ]
+    },
+    {
+      "ticker": "POWERGRID.NS",
+      "sector": "Power",
+      "price": 264.1499938964844,
+      "pe": 15.2512,
+      "pe_52w_avg": 16.621,
+      "pe_5y_median": 16.9602,
+      "pe_5y_pct": 0.2189,
+      "eps_growth": 0.0377,
+      "fcf_conversion": 0.8851,
+      "roe": 0.1517,
+      "debt_equity": 1.4171,
+      "interest_cover": 3.1345,
+      "history_years": 3.7,
+      "basis": "4 quarters",
+      "score": null,
+      "eligible": false,
+      "return_52w": -0.0015119785104560357,
+      "forward_pe": null,
+      "eps_revision_90d": null,
+      "target_upside": null,
+      "n_analysts": null,
+      "estimates_source": null,
+      "headlines": null,
+      "fails": [
+        "interest cover 3.1x below 4.0x"
+      ]
+    },
+    {
+      "ticker": "TATAPOWER.NS",
+      "sector": "Power",
+      "price": 325.04998779296875,
+      "pe": 24.1493,
+      "pe_52w_avg": 30.7969,
+      "pe_5y_median": 31.9161,
+      "pe_5y_pct": 0.1003,
+      "eps_growth": 0.0846,
+      "fcf_conversion": -1.1416,
+      "roe": 0.104,
+      "debt_equity": 2.0323,
+      "interest_cover": 2.3466,
+      "history_years": 3.7,
+      "basis": "4 quarters",
+      "score": null,
+      "eligible": false,
+      "return_52w": -0.13607976666320598,
+      "forward_pe": null,
+      "eps_revision_90d": null,
+      "target_upside": null,
+      "n_analysts": null,
+      "estimates_source": null,
+      "headlines": null,
+      "fails": [
+        "free cash flow only -114% of net income over 3 years",
+        "debt/equity 2.03 above 1.5",
+        "interest cover 2.3x below 4.0x"
+      ]
+    },
+    {
+      "ticker": "ADANIPOWER.NS",
+      "sector": "Power",
+      "price": 191.5800018310547,
+      "pe": 20.273,
+      "pe_52w_avg": 27.3529,
+      "pe_5y_median": 18.8266,
+      "pe_5y_pct": 0.5234,
+      "eps_growth": 0.4628,
+      "fcf_conversion": 0.4136,
+      "roe": 0.2374,
+      "debt_equity": 0.8216,
+      "interest_cover": 7.1672,
+      "history_years": 3.7,
+      "basis": "4 quarters",
+      "score": null,
+      "eligible": false,
+      "return_52w": 0.35105781176271833,
+      "forward_pe": null,
+      "eps_revision_90d": null,
+      "target_upside": null,
+      "n_analysts": null,
+      "estimates_source": null,
+      "headlines": null,
+      "fails": [
+        "free cash flow only 41% of net income over 3 years"
+      ]
+    },
+    {
+      "ticker": "ADANIGREEN.NS",
+      "sector": "Power",
+      "price": 1131.5,
+      "pe": 102.8636,
+      "pe_52w_avg": 129.7401,
+      "pe_5y_median": 159.5968,
+      "pe_5y_pct": 0.0205,
+      "eps_growth": 0.3142,
+      "fcf_conversion": -10.2445,
+      "roe": 0.0868,
+      "debt_equity": 5.3418,
+      "interest_cover": 1.322,
+      "history_years": 3.7,
+      "basis": "4 quarters",
+      "score": null,
+      "eligible": false,
+      "return_52w": 0.1327459929372996,
+      "forward_pe": null,
+      "eps_revision_90d": null,
+      "target_upside": null,
+      "n_analysts": null,
+      "estimates_source": null,
+      "headlines": null,
+      "fails": [
+        "P/E 102.9 outside 5-60",
+        "P/E 102.9 is over 1.5x the sector median 24.1",
+        "free cash flow only -1024% of net income over 3 years",
+        "debt/equity 5.34 above 1.5",
+        "interest cover 1.3x below 4.0x"
+      ]
+    },
+    {
+      "ticker": "ADANIENSOL.NS",
+      "sector": "Power",
+      "price": 1327.0999755859375,
+      "pe": 42.99,
+      "pe_52w_avg": 90.114,
+      "pe_5y_median": 91.2353,
+      "pe_5y_pct": 0.0034,
+      "eps_growth": 2.411,
+      "fcf_conversion": -0.7055,
+      "roe": 0.1185,
+      "debt_equity": 1.6548,
+      "interest_cover": 2.1715,
+      "history_years": 3.7,
+      "basis": "4 quarters",
+      "score": null,
+      "eligible": false,
+      "return_52w": 0.3616868549458705,
+      "forward_pe": null,
+      "eps_revision_90d": null,
+      "target_upside": null,
+      "n_analysts": null,
+      "estimates_source": null,
+      "headlines": null,
+      "fails": [
+        "P/E 43.0 is over 1.5x the sector median 24.1",
+        "free cash flow only -71% of net income over 3 years",
+        "debt/equity 1.65 above 1.5",
+        "interest cover 2.2x below 4.0x"
+      ]
+    },
+    {
+      "ticker": "JSWENERGY.NS",
+      "sector": "Power",
+      "price": 493.04998779296875,
+      "pe": 38.9148,
+      "pe_52w_avg": 44.6282,
+      "pe_5y_median": 46.9628,
+      "pe_5y_pct": 0.0753,
+      "eps_growth": 0.1333,
+      "fcf_conversion": -0.8594,
+      "roe": 0.0632,
+      "debt_equity": 2.2486,
+      "interest_cover": 1.3306,
+      "history_years": 3.7,
+      "basis": "4 quarters",
+      "score": null,
+      "eligible": false,
+      "return_52w": 0.09275260295590337,
+      "forward_pe": null,
+      "eps_revision_90d": null,
+      "target_upside": null,
+      "n_analysts": null,
+      "estimates_source": null,
+      "headlines": null,
+      "fails": [
+        "P/E 38.9 is over 1.5x the sector median 24.1",
+        "free cash flow only -86% of net income over 3 years",
+        "debt/equity 2.25 above 1.5",
+        "interest cover 1.3x below 4.0x"
+      ]
+    },
+    {
+      "ticker": "TITAN.NS",
+      "sector": "Consumer Durables",
+      "price": 4734.0,
+      "pe": 59.7576,
+      "pe_52w_avg": 90.2595,
+      "pe_5y_median": 89.3253,
+      "pe_5y_pct": 0.0148,
+      "eps_growth": 1.1064,
+      "fcf_conversion": 0.3911,
+      "roe": 0.3851,
+      "debt_equity": 2.1856,
+      "interest_cover": null,
+      "history_years": 3.7,
+      "basis": "4 quarters",
+      "score": null,
+      "eligible": false,
+      "return_52w": 0.22992985190958692,
+      "forward_pe": null,
+      "eps_revision_90d": null,
+      "target_upside": null,
+      "n_analysts": null,
+      "estimates_source": null,
+      "headlines": null,
+      "fails": [
+        "free cash flow only 39% of net income over 3 years",
+        "debt/equity 2.19 above 1.5"
+      ]
+    },
+    {
+      "ticker": "ASIANPAINT.NS",
+      "sector": "Consumer Durables",
+      "price": 2583.300048828125,
+      "pe": 51.195,
+      "pe_52w_avg": 58.9632,
+      "pe_5y_median": 61.4379,
+      "pe_5y_pct": 0.2452,
+      "eps_growth": 0.3192,
+      "fcf_conversion": 0.8773,
+      "roe": 0.2226,
+      "debt_equity": 0.2114,
+      "interest_cover": 32.7532,
+      "history_years": 3.7,
+      "basis": "4 quarters",
+      "score": 0.4632,
+      "eligible": true,
+      "return_52w": -0.07607294390982655,
+      "forward_pe": 42.33,
+      "eps_revision_90d": -0.0139,
+      "target_upside": 0.0703,
+      "n_analysts": 34,
+      "estimates_source": "Yahoo Finance",
+      "headlines": [
+        {
+          "title": "Asian Paints Ltd (BOM:500820) (Q1 2027) Earnings Call Highlights: Strong Volume Growth Amidst ...",
+          "publisher": "GuruFocus.com",
+          "date": "2026-07-31"
+        },
+        {
+          "title": "India's Asian Paints maintains FY27 growth target, sees no immediate price hikes",
+          "publisher": "Reuters",
+          "date": "2026-07-29"
+        },
+        {
+          "title": "Asian Paints Ltd (BOM:500820) (Q4 FY26) Earnings Call Highlights: Strong Volume Growth and ...",
+          "publisher": "GuruFocus.com",
+          "date": "2026-05-29"
+        }
+      ],
+      "fails": []
+    },
+    {
+      "ticker": "HAVELLS.NS",
+      "sector": "Consumer Durables",
+      "price": 1084.4000244140625,
+      "pe": 40.9208,
+      "pe_52w_avg": 49.3537,
+      "pe_5y_median": 74.8866,
+      "pe_5y_pct": 0.0205,
+      "eps_growth": 0.1286,
+      "fcf_conversion": 0.4537,
+      "roe": 0.1702,
+      "debt_equity": 0.0244,
+      "interest_cover": 71.6269,
+      "history_years": 3.7,
+      "basis": "4 quarters",
+      "score": null,
+      "eligible": false,
+      "return_52w": -0.23623046406491888,
+      "forward_pe": null,
+      "eps_revision_90d": null,
+      "target_upside": null,
+      "n_analysts": null,
+      "estimates_source": null,
+      "headlines": null,
+      "fails": [
+        "free cash flow only 45% of net income over 3 years"
+      ]
+    },
+    {
+      "ticker": "TRENT.NS",
+      "sector": "Consumer Services",
+      "price": 3155.300048828125,
+      "pe": 88.7567,
+      "pe_52w_avg": 92.1387,
+      "pe_5y_median": 191.4329,
+      "pe_5y_pct": 0.1129,
+      "eps_growth": 0.2256,
+      "fcf_conversion": 0.4017,
+      "roe": 0.244,
+      "debt_equity": 0.2997,
+      "interest_cover": 15.0802,
+      "history_years": 3.7,
+      "basis": "4 quarters",
+      "score": null,
+      "eligible": false,
+      "return_52w": -0.2276643353768224,
+      "forward_pe": null,
+      "eps_revision_90d": null,
+      "target_upside": null,
+      "n_analysts": null,
+      "estimates_source": null,
+      "headlines": null,
+      "fails": [
+        "P/E 88.8 outside 5-60",
+        "free cash flow only 40% of net income over 3 years"
+      ]
+    },
+    {
+      "ticker": "ETERNAL.NS",
+      "sector": "Consumer Services",
+      "price": 406.95001220703125,
+      "pe": 767.8302,
+      "pe_52w_avg": 593.8256,
+      "pe_5y_median": 567.95,
+      "pe_5y_pct": 0.9668,
+      "eps_growth": -0.0862,
+      "fcf_conversion": -1.0579,
+      "roe": 0.0158,
+      "debt_equity": 0.1841,
+      "interest_cover": 2.822,
+      "history_years": 3.7,
+      "basis": "4 quarters",
+      "score": null,
+      "eligible": false,
+      "return_52w": 0.3950976865856366,
+      "forward_pe": null,
+      "eps_revision_90d": null,
+      "target_upside": null,
+      "n_analysts": null,
+      "estimates_source": null,
+      "headlines": null,
+      "fails": [
+        "P/E 767.8 outside 5-60",
+        "P/E 767.8 is above its 52-week average 593.8",
+        "P/E 767.8 is above its 5-year median 568.0 (x1.1)",
+        "P/E 767.8 is over 1.5x the sector median 74.0",
+        "free cash flow only -106% of net income over 3 years",
+        "interest cover 2.8x below 4.0x"
+      ]
+    },
+    {
+      "ticker": "DMART.NS",
+      "sector": "Consumer Services",
+      "price": 3538.0,
+      "pe": 73.9858,
+      "pe_52w_avg": 88.1747,
+      "pe_5y_median": 101.5181,
+      "pe_5y_pct": 0.0422,
+      "eps_growth": 0.1523,
+      "fcf_conversion": -0.1938,
+      "roe": 0.1194,
+      "debt_equity": 0.1634,
+      "interest_cover": 22.8775,
+      "history_years": 3.7,
+      "basis": "4 quarters",
+      "score": null,
+      "eligible": false,
+      "return_52w": -0.09514066496163687,
+      "forward_pe": null,
+      "eps_revision_90d": null,
+      "target_upside": null,
+      "n_analysts": null,
+      "estimates_source": null,
+      "headlines": null,
+      "fails": [
+        "P/E 74.0 outside 5-60",
+        "free cash flow only -19% of net income over 3 years"
+      ]
+    },
+    {
+      "ticker": "NAUKRI.NS",
+      "sector": "Consumer Services",
+      "price": 1263.0,
+      "pe": 46.4851,
+      "pe_52w_avg": 60.7508,
+      "pe_5y_median": 92.8388,
+      "pe_5y_pct": 0.0665,
+      "eps_growth": 0.8321,
+      "fcf_conversion": 0.8258,
+      "roe": 0.0382,
+      "debt_equity": 0.0052,
+      "interest_cover": 102.9294,
+      "history_years": 3.7,
+      "basis": "4 quarters",
+      "score": 0.6234,
+      "eligible": true,
+      "return_52w": -0.08232220068915663,
+      "forward_pe": 53.51,
+      "eps_revision_90d": 0.0069,
+      "target_upside": 0.158,
+      "n_analysts": 22,
+      "estimates_source": "Yahoo Finance",
+      "headlines": [
+        {
+          "title": "Our Pick Of The Best Indian Founder Led Stocks In December 2026",
+          "publisher": "Simply Wall St.",
+          "date": "2026-12-10"
+        },
+        {
+          "title": "3 Indian Founder Led Stocks With Earnings Growth Up To 52%",
+          "publisher": "Simply Wall St.",
+          "date": "2026-11-21"
+        },
+        {
+          "title": "Info Edge (India) Ltd (BOM:532777) (Q1 2027) Earnings Call Highlights: AI-Driven Growth and ...",
+          "publisher": "GuruFocus.com",
+          "date": "2026-08-10"
+        },
+        {
+          "title": "Info Edge (India) Ltd (BOM:532777) Q4 2026 Earnings Call Highlights: Strong Revenue Growth and ...",
+          "publisher": "GuruFocus.com",
+          "date": "2026-05-22"
+        }
+      ],
+      "fails": []
+    },
+    {
+      "ticker": "INDHOTEL.NS",
+      "sector": "Consumer Services",
+      "price": 907.0,
+      "pe": 58.4031,
+      "pe_52w_avg": 50.3082,
+      "pe_5y_median": 58.1445,
+      "pe_5y_pct": 0.5188,
+      "eps_growth": 0.159,
+      "fcf_conversion": 0.723,
+      "roe": 0.1621,
+      "debt_equity": 0.2544,
+      "interest_cover": 14.3784,
+      "history_years": 3.7,
+      "basis": "4 quarters",
+      "score": null,
+      "eligible": false,
+      "return_52w": 0.2463071109584336,
+      "forward_pe": null,
+      "eps_revision_90d": null,
+      "target_upside": null,
+      "n_analysts": null,
+      "estimates_source": null,
+      "headlines": null,
+      "fails": [
+        "P/E 58.4 is above its 52-week average 50.3"
+      ]
+    },
+    {
+      "ticker": "SWIGGY.NS",
+      "sector": "Consumer Services",
+      "price": 219.27999877929688,
+      "pe": null,
+      "pe_52w_avg": null,
+      "pe_5y_median": null,
+      "pe_5y_pct": null,
+      "eps_growth": null,
+      "fcf_conversion": null,
+      "roe": -0.2108,
+      "debt_equity": 0.1481,
+      "interest_cover": -15.4128,
+      "history_years": 3.7,
+      "basis": "4 quarters",
+      "score": null,
+      "eligible": false,
+      "return_52w": -0.4491144190328492,
+      "forward_pe": null,
+      "eps_revision_90d": null,
+      "target_upside": null,
+      "n_analysts": null,
+      "estimates_source": null,
+      "headlines": null,
+      "fails": [
+        "under 2 years of P/E history",
+        "no positive trailing earnings",
+        "earnings trend not assessed",
+        "cash conversion not assessed",
+        "interest cover -15.4x below 4.0x"
+      ]
+    },
+    {
+      "ticker": "BHARTIARTL.NS",
+      "sector": "Telecommunication",
+      "price": 2020.800048828125,
+      "pe": 39.7952,
+      "pe_52w_avg": 38.0918,
+      "pe_5y_median": 60.652,
+      "pe_5y_pct": 0.3295,
+      "eps_growth": -0.0939,
+      "fcf_conversion": 2.5549,
+      "roe": 0.1962,
+      "debt_equity": 1.2619,
+      "interest_cover": 3.2517,
+      "history_years": 3.7,
+      "basis": "4 quarters",
+      "score": null,
+      "eligible": false,
+      "return_52w": -0.03297119392911496,
+      "forward_pe": null,
+      "eps_revision_90d": null,
+      "target_upside": null,
+      "n_analysts": null,
+      "estimates_source": null,
+      "headlines": null,
+      "fails": [
+        "P/E 39.8 is above its 52-week average 38.1",
+        "interest cover 3.3x below 4.0x"
+      ]
+    },
+    {
+      "ticker": "DLF.NS",
+      "sector": "Realty",
+      "price": 797.0,
+      "pe": 43.2213,
+      "pe_52w_avg": 36.3628,
+      "pe_5y_median": 59.6898,
+      "pe_5y_pct": 0.3364,
+      "eps_growth": 0.0454,
+      "fcf_conversion": 1.1973,
+      "roe": 0.1002,
+      "debt_equity": 0.0069,
+      "interest_cover": 31.0123,
+      "history_years": 3.7,
+      "basis": "4 quarters",
+      "score": null,
+      "eligible": false,
+      "return_52w": 0.15498878936161753,
+      "forward_pe": null,
+      "eps_revision_90d": null,
+      "target_upside": null,
+      "n_analysts": null,
+      "estimates_source": null,
+      "headlines": null,
+      "fails": [
+        "P/E 43.2 is above its 52-week average 36.4"
+      ]
+    },
+    {
+      "ticker": "LODHA.NS",
+      "sector": "Realty",
+      "price": 1249.0,
+      "pe": 28.7457,
+      "pe_52w_avg": 31.3809,
+      "pe_5y_median": 73.7461,
+      "pe_5y_pct": 0.1026,
+      "eps_growth": 0.5703,
+      "fcf_conversion": 0.5352,
+      "roe": 0.172,
+      "debt_equity": 0.4124,
+      "interest_cover": 8.8472,
+      "history_years": 3.7,
+      "basis": "4 quarters",
+      "score": null,
+      "eligible": false,
+      "return_52w": 0.16078066914498135,
+      "forward_pe": null,
+      "eps_revision_90d": null,
+      "target_upside": null,
+      "n_analysts": null,
+      "estimates_source": null,
+      "headlines": null,
+      "fails": [
+        "free cash flow only 54% of net income over 3 years"
+      ]
+    },
+    {
+      "ticker": "ADANIPORTS.NS",
+      "sector": "Services",
+      "price": 1837.199951171875,
+      "pe": 30.6609,
+      "pe_52w_avg": 30.1763,
+      "pe_5y_median": 31.4219,
+      "pe_5y_pct": 0.4333,
+      "eps_growth": 0.1669,
+      "fcf_conversion": 0.6815,
+      "roe": 0.1333,
+      "debt_equity": 0.6455,
+      "interest_cover": 4.7928,
+      "history_years": 3.7,
+      "basis": "4 quarters",
+      "score": null,
+      "eligible": false,
+      "return_52w": 0.22709057646834552,
+      "forward_pe": null,
+      "eps_revision_90d": null,
+      "target_upside": null,
+      "n_analysts": null,
+      "estimates_source": null,
+      "headlines": null,
+      "fails": [
+        "P/E 30.7 is above its 52-week average 30.2",
+        "free cash flow only 68% of net income over 3 years"
+      ]
+    },
+    {
+      "ticker": "INDIGO.NS",
+      "sector": "Services",
+      "price": 5800.0,
+      "pe": null,
+      "pe_52w_avg": null,
+      "pe_5y_median": null,
+      "pe_5y_pct": null,
+      "eps_growth": -1.5656,
+      "fcf_conversion": 4.9407,
+      "roe": -0.8213,
+      "debt_equity": 17.477,
+      "interest_cover": 0.3756,
+      "history_years": 3.7,
+      "basis": "4 quarters",
+      "score": null,
+      "eligible": false,
+      "return_52w": 0.16758933064922,
+      "forward_pe": null,
+      "eps_revision_90d": null,
+      "target_upside": null,
+      "n_analysts": null,
+      "estimates_source": null,
+      "headlines": null,
+      "fails": [
+        "under 2 years of P/E history",
+        "no positive trailing earnings",
+        "trailing EPS down -157% on a year ago",
+        "debt/equity 17.48 above 1.5",
+        "interest cover 0.4x below 4.0x"
+      ]
+    },
+    {
+      "ticker": "ADANIENT.NS",
+      "sector": "Diversified",
+      "price": 2423.89990234375,
+      "pe": 52.0709,
+      "pe_52w_avg": 41.9767,
+      "pe_5y_median": 88.4272,
+      "pe_5y_pct": 0.4139,
+      "eps_growth": -0.2082,
+      "fcf_conversion": -3.5497,
+      "roe": 0.0586,
+      "debt_equity": 1.204,
+      "interest_cover": 1.9844,
+      "history_years": 3.7,
+      "basis": "4 quarters",
+      "score": null,
+      "eligible": false,
+      "return_52w": 0.07959199851158161,
+      "forward_pe": null,
+      "eps_revision_90d": null,
+      "target_upside": null,
+      "n_analysts": null,
+      "estimates_source": null,
+      "headlines": null,
+      "fails": [
+        "P/E 52.1 is above its 52-week average 42.0",
+        "trailing EPS down -21% on a year ago",
+        "free cash flow only -355% of net income over 3 years",
+        "interest cover 2.0x below 4.0x"
+      ]
+    },
+    {
+      "ticker": "PIDILITIND.NS",
+      "sector": "Chemicals",
+      "price": 1628.0999755859375,
+      "pe": 61.8344,
+      "pe_52w_avg": 65.7727,
+      "pe_5y_median": 85.1089,
+      "pe_5y_pct": 0.081,
+      "eps_growth": 0.2932,
+      "fcf_conversion": 0.9969,
+      "roe": 0.2394,
+      "debt_equity": 0.0313,
+      "interest_cover": 69.4572,
+      "history_years": 3.7,
+      "basis": "4 quarters",
+      "score": null,
+      "eligible": false,
+      "return_52w": 0.11528971169230862,
+      "forward_pe": null,
+      "eps_revision_90d": null,
+      "target_upside": null,
+      "n_analysts": null,
+      "estimates_source": null,
+      "headlines": null,
+      "fails": [
+        "P/E 61.8 outside 5-60"
+      ]
+    }
+  ]
+}

@@ -457,3 +457,23 @@ def test_short_price_history_does_not_crash_the_screen(synth, policy):
         c = Company("NEW", "Tech", synth.fins["GOOD1"], synth.closes["GOOD1"].iloc[-n:])
         m = c.metrics(ASOF)
         assert ("return_52w" in m) == (n >= 253)
+
+
+def test_company_without_usable_results_is_skipped_not_fatal(synth, policy):
+    """A company with no results (or only losses) fails the data step; the review carries on."""
+    empty = Company("NODATA", "Tech", F.empty(), synth.closes["GOOD1"])
+    assert empty.metrics(ASOF).get("data_issue")
+    losses = synth.fins["GOOD1"].copy()
+    losses["eps"] = -1.0
+    lossy = Company("LOSSY", "Tech", losses, synth.closes["GOOD1"])
+    m = lossy.metrics(ASOF)
+    assert m.get("pe") is None
+    noeps = synth.fins["GOOD1"].copy()
+    noeps["eps"] = float("nan")          # results filed, but no EPS reported: the case that crashed live
+    noeps_c = Company("NOEPS", "Tech", noeps, synth.closes["GOOD1"])
+    assert noeps_c.metrics(ASOF).get("pe") is None
+    comps = {"NODATA": empty, "LOSSY": lossy, "NOEPS": noeps_c,
+             "GOOD1": Company("GOOD1", "Tech", synth.fins["GOOD1"], synth.closes["GOOD1"])}
+    rows = run_screen(comps, ASOF, policy["screen"])
+    assert {r["ticker"] for r in rows} == {"NODATA", "LOSSY", "NOEPS", "GOOD1"}
+    assert not by(rows)["NODATA"]["eligible"] and not by(rows)["LOSSY"]["eligible"]

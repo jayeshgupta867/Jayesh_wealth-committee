@@ -73,8 +73,8 @@ class Company:
             eps = steps.reindex(self.close.index.union(steps.index)).ffill().reindex(self.close.index)
             self.pe = (self.close / eps).where(eps > 0)
         else:
-            self.pe = pd.Series(dtype=float)
-        self.eps = steps
+            self.pe = pd.Series(dtype=float, index=pd.DatetimeIndex([]))
+        self.eps = steps if len(steps) else pd.Series(dtype=float, index=pd.DatetimeIndex([]))
 
     def metrics(self, asof) -> dict:
         asof = pd.Timestamp(asof)
@@ -218,8 +218,17 @@ def sector_medians(rows: list[dict]) -> dict:
     return {s: float(g["pe"].median()) for s, g in df.groupby("sector") if len(g) >= 3}
 
 
+def safe_metrics(c: Company, asof) -> dict:
+    """One company's bad data must never stop the whole review: it is reported and skipped."""
+    try:
+        return c.metrics(asof)
+    except Exception as exc:  # noqa: BLE001
+        return {"ticker": c.ticker, "sector": c.sector, "financial": is_financial(c.sector),
+                "data_issue": f"data error ({type(exc).__name__})"}
+
+
 def run_screen(companies: dict[str, Company], asof, rules: dict) -> list[dict]:
-    ms = [c.metrics(asof) for c in companies.values()]
+    ms = [safe_metrics(c, asof) for c in companies.values()]
     peers = sector_medians(ms)
     rows = [check(m, rules, peers) for m in ms]
     score(rows)

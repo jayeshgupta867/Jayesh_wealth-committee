@@ -366,12 +366,14 @@ def ttm(fin: pd.DataFrame, asof) -> dict | None:
 def eps_steps(fin: pd.DataFrame) -> pd.Series:
     """TTM EPS as a step series indexed by the date it became known."""
     if fin.empty:
-        return pd.Series(dtype=float)
+        return pd.Series(dtype=float, index=pd.DatetimeIndex([]))
     pts = {}
     for d in sorted(fin["available"].dropna().unique()):
         t = ttm(fin, d)
         if t is not None and pd.notna(t["eps"]):
             pts[pd.Timestamp(d)] = t["eps"]
+    if not pts:
+        return pd.Series(dtype=float, index=pd.DatetimeIndex([]))
     return pd.Series(pts).sort_index()
 
 

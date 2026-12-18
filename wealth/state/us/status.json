@@ -1,0 +1,12 @@
+{
+  "market": "us",
+  "run_at_utc": "2026-12-18 02:04",
+  "days_booked": [
+    "2026-12-16"
+  ],
+  "ok": true,
+  "review": "20 orders: discretionary",
+  "fundamentals_fallback": "Yahoo used for 3 companies the SEC did not serve",
+  "nav": 999216.63,
+  "next_review": "2027-03-10"
+}

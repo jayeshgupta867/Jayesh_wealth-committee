@@ -237,7 +237,8 @@ class EdgarProvider:
             r.raise_for_status()
             table = edgar_table(r.json())
         except Exception as exc:  # noqa: BLE001
-            print(f"[edgar] {ticker}: {type(exc).__name__}")
+            code = getattr(getattr(exc, "response", None), "status_code", "")
+            print(f"[edgar] {ticker}: {type(exc).__name__} {code}".rstrip())
             return tidy(pd.read_csv(f)) if f.exists() else empty()
         table.to_csv(f, index=False)
         return table

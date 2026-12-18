@@ -61,8 +61,11 @@ class LiveData:
         self.market = market
         self.lag = policy["report_lag_days"]
         self.screener = {}
+        self.fallback = None
         if MARKETS[market]["provider"] == "edgar":
             self.fin = F.EdgarProvider(cache / "fundamentals")
+            # if the SEC refuses or lacks a company, Yahoo fills in (4 years, estimated report dates)
+            self.fallback = F.YahooProvider(cache / "fundamentals_yahoo", self.lag["quarter"], self.lag["annual"])
         else:
             self.fin = F.YahooProvider(cache / "fundamentals", self.lag["quarter"], self.lag["annual"])
             if uni is not None:
@@ -75,6 +78,11 @@ class LiveData:
 
     def fundamentals(self, ticker, cik):
         base = self.fin.get(ticker, cik)
+        if self.fallback is not None and (base.empty or len(base[base["freq"] == "A"]) < 3):
+            alt = self.fallback.get(ticker, cik)
+            if len(alt) > len(base):
+                self.used_fallback = getattr(self, "used_fallback", 0) + 1
+                base = alt
         f = self.screener.get(ticker)
         if f is None:
             return base
@@ -183,6 +191,8 @@ def run_live(market: str, data=None, now: dt.datetime | None = None, force_revie
             status["review"] = log["outcome"]
         led.record_nav(d, float(prices.close.at[d, bench]))
     led.save()
+    if getattr(data, "used_fallback", 0):
+        status["fundamentals_fallback"] = f"Yahoo used for {data.used_fallback} companies the SEC did not serve"
     status["nav"] = round(led.nav_value(), 2)
     status["next_review"] = led.meta.get("next_review")
     _write_json(state / "status.json", status)

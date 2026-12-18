@@ -358,3 +358,94 @@ def test_manual_source_overrides_yahoo(tmp_path, monkeypatch):
     S.enrich(rows, "us", set(), fetch=lambda t, p: {"forward_pe": 30.0, "eps_revision_90d": 0.05})
     assert rows[0]["forward_pe"] == 10.0 and rows[0]["eps_revision_90d"] == -0.2
     assert rows[0]["estimates_source"] == "MarketScreener export"
+
+
+# ============================================================ Screener.in exports
+
+from wealth.engine import screener_in as SC  # noqa: E402
+
+
+def write_screener_export(path, name="Infosys Ltd"):
+    """A file laid out like Screener's 'Data Sheet' (figures in Rs crore)."""
+    from openpyxl import Workbook
+    years = [pd.Timestamp(f"{y}-03-31") for y in range(2015, 2026)]
+    quarters = [pd.Timestamp(d) for d in ("2025-03-31", "2025-06-30", "2025-09-30", "2025-12-31")]
+    wb = Workbook()
+    ws = wb.active
+    ws.title = "Data Sheet"
+    def put(label, vals=None):
+        ws.append([label] + (list(vals) if vals is not None else []))
+    put("COMPANY NAME", [name])
+    put("")
+    put("PROFIT & LOSS")
+    put("Report Date", [d.to_pydatetime() for d in years])
+    put("Sales", [1000 + 100 * i for i in range(11)])
+    put("Depreciation", [20] * 11)
+    put("Interest", [10] * 11)
+    put("Profit before tax", [210 + 20 * i for i in range(11)])
+    put("Tax", [50] * 11)
+    put("Net profit", [160 + 20 * i for i in range(11)])
+    put("Quarters")
+    put("Report Date", [d.to_pydatetime() for d in quarters])
+    put("Net profit", [90, 95, 100, 105])
+    put("Profit before tax", [120, 125, 130, 135])
+    put("Interest", [3, 3, 3, 3])
+    put("BALANCE SHEET")
+    put("Report Date", [d.to_pydatetime() for d in years])
+    put("Equity Share Capital", [10] * 11)
+    put("Reserves", [990 + 100 * i for i in range(11)])
+    put("Borrowings", [200] * 11)
+    put("Net Block", [500 + 30 * i for i in range(11)])
+    put("Capital Work in Progress", [50] * 11)
+    put("CASH FLOW:")
+    put("Report Date", [d.to_pydatetime() for d in years])
+    put("Cash from Operating Activity", [180 + 20 * i for i in range(11)])
+    put("DERIVED:")
+    put("Adjusted Equity Shares in Cr", [10] * 11)
+    wb.save(path)
+
+
+def test_screener_export_becomes_ten_years_of_point_in_time_results(tmp_path):
+    f = tmp_path / "INFY.xlsx"
+    write_screener_export(f)
+    t = SC.screener_table(f)
+    a = t[t["freq"] == "A"].set_index("period_end")
+    assert len(a) == 11
+    last = a.loc["2025-03-31"]
+    assert last["eps"] == 36.0                                   # 360 crore / 10 crore shares
+    assert last["net_income"] == 360 * 1e7                       # crore -> rupees
+    assert last["capex"] == (30 + 0 + 20) * 1e7                  # change in block + CWIP + depreciation
+    assert last["equity"] == (10 + 1990) * 1e7 and last["debt"] == 200 * 1e7
+    assert last["available"] == pd.Timestamp("2025-03-31") + pd.Timedelta(days=60)
+    q = t[t["freq"] == "Q"]
+    assert len(q) == 4 and q["eps"].iloc[-1] == 10.5
+
+
+def test_screener_file_found_by_symbol_or_by_company_name(tmp_path):
+    write_screener_export(tmp_path / "INFY.xlsx")
+    write_screener_export(tmp_path / "Tata Consultancy.xlsx", name="Tata Consultancy Services Ltd")
+    uni = pd.DataFrame({"ticker": ["INFY.NS", "TCS.NS"], "name": ["Infosys Limited", "Tata Consultancy Services Limited"]})
+    found = SC.index_files(uni, tmp_path)
+    assert found["INFY.NS"].name == "INFY.xlsx" and found["TCS.NS"].name == "Tata Consultancy.xlsx"
+
+
+def test_screener_history_kept_yahoo_adds_only_newer_periods(tmp_path):
+    f = tmp_path / "INFY.xlsx"
+    write_screener_export(f)
+    s = SC.screener_table(f)
+    yahoo = F.tidy(pd.DataFrame([
+        {"period_end": "2025-03-31", "available": "2025-05-30", "freq": "A", "eps": 999.0, "net_income": 1.0},
+        {"period_end": "2026-03-31", "available": "2026-05-30", "freq": "A", "eps": 40.0, "net_income": 4.0e9}]))
+    m = SC.merge(s, yahoo).set_index(["freq", "period_end"])
+    assert m.loc[("A", pd.Timestamp("2025-03-31")), "eps"] == 36.0
+    assert m.loc[("A", pd.Timestamp("2026-03-31")), "eps"] == 40.0
+
+
+def test_pledged_promoters_block_a_buy(rows, policy, tmp_path):
+    policy["max_promoter_pledge"] = 0.2
+    rows = copy.deepcopy(rows)
+    by(rows)["GOOD1"]["promoter_pledge_pct"] = 0.35
+    led = Ledger(path=tmp_path, capital=1e6, cash=1e6)
+    log = review(ASOF, led, rows, policy, {}, TemplateAnalyst(), initial=True)
+    assert "GOOD1" not in [o["ticker"] for o in log["orders"]]
+    assert any(s["ticker"] == "GOOD1" and "pledged" in s["why"] for s in log["skipped"])

@@ -18,6 +18,7 @@ import numpy as np
 import pandas as pd
 
 from . import fundamentals as F
+from . import screener_in as SC
 from .analyst import TemplateAnalyst, make_analyst
 from .committee import execute, review
 from .ledger import Ledger
@@ -53,19 +54,35 @@ def load_universe(market: str) -> pd.DataFrame:
 
 
 class LiveData:
-    def __init__(self, market: str, policy: dict, cache: Path):
+    """US: SEC filings. India: Screener.in exports where you have dropped them (10+ years),
+    with Yahoo Finance adding the newest quarters and covering every other company."""
+
+    def __init__(self, market: str, policy: dict, cache: Path, uni: pd.DataFrame | None = None):
         self.market = market
-        lag = policy["report_lag_days"]
+        self.lag = policy["report_lag_days"]
+        self.screener = {}
         if MARKETS[market]["provider"] == "edgar":
             self.fin = F.EdgarProvider(cache / "fundamentals")
         else:
-            self.fin = F.YahooProvider(cache / "fundamentals", lag["quarter"], lag["annual"])
+            self.fin = F.YahooProvider(cache / "fundamentals", self.lag["quarter"], self.lag["annual"])
+            if uni is not None:
+                self.screener = SC.index_files(uni)
+                if self.screener:
+                    print(f"[screener.in] exports found for {len(self.screener)} companies")
 
     def prices(self, tickers, period) -> Prices:
         return download(tickers, period=period)
 
     def fundamentals(self, ticker, cik):
-        return self.fin.get(ticker, cik)
+        base = self.fin.get(ticker, cik)
+        f = self.screener.get(ticker)
+        if f is None:
+            return base
+        try:
+            return SC.merge(SC.screener_table(f, self.lag["quarter"], self.lag["annual"]), base)
+        except Exception as exc:  # noqa: BLE001
+            print(f"[screener.in] {f.name}: unreadable ({type(exc).__name__}), Yahoo used")
+            return base
 
 
 def build_companies(data, uni: pd.DataFrame, prices: Prices) -> dict[str, Company]:
@@ -114,7 +131,7 @@ def run_live(market: str, data=None, now: dt.datetime | None = None, force_revie
     policy, overrides = load_policy(market), load_overrides(market)
     uni = load_universe(market) if uni is None else uni
     state = Path(state_dir or STATE / market)
-    data = data or LiveData(market, policy, state)
+    data = data or LiveData(market, policy, state, uni)
     led = Ledger.load(state / "live", policy["capital"])
     bench = policy["benchmark"]
     last = pd.Timestamp(led.last_date) if led.last_date else None
@@ -181,7 +198,7 @@ def run_backtest(market: str, years: int, data=None, end=None, state_dir: Path |
     policy, overrides = load_policy(market), {}
     uni = load_universe(market) if uni is None else uni
     state = Path(state_dir or STATE / market)
-    data = data or LiveData(market, policy, state)
+    data = data or LiveData(market, policy, state, uni)
     bench = policy["benchmark"]
     prices = data.prices(sorted(set(uni["ticker"]) | {bench}), f"{years + 6}y")
     idx = prices.adj.index
@@ -233,8 +250,8 @@ def caveats(market: str) -> list[str]:
          "Fills at the close with a flat cost per side; no taxes modelled.",
          "The analyst is the deterministic template in the backtest (no hindsight from a language model)."]
     if market == "india":
-        c.append("Yahoo keeps only about 4 years of Indian results, so the Indian backtest is short; "
-                 "report dates are estimated from SEBI deadlines.")
+        c.append("Without Screener.in exports, Yahoo keeps only about 4 years of Indian results, so the Indian "
+                 "backtest is short; report dates are estimated from SEBI deadlines.")
         c.append("The benchmark is the Nifty 100 price index, which excludes dividends (about 1-1.5% a year), "
                  "so it flatters the portfolio by that much.")
     else:

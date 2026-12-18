@@ -55,5 +55,7 @@
     "_note": "Live reviews only (no history for backtests). A candidate whose current-year consensus EPS was cut more than this over 90 days is not bought. Missing estimates block nothing.",
     "max_cut_90d": -0.1,
     "enrich_top_n": 30
-  }
+  },
+  "max_promoter_pledge": 0.2,
+  "_promoter_pledge_note": "Not bought if more than this share of promoter holding is pledged (from wealth/sources/india.csv: Trendlyne, Tijori or NSE pledge disclosures). A pledge can force selling when the price falls."
 }

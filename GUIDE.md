@@ -26,7 +26,7 @@ Read in this order:
 1. The module docstring and `COLS`: the shape of the table.
 2. `ttm()`: trailing twelve months *as of a date*. Notice the first line: `known(fin, asof)` throws away everything not yet published.
 3. `eps_steps()`: EPS as a staircase that steps up on each publication date.
-4. Skim `edgar_table()` (US) and `yahoo_table()` (India). They are plumbing: turning each source's format into the table above. The interesting idea is in `_flow_periods()`: US cash-flow statements are year-to-date, so a quarter is computed as (nine months − six months).
+4. Skim `edgar_table()` (US), `yahoo_table()` (India) and `screener_in.py` (Screener.in exports, India's long history). They are plumbing: turning each source's format into the table above. The interesting idea is in `_flow_periods()`: US cash-flow statements are year-to-date, so a quarter is computed as (nine months − six months).
 
 ### 3. `wealth/engine/screen.py` (25 minutes)
 

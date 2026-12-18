@@ -17,8 +17,8 @@ How it is used
 Sources, in priority order (later ones fill gaps, a manual file overrides):
 1. Yahoo Finance via yfinance (free; no history, so the backtest cannot use any of this)
 2. wealth/sources/<market>.csv: an export you have the rights to (MarketScreener,
-   Screener.in, a broker terminal). Columns: ticker, plus any of
-   forward_eps, eps_next_year, eps_revision_90d, target_price, note, source.
+   Screener.in, Trendlyne, a broker terminal). Columns: ticker, plus any of
+   forward_eps, eps_next_year, eps_revision_90d, target_price, promoter_pledge_pct, note, source.
 """
 from __future__ import annotations
 
@@ -28,7 +28,7 @@ import pandas as pd
 
 MANUAL = Path(__file__).resolve().parents[1] / "sources"
 FIELDS = ["forward_pe", "eps_this_year", "eps_next_year", "eps_revision_90d", "n_analysts",
-          "target_upside", "recommendation", "headlines", "estimates_source"]
+          "target_upside", "recommendation", "headlines", "estimates_source", "promoter_pledge_pct"]
 
 
 def yahoo_insights(ticker: str, price: float | None) -> dict:

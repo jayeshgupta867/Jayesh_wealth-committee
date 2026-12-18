@@ -123,6 +123,11 @@ def review(d, ledger, rows: list[dict], policy: dict, overrides: dict, analyst, 
                                        f"{rev:.0%} in 90 days ({r.get('estimates_source', 'consensus')}): "
                                        f"likely a value trap"})
                 continue
+            pledge, cap = r.get("promoter_pledge_pct"), policy.get("max_promoter_pledge")
+            if pledge is not None and cap is not None and float(pledge) > cap:
+                log["skipped"].append({"ticker": r["ticker"], "why": f"{float(pledge):.0%} of promoter holding is "
+                                       f"pledged (limit {cap:.0%}): forced selling risk"})
+                continue
             ch = analyst.challenge(r)
             if any(c["action"] == "escalate" for c in ch):
                 log["skipped"].append({"ticker": r["ticker"], "why": "analyst escalated: " +

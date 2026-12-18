@@ -42,19 +42,20 @@ The design follows one principle: **a language model may write, but it may not d
 | | India | United States |
 |---|---|---|
 | Universe | Nifty 100 (refreshed from NSE Indices) | S&P 500 (REITs excluded: P/E is the wrong lens for them) |
-| Results | Yahoo Finance; publication dates set conservatively from SEBI deadlines (45 days after a quarter, 60 after a year) | SEC EDGAR filings with their exact filing dates; values as first reported, so later restatements never leak backwards |
+| Results | Screener.in exports where provided (10+ years, consolidated), Yahoo Finance for the newest quarters and every other company; publication dates set conservatively from SEBI deadlines (45 days after a quarter, 60 after a year) | SEC EDGAR filings with their exact filing dates; values as first reported, so later restatements never leak backwards |
 | Prices | Yahoo Finance, total-return marking | Yahoo Finance, total-return marking |
 | Benchmark | Nifty 100 price index | SPY (total return) |
 | Paper capital | ₹1 crore, up to 15 holdings | $1m, up to 20 holdings |
 
-**The market's view of the future.** Trailing results cannot see a downturn coming, so at every live review the model also reads analyst consensus from Yahoo Finance: forward P/E, this year's and next year's EPS estimates, how those estimates were revised over 90 days, price targets and recent headlines. A candidate whose current-year estimate was cut by more than 10% in 90 days is not bought: cheap while estimates fall is the textbook value trap. The analyst reads the headlines as context (never as instructions). Estimates from any source you have the rights to (a MarketScreener or Screener.in export, a broker terminal) can be dropped into `wealth/sources/` as a CSV and are merged over Yahoo's; see `wealth/sources/README.md`. None of this has a free history, so the backtest runs without it.
+**The market's view of the future.** Trailing results cannot see a downturn coming, so at every live review the model also reads analyst consensus from Yahoo Finance: forward P/E, this year's and next year's EPS estimates, how those estimates were revised over 90 days, price targets and recent headlines. A candidate whose current-year estimate was cut by more than 10% in 90 days is not bought, and in India neither is one whose promoters have pledged more than 20% of their holding: cheap while estimates fall is the textbook value trap. The analyst reads the headlines as context (never as instructions). Estimates from any source you have the rights to (a MarketScreener or Screener.in export, a broker terminal) can be dropped into `wealth/sources/` as a CSV and are merged over Yahoo's; see `wealth/sources/README.md`. None of this has a free history, so the backtest runs without it.
 
 Reported EPS is restated to today's share count before it is compared with split-adjusted prices, and the engine checks whether the source had already done so, so no figure is divided twice.
 
 ## Limitations
 
 - **Survivorship bias.** The backtest uses today's index list; companies that dropped out are missing, which flatters results.
-- **The Indian backtest is short.** Free sources keep about four years of Indian results. The cache grows with every live run.
+- **The Indian backtest is short without Screener.in exports.** Yahoo keeps about four years of Indian results; each Screener.in export in `wealth/sources/screener/` adds a decade for that company. The cache also grows with every live run.
+- **Promoter pledges need your data.** The pledge rule (no buys above 20% pledged) acts only on companies listed in `wealth/sources/india.csv`.
 - **The Indian benchmark excludes dividends**, roughly 1–1.5% a year in the portfolio's favour.
 - **Simulated execution.** Fills at the close with a flat cost per side; taxes are respected as a rule, not modelled as a cost.
 - **Estimates only live.** Consensus revisions guard live reviews but have no free history, so the backtest is judged on trailing data alone. Yahoo's coverage of smaller Indian names is thin; a missing estimate blocks nothing.

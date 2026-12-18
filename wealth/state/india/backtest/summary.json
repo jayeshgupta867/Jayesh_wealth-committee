@@ -1,0 +1,29 @@
+{
+  "total_return": 0.0922,
+  "bench_return": 0.2286,
+  "cagr": 0.0299,
+  "bench_cagr": 0.0711,
+  "vol": 0.0624,
+  "bench_vol": 0.1413,
+  "max_drawdown": -0.1132,
+  "bench_max_drawdown": -0.1753,
+  "sharpe_like": 0.4793,
+  "turnover_per_year": 0.1619,
+  "costs_pct_of_capital": 0.002,
+  "trades": 15,
+  "market": "india",
+  "years": 3,
+  "start": "2023-12-18",
+  "end": "2026-12-16",
+  "reviews": 13,
+  "reviews_that_traded": 1,
+  "universe_size": 101,
+  "benchmark": "Nifty 100 (price index)",
+  "caveats": [
+    "Survivorship bias: the universe is today's index list, so companies that fell out of it are missing.",
+    "Fills at the close with a flat cost per side; no taxes modelled.",
+    "The analyst is the deterministic template in the backtest (no hindsight from a language model).",
+    "Without Screener.in exports, Yahoo keeps only about 4 years of Indian results, so the Indian backtest is short; report dates are estimated from SEBI deadlines.",
+    "The benchmark is the Nifty 100 price index, which excludes dividends (about 1-1.5% a year), so it flatters the portfolio by that much."
+  ]
+}

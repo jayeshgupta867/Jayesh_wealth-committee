@@ -1,0 +1,161 @@
+[
+  {
+    "date": "2023-12-18",
+    "outcome": "no trade needed",
+    "orders": 0,
+    "eligible": 0,
+    "assessed": 0,
+    "holdings": 0,
+    "used_budget": false,
+    "buys": [],
+    "sells": []
+  },
+  {
+    "date": "2024-02-20",
+    "outcome": "no trade needed",
+    "orders": 0,
+    "eligible": 0,
+    "assessed": 0,
+    "holdings": 0,
+    "used_budget": false,
+    "buys": [],
+    "sells": []
+  },
+  {
+    "date": "2024-06-05",
+    "outcome": "no trade needed",
+    "orders": 0,
+    "eligible": 0,
+    "assessed": 0,
+    "holdings": 0,
+    "used_budget": false,
+    "buys": [],
+    "sells": []
+  },
+  {
+    "date": "2024-08-20",
+    "outcome": "no trade needed",
+    "orders": 0,
+    "eligible": 0,
+    "assessed": 0,
+    "holdings": 0,
+    "used_budget": false,
+    "buys": [],
+    "sells": []
+  },
+  {
+    "date": "2024-11-21",
+    "outcome": "no trade needed",
+    "orders": 0,
+    "eligible": 0,
+    "assessed": 0,
+    "holdings": 0,
+    "used_budget": false,
+    "buys": [],
+    "sells": []
+  },
+  {
+    "date": "2025-02-20",
+    "outcome": "no trade needed",
+    "orders": 0,
+    "eligible": 0,
+    "assessed": 0,
+    "holdings": 0,
+    "used_budget": false,
+    "buys": [],
+    "sells": []
+  },
+  {
+    "date": "2025-06-05",
+    "outcome": "no trade needed",
+    "orders": 0,
+    "eligible": 0,
+    "assessed": 1,
+    "holdings": 0,
+    "used_budget": false,
+    "buys": [],
+    "sells": []
+  },
+  {
+    "date": "2025-08-20",
+    "outcome": "no trade needed",
+    "orders": 0,
+    "eligible": 0,
+    "assessed": 1,
+    "holdings": 0,
+    "used_budget": false,
+    "buys": [],
+    "sells": []
+  },
+  {
+    "date": "2025-11-20",
+    "outcome": "no trade needed",
+    "orders": 0,
+    "eligible": 0,
+    "assessed": 2,
+    "holdings": 0,
+    "used_budget": false,
+    "buys": [],
+    "sells": []
+  },
+  {
+    "date": "2026-02-20",
+    "outcome": "no trade needed",
+    "orders": 0,
+    "eligible": 0,
+    "assessed": 5,
+    "holdings": 0,
+    "used_budget": false,
+    "buys": [],
+    "sells": []
+  },
+  {
+    "date": "2026-06-05",
+    "outcome": "15 orders: discretionary",
+    "orders": 15,
+    "eligible": 26,
+    "assessed": 91,
+    "holdings": 15,
+    "used_budget": false,
+    "buys": [
+      "VEDL.NS",
+      "HEROMOTOCO.NS",
+      "HINDUNILVR.NS",
+      "TCS.NS",
+      "LICI.NS",
+      "HCLTECH.NS",
+      "DLF.NS",
+      "BRITANNIA.NS",
+      "UNITDSPR.NS",
+      "HAL.NS",
+      "HINDZINC.NS",
+      "WIPRO.NS",
+      "BAJAJHLDNG.NS",
+      "DABUR.NS",
+      "CHOLAFIN.NS"
+    ],
+    "sells": []
+  },
+  {
+    "date": "2026-08-20",
+    "outcome": "no trade needed",
+    "orders": 0,
+    "eligible": 20,
+    "assessed": 95,
+    "holdings": 15,
+    "used_budget": false,
+    "buys": [],
+    "sells": []
+  },
+  {
+    "date": "2026-11-20",
+    "outcome": "no trade needed",
+    "orders": 0,
+    "eligible": 21,
+    "assessed": 96,
+    "holdings": 15,
+    "used_budget": false,
+    "buys": [],
+    "sells": []
+  }
+]

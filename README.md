@@ -57,9 +57,9 @@ Reported EPS is restated to today's share count before it is compared with split
 |---|---|---|
 | Live screen | 101 companies, 19 eligible, 15 bought | 503 companies, 130 eligible, 20 bought |
 | Kept out | BPCL: analysts cut this year's estimate 37% in 90 days | INTU, ADBE, PODD: price down 43 to 59% in a year (analyst escalated) |
-| Backtest | too short to judge (free data starts in 2026 for most names) | see the dashboard: rerun with a point-in-time universe on 18 Dec 2026 |
+| Backtest, no survivorship bias | too short to judge (free data starts in 2026 for most names) | Dec 2016 to Dec 2026: +14.9% a year vs +12.3% for SPY and +11.8% for the same universe equal-weighted; worst fall -32% vs -34% and -40% |
 
-The first US backtest (+17.6% a year against +12.0% for SPY) screened today's S&P 500 and was flattered by survivorship bias. It has been rerun on the point-in-time universe described below; the dashboard shows the corrected figures, with an equal-weight line for the same universe as the fair yardstick.
+The first US backtest screened today's S&P 500 and reported +17.6% a year: survivorship bias was worth roughly 2.7 points of that. Rerun on each date's actual members (on average 461 of 504 had price history; the rest were mostly takeovers and bankruptcies), the strategy returned +14.9% a year, ahead of both the index and an equal-weight portfolio of the same universe. The equal-weight line is the fairer yardstick: it shares every data gap the strategy has, so the 3.1-point gap between them is the screen's own contribution. Turnover was about 61% a year and costs about 2.2% of capital over the decade.
 
 ## Limitations
 

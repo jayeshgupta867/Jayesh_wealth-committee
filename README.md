@@ -26,7 +26,7 @@ The portfolio is reviewed every quarter, just after results season, but **a revi
 - **Discretionary, at most twice a year:** fill an empty slot; sell a holding whose P/E has re-rated to the top of its 5-year range (the thesis has played out); swap a holding for a candidate that scores clearly higher; resize a position that has drifted far from its target.
 - **Not before a year:** a discretionary sale waits until the position is 365 days old.
 
-When nothing triggers, the review records *no trade needed* and the yearly budget is untouched. Most reviews should end that way; the backtest reports how many did.
+When nothing triggers, the review records *no trade needed* and the yearly budget is untouched. In the US backtest the cap does bind: the committee used its two discretionary changes in most years, and forced sales (two failed quality reviews in a row) add to that, for turnover of about 56% a year. The cap limits churn; it does not make the portfolio idle.
 
 ## Who decides what
 
@@ -50,6 +50,16 @@ The design follows one principle: **a language model may write, but it may not d
 **The market's view of the future.** Trailing results cannot see a downturn coming, so at every live review the model also reads analyst consensus from Yahoo Finance: forward P/E, this year's and next year's EPS estimates, how those estimates were revised over 90 days, price targets and recent headlines. A candidate whose current-year estimate was cut by more than 10% in 90 days is not bought, and in India neither is one whose promoters have pledged more than 20% of their holding: cheap while estimates fall is the textbook value trap. The analyst reads the headlines as context (never as instructions). Estimates from any source you have the rights to (a MarketScreener or Screener.in export, a broker terminal) can be dropped into `wealth/sources/` as a CSV and are merged over Yahoo's; see `wealth/sources/README.md`. None of this has a free history, so the backtest runs without it.
 
 Reported EPS is restated to today's share count before it is compared with split-adjusted prices, and the engine checks whether the source had already done so, so no figure is divided twice.
+
+## First results (18 December 2026)
+
+| | India | United States |
+|---|---|---|
+| Live screen | 101 companies, 19 eligible, 15 bought | 503 companies, 130 eligible, 20 bought |
+| Kept out | BPCL: analysts cut this year's estimate 37% in 90 days | INTU, ADBE, PODD: price down 43 to 59% in a year (analyst escalated) |
+| Backtest | too short to judge (free data starts in 2026 for most names) | Dec 2016 to Dec 2026: +17.6% a year vs +12.0% for SPY; worst fall -28.8% vs -34.1% |
+
+The US backtest is the more instructive number and also the one most flattered: it screens today's S&P 500, so companies that fell out of the index over the decade never appear. Read it as evidence the process is coherent, not as a forecast.
 
 ## Limitations
 

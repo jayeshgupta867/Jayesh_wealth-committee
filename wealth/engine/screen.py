@@ -84,8 +84,8 @@ class Company:
             return m | {"data_issue": "no price"}
         m["price"] = float(close.iloc[-1])
         m["price_date"] = close.index[-1].strftime("%Y-%m-%d")
-        if len(close) > 250:
-            m["return_52w"] = float(close.iloc[-1] / close.iloc[-252] - 1)
+        if len(close) >= 253:
+            m["return_52w"] = float(close.iloc[-1] / close.iloc[-253] - 1)
         t = F.ttm(self.fin, asof)
         if t is None:
             return m | {"data_issue": "no recent reported earnings"}

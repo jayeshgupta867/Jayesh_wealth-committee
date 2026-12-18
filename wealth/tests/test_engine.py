@@ -449,3 +449,11 @@ def test_pledged_promoters_block_a_buy(rows, policy, tmp_path):
     log = review(ASOF, led, rows, policy, {}, TemplateAnalyst(), initial=True)
     assert "GOOD1" not in [o["ticker"] for o in log["orders"]]
     assert any(s["ticker"] == "GOOD1" and "pledged" in s["why"] for s in log["skipped"])
+
+
+def test_short_price_history_does_not_crash_the_screen(synth, policy):
+    """A stock listed (or renamed) under a year ago: no 52-week return, no crash."""
+    for n in (250, 251, 252, 253):
+        c = Company("NEW", "Tech", synth.fins["GOOD1"], synth.closes["GOOD1"].iloc[-n:])
+        m = c.metrics(ASOF)
+        assert ("return_52w" in m) == (n >= 253)

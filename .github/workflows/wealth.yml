@@ -82,5 +82,6 @@ jobs:
           git add wealth/state wealth/universe
           if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
           git commit -m "Wealth $ACTION ($MARKET) $(date -u +%F)"
-          git pull --rebase
+          # another run may have refreshed the same data caches meanwhile: this run's files win
+          git pull --rebase -X theirs
           git push

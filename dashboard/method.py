@@ -24,6 +24,7 @@ de-rating, and to trust the de-rating only where the company has a long, clean r
 | 1 · Valuation dip | P/E below its own 52-week average; not above {s['pe_vs_5y_median_max']}× its 5-year median or {s['pe_vs_sector_median_max']}× its sector median; P/E between {s['pe_min']} and {s['pe_max']} | cheap against itself *and* against history, not just against last year |
 | 2 · Earnings quality | trailing EPS not down more than {abs(s['eps_growth_min']):.0%}; 3-year free cash flow ≥ {s['fcf_conversion_min']:.0%} of profit (banks and insurers: ROE ≥ {s['financials_roe_min']:.0%}) | profits backed by cash, not accounting |
 | 3 · Balance sheet | debt/equity ≤ {s['de_max']}, interest cover ≥ {s['interest_cover_min']}× (not applied to financials) | survives a bad cycle without raising capital |
+| + · Estimates (live) | not bought if analysts cut this year's EPS estimate by more than {abs(india['estimates']['max_cut_90d']):.0%} in 90 days (Yahoo consensus, or your own export in `wealth/sources/`) | cheap while estimates fall is the classic value trap |
 | 4 · Thesis test | the analyst writes why the market is discounting it and what would prove the thesis wrong; it can veto a buy, never add one | the "two-sentence test" |
 
 **The committee (quarterly, after results season)**

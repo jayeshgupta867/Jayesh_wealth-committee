@@ -2,6 +2,7 @@
 and the backtest. Reads only the files GitHub Actions commits to wealth/state/<market>/."""
 from __future__ import annotations
 
+import html
 import json
 from pathlib import Path
 
@@ -165,20 +166,25 @@ def render(market: str):
             if not pos.empty:
                 latest = live["reviews"][max(live["reviews"])] if live["reviews"] else {}
                 screen = {r["ticker"]: r for r in latest.get("screen", [])}
-                p = pos.copy()
+                p = pos.copy()  # columns below exist even for reviews without estimates
                 p["weight"] = p["market_value"] / last["nav"]
                 p["gain"] = p["market_value"] / p["cost_basis"] - 1
-                for col in ("pe", "pe_52w_avg", "pe_5y_median", "fcf_conversion", "roe", "debt_equity"):
+                for col in ("pe", "pe_52w_avg", "pe_5y_median", "forward_pe", "eps_revision_90d", "fcf_conversion",
+                            "roe", "debt_equity"):
                     p[col] = p["ticker"].map(lambda t, c=col: screen.get(t, {}).get(c))
                 st.markdown("#### Holdings")
                 st.dataframe(p[["ticker", "sector", "entry_date", "weight", "gain", "pe", "pe_52w_avg",
-                                "pe_5y_median", "fcf_conversion", "roe", "debt_equity", "strikes"]],
+                                "pe_5y_median", "forward_pe", "eps_revision_90d", "fcf_conversion", "roe",
+                                "debt_equity", "strikes"]],
                              hide_index=True, width="stretch", column_config={
                                  "weight": st.column_config.NumberColumn("Weight", format="percent"),
                                  "gain": st.column_config.NumberColumn("Gain", format="percent"),
                                  "pe": st.column_config.NumberColumn("P/E", format="%.1f"),
                                  "pe_52w_avg": st.column_config.NumberColumn("52w avg P/E", format="%.1f"),
                                  "pe_5y_median": st.column_config.NumberColumn("5y median P/E", format="%.1f"),
+                                 "forward_pe": st.column_config.NumberColumn("Forward P/E", format="%.1f"),
+                                 "eps_revision_90d": st.column_config.NumberColumn("Estimate revision 90d",
+                                                                                   format="percent"),
                                  "fcf_conversion": st.column_config.NumberColumn("FCF / profit", format="percent"),
                                  "roe": st.column_config.NumberColumn("ROE", format="percent"),
                                  "debt_equity": st.column_config.NumberColumn("Debt / equity", format="%.2f"),
@@ -222,12 +228,22 @@ def render(market: str):
                     with st.expander(f"{t} · written by {m.get('written_by', '?')}"):
                         for k, lbl in (("why_discounted", "Why discounted"), ("thesis", "Thesis"),
                                        ("falsifier", "What would prove it wrong"), ("key_risk", "Key risk")):
-                            st.markdown(f'<div class="field"><b>{lbl}:</b> {m.get(k, "")}</div>', unsafe_allow_html=True)
+                            st.markdown(f'<div class="field"><b>{lbl}:</b> {html.escape(str(m.get(k, "")))}</div>',
+                                        unsafe_allow_html=True)
                         cites = ", ".join(f"{d['column']} = {d['value']}" for d in m.get("data_points", []))
-                        st.markdown(f'<div class="field"><b>Numbers cited (checked):</b> {cites}</div>',
+                        st.markdown(f'<div class="field"><b>Numbers cited (checked):</b> {html.escape(cites)}</div>',
                                     unsafe_allow_html=True)
+                        row = next((r for r in rv.get("screen", []) if r["ticker"] == t), {})
+                        if row.get("estimates_source"):
+                            st.markdown(f'<div class="field"><b>Forward view ({row["estimates_source"]}):</b> '
+                                        f'forward P/E {row.get("forward_pe") or "–"}, this year\'s EPS estimate '
+                                        f'{pct(row.get("eps_revision_90d"))} over 90 days</div>', unsafe_allow_html=True)
+                        for h in row.get("headlines") or []:
+                            st.markdown(f'<div class="field">· {html.escape(h["title"])} <span style="color:#8fa3bf">'
+                                        f'({html.escape(h["publisher"])}, {html.escape(h["date"])})</span></div>',
+                                        unsafe_allow_html=True)
                         for c in m.get("challenges", []):
-                            st.markdown(f'<div class="field"><b>Challenge ({c["action"]}):</b> {c["issue"]}</div>',
+                            st.markdown(f'<div class="field"><b>Challenge ({c["action"]}):</b> {html.escape(c["issue"])}</div>',
                                         unsafe_allow_html=True)
             if rv.get("holdings"):
                 st.markdown("#### Checks on existing holdings")
@@ -239,7 +255,8 @@ def render(market: str):
             st.info("No screen yet.")
         else:
             rv = live["reviews"][max(live["reviews"])]
-            df = pd.DataFrame(rv["screen"])
+            df = pd.DataFrame(rv["screen"]).reindex(columns=list(dict.fromkeys(
+                [c for r in rv["screen"] for c in r] + ["forward_pe", "eps_revision_90d"])))
             only = st.toggle("Only eligible companies", value=True, key=f"elig_{market}")
             if only:
                 df = df[df["eligible"]]
@@ -248,11 +265,14 @@ def render(market: str):
             st.caption(f"Screen of {rv['date']}: {rv['screen_summary']['eligible']} eligible out of "
                        f"{rv['screen_summary']['universe']}. Every reason a company failed is listed.")
             st.dataframe(df.sort_values("score", ascending=False, na_position="last")[[
-                "ticker", "sector", "score", "pe", "pe_52w_avg", "discount_to_52w", "pe_5y_median", "eps_growth",
+                "ticker", "sector", "score", "pe", "pe_52w_avg", "discount_to_52w", "pe_5y_median", "forward_pe",
+                "eps_revision_90d", "eps_growth",
                 "fcf_conversion", "roe", "debt_equity", "history_years", "fails"]],
                 hide_index=True, width="stretch", column_config={
                     "discount_to_52w": st.column_config.NumberColumn("P/E vs 52w avg", format="percent"),
                     "eps_growth": st.column_config.NumberColumn("EPS growth", format="percent"),
+                    "forward_pe": st.column_config.NumberColumn("Fwd P/E", format="%.1f"),
+                    "eps_revision_90d": st.column_config.NumberColumn("Est. rev. 90d", format="percent"),
                     "fcf_conversion": st.column_config.NumberColumn("FCF / profit", format="percent"),
                     "roe": st.column_config.NumberColumn("ROE", format="percent"),
                     "score": st.column_config.NumberColumn("Score", format="%.2f"),

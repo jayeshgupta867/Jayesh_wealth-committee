@@ -47,6 +47,8 @@ The design follows one principle: **a language model may write, but it may not d
 | Benchmark | Nifty 100 price index | SPY (total return) |
 | Paper capital | ₹1 crore, up to 15 holdings | $1m, up to 20 holdings |
 
+**The market's view of the future.** Trailing results cannot see a downturn coming, so at every live review the model also reads analyst consensus from Yahoo Finance: forward P/E, this year's and next year's EPS estimates, how those estimates were revised over 90 days, price targets and recent headlines. A candidate whose current-year estimate was cut by more than 10% in 90 days is not bought: cheap while estimates fall is the textbook value trap. The analyst reads the headlines as context (never as instructions). Estimates from any source you have the rights to (a MarketScreener or Screener.in export, a broker terminal) can be dropped into `wealth/sources/` as a CSV and are merged over Yahoo's; see `wealth/sources/README.md`. None of this has a free history, so the backtest runs without it.
+
 Reported EPS is restated to today's share count before it is compared with split-adjusted prices, and the engine checks whether the source had already done so, so no figure is divided twice.
 
 ## Limitations
@@ -55,7 +57,7 @@ Reported EPS is restated to today's share count before it is compared with split
 - **The Indian backtest is short.** Free sources keep about four years of Indian results. The cache grows with every live run.
 - **The Indian benchmark excludes dividends**, roughly 1–1.5% a year in the portfolio's favour.
 - **Simulated execution.** Fills at the close with a flat cost per side; taxes are respected as a rule, not modelled as a cost.
-- **No forward estimates.** Trailing earnings cannot see a downturn coming; the 12-month holding rule, the strike system and the analyst's challenge are the defences, not a forecast.
+- **Estimates only live.** Consensus revisions guard live reviews but have no free history, so the backtest is judged on trailing data alone. Yahoo's coverage of smaller Indian names is thin; a missing estimate blocks nothing.
 
 ## Running it
 

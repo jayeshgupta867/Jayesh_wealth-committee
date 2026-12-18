@@ -23,6 +23,7 @@ from .committee import execute, review
 from .ledger import Ledger
 from .prices import DataError, Prices, download, validate
 from .screen import Company, run_screen
+from .sources import enrich, yahoo_insights
 
 ROOT = Path(__file__).resolve().parents[1]
 POLICY = ROOT / "policy"
@@ -147,6 +148,12 @@ def run_live(market: str, data=None, now: dt.datetime | None = None, force_revie
         if review_now and due:
             companies = companies or build_companies(data, uni, prices)
             rows = run_screen(companies, d, policy["screen"])
+            est = policy.get("estimates", {})
+            try:  # forward-looking context: helps, never required
+                enrich(rows, market, set(led.positions), est.get("enrich_top_n", 30),
+                       fetch=getattr(data, "insights", yahoo_insights))
+            except Exception as exc:  # noqa: BLE001
+                status["enrich_error"] = type(exc).__name__
             log = review(d, led, rows, policy, overrides, make_analyst("live"), initial=initial)
             execute(d, led, log, prices.close, policy, sectors)
             log["screen_summary"] = screen_summary(rows)
@@ -278,7 +285,8 @@ def screen_summary(rows: list[dict]) -> dict:
 
 SLIM = ["ticker", "sector", "price", "pe", "pe_52w_avg", "pe_5y_median", "pe_5y_pct", "eps_growth",
         "fcf_conversion", "roe", "debt_equity", "interest_cover", "history_years", "basis", "score",
-        "eligible", "return_52w"]
+        "eligible", "return_52w", "forward_pe", "eps_revision_90d", "target_upside", "n_analysts",
+        "estimates_source", "headlines"]
 
 
 def _slim(r: dict) -> dict:

@@ -317,3 +317,44 @@ def test_backtest_runs_and_reports_honestly(synth, patched, tmp_path):
     reviews = json.loads((tmp_path / "backtest" / "reviews.json").read_text())
     per_year = pd.Series([r["date"][:4] for r in reviews if r["used_budget"]]).value_counts()
     assert per_year.empty or per_year.max() <= patched["rebalance"]["max_rebalances_per_year"]
+
+
+# ============================================================ forward-looking sources
+
+from wealth.engine import sources as S  # noqa: E402
+
+
+def test_revision_read_from_yahoo_eps_trend():
+    trend = pd.DataFrame({"current": [5.0, 6.0], "90daysAgo": [5.5, 6.1]}, index=["0y", "+1y"])
+    out = S.revision_from_trend(trend)
+    assert out["eps_revision_90d"] == round(5.0 / 5.5 - 1, 4) and out["eps_next_year"] == 6.0
+
+
+def test_headlines_keep_only_title_publisher_date():
+    news = [{"content": {"title": "T" * 400, "provider": {"displayName": "Reuters"}, "pubDate": "2026-12-01T10:00Z",
+                         "body": "long text"}}]
+    h = S.headlines(news)
+    assert h == [{"title": "T" * 160, "publisher": "Reuters", "date": "2026-12-01"}]
+
+
+def test_candidate_with_estimates_being_cut_is_not_bought(synth, patched, tmp_path):
+    now = dt.datetime(2026, 12, 15, 23, 0, tzinfo=dt.timezone.utc)
+    R.run_live("us", data=synth, now=now, state_dir=tmp_path, uni=synth.universe())
+    log = json.loads((tmp_path / "live" / "reviews" / "2026-12-15.json").read_text())
+    assert "GOOD2" not in [o["ticker"] for o in log["orders"]]
+    assert any(s["ticker"] == "GOOD2" and "value trap" in s["why"] for s in log["skipped"])
+
+
+def test_missing_estimates_block_nothing(rows, policy, tmp_path):
+    led = Ledger(path=tmp_path, capital=1e6, cash=1e6)
+    log = review(ASOF, led, copy.deepcopy(rows), policy, {}, TemplateAnalyst(), initial=True)
+    assert len(log["orders"]) == policy["max_holdings"]
+
+
+def test_manual_source_overrides_yahoo(tmp_path, monkeypatch):
+    monkeypatch.setattr(S, "MANUAL", tmp_path)
+    (tmp_path / "us.csv").write_text("ticker,forward_eps,eps_revision_90d,source\nAAA,5,-0.2,MarketScreener export\n")
+    rows = [{"ticker": "AAA", "eligible": True, "score": 0.9, "price": 50.0}]
+    S.enrich(rows, "us", set(), fetch=lambda t, p: {"forward_pe": 30.0, "eps_revision_90d": 0.05})
+    assert rows[0]["forward_pe"] == 10.0 and rows[0]["eps_revision_90d"] == -0.2
+    assert rows[0]["estimates_source"] == "MarketScreener export"

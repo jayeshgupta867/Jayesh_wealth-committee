@@ -1,11 +1,11 @@
 # Reading the code, step by step
 
-The engine is about 1,700 lines across nine files (most of them docstrings and comments). Read them in the order below: each one uses only what came before it, so nothing appears before it has been explained.
+The engine is about 1,800 lines across ten files (most of them docstrings and comments). Read them in the order below: each one uses only what came before it, so nothing appears before it has been explained.
 
 ```
-policy  ──►  fundamentals  ──►  screen  ──►  analyst  ──►  committee  ──►  ledger  ──►  run  ──►  dashboard
-(rules)      (what was known     (steps 0-3)  (step 4:      (should we     (the paper   (the daily   (what you
-              and when)                        thesis test)  trade at all?) portfolio)  loop)        see)
+policy ──► fundamentals ──► screen ──► analyst ──► sources ──► committee ──► ledger ──► run ──► dashboard
+(rules)    (what was known   (steps    (step 4:     (consensus,  (should we     (paper     (daily   (what you
+            and when)         0-3)      thesis)      headlines)   trade at all?) portfolio) loop)     see)
 ```
 
 ---
@@ -47,13 +47,17 @@ Read in this order:
 3. `sanitize()`: anything malformed becomes an escalation (fail closed).
 4. `TemplateAnalyst`: what runs when there is no API key, and always in the backtest.
 
+### 4b. `wealth/engine/sources.py` (10 minutes)
+
+**The forward-looking layer.** Yahoo Finance consensus (forward P/E, 90-day estimate revisions, price targets, headlines) and your own CSV exports in `wealth/sources/`. Read `revision_from_trend()` and `enrich()`. Notice it runs only in live reviews: none of it exists point in time, so the backtest cannot use it.
+
 ### 5. `wealth/engine/committee.py` (25 minutes)
 
 **The decision: should this review trade at all?** This is the file that encodes "quarterly, but not as a strict rule".
 
 Read `review()` top to bottom; it follows the docstring's order:
 1. Holdings checks: strikes and forced sales.
-2. Candidates: sorted by score, filtered by sector cap and the analyst's challenge (`take()`).
+2. Candidates: sorted by score, filtered by sector cap, estimate cuts and the analyst's challenge (`take()`).
 3. Discretionary actions, only `if budget_left`: valuation-full sales, empty slots, swaps, drift.
 4. `used_now`: a review consumes the yearly budget only if it did something discretionary.
 

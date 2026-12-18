@@ -18,6 +18,8 @@ Discretionary (only while the yearly rebalance budget lasts, default 2 a year):
   - fill empty slots with the best-scoring eligible names
   - sell a holding whose P/E has re-rated to the top of its 5-year range (thesis played out)
   - swap a holding for a candidate whose score is higher by `swap_hurdle`
+  A candidate is never bought while analysts are cutting its estimates (sources.py), and
+  never if the analyst escalates it.
   - resize a holding whose weight drifted more than `drift_band` from its target
   Discretionary sales also need the holding to be at least `min_holding_days` old
   (long-term capital gains treatment in India and the US starts after 12 months).
@@ -96,7 +98,9 @@ def review(d, ledger, rows: list[dict], policy: dict, overrides: dict, analyst, 
     cands = sorted([r for r in rows if r["eligible"] and r["ticker"] not in held and r["ticker"] not in veto],
                    key=lambda r: -r["score"])
     log["candidates"] = [{"ticker": r["ticker"], "sector": r["sector"], "score": r["score"], "pe": r["pe"],
-                          "pe_52w_avg": r["pe_52w_avg"], "pe_5y_median": r["pe_5y_median"]} for r in cands[:20]]
+                          "pe_52w_avg": r["pe_52w_avg"], "pe_5y_median": r["pe_5y_median"],
+                          "forward_pe": r.get("forward_pe"), "eps_revision_90d": r.get("eps_revision_90d")}
+                         for r in cands[:20]]
     keep = [t for t in held if t not in forced]
     sector_count: dict = {}
     for t in keep:
@@ -111,6 +115,13 @@ def review(d, ledger, rows: list[dict], policy: dict, overrides: dict, analyst, 
                 continue
             if overrides.get("freeze_buys"):
                 log["skipped"].append({"ticker": r["ticker"], "why": "buys frozen by the PM"})
+                continue
+            rev = r.get("eps_revision_90d")
+            cut = policy.get("estimates", {}).get("max_cut_90d")
+            if rev is not None and cut is not None and rev < cut:
+                log["skipped"].append({"ticker": r["ticker"], "why": f"analysts cut this year's EPS estimate "
+                                       f"{rev:.0%} in 90 days ({r.get('estimates_source', 'consensus')}): "
+                                       f"likely a value trap"})
                 continue
             ch = analyst.challenge(r)
             if any(c["action"] == "escalate" for c in ch):

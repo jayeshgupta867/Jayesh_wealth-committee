@@ -50,5 +50,10 @@
   "exit": {
     "pe_5y_percentile_full": 0.9,
     "quality_strikes_to_sell": 2
+  },
+  "estimates": {
+    "_note": "Live reviews only (no history for backtests). A candidate whose current-year consensus EPS was cut more than this over 90 days is not bought. Missing estimates block nothing.",
+    "max_cut_90d": -0.1,
+    "enrich_top_n": 30
   }
 }

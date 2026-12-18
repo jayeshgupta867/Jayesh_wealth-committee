@@ -1,6 +1,6 @@
 # Reading the code, step by step
 
-The engine is about 1,300 lines across seven files. Read them in the order below: each one uses only what came before it, so nothing appears before it has been explained.
+The engine is about 1,700 lines across nine files (most of them docstrings and comments). Read them in the order below: each one uses only what came before it, so nothing appears before it has been explained.
 
 ```
 policy  ──►  fundamentals  ──►  screen  ──►  analyst  ──►  committee  ──►  ledger  ──►  run  ──►  dashboard

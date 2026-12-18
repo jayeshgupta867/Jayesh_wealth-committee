@@ -1,0 +1,25 @@
+name: keep-awake
+# Streamlit Community Cloud puts apps to sleep after a few days without visitors;
+# a visit every 6 hours keeps the dashboard awake (and wakes it if it fell asleep).
+on:
+  schedule:
+    - cron: "23 */6 * * *"
+  workflow_dispatch:
+jobs:
+  visit:
+    runs-on: ubuntu-latest
+    steps:
+      - run: pip install playwright && playwright install --with-deps chromium
+      - run: |
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          with sync_playwright() as p:
+              b = p.chromium.launch()
+              pg = b.new_page()
+              pg.goto("https://jayesh-wealth-committee.streamlit.app", timeout=120000)
+              btn = pg.get_by_role("button", name="Yes, get this app back up!")
+              if btn.count():
+                  btn.click()
+              pg.wait_for_timeout(60000)
+              b.close()
+          PY

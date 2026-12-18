@@ -4,7 +4,7 @@ Two long-only paper portfolios, one for the Nifty 100 and one for the S&P 500, b
 
 A low price-to-earnings ratio on its own answers nothing. A stock can be cheap because the market is briefly pessimistic, or because it has correctly spotted that earnings are about to fall. The model treats a P/E below its own 52-week average as a *clue*, then insists on the evidence that separates a temporary discount from a value trap: earnings backed by cash, a balance sheet that survives a bad cycle, and a long, clean record against which "cheap" can be measured at all.
 
-**Live dashboard:** _add the Streamlit link here after deploying_ · No real money is involved.
+**Live dashboard:** [jayesh-wealth-committee.streamlit.app](https://jayesh-wealth-committee.streamlit.app) · No real money is involved.
 
 ## The method
 

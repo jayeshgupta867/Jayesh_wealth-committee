@@ -1,0 +1,30 @@
+{
+  "total_return": 4.0701,
+  "bench_return": 2.0935,
+  "cagr": 0.1763,
+  "bench_cagr": 0.1196,
+  "vol": 0.1806,
+  "bench_vol": 0.1825,
+  "max_drawdown": -0.2881,
+  "bench_max_drawdown": -0.341,
+  "sharpe_like": 0.9762,
+  "turnover_per_year": 0.5591,
+  "costs_pct_of_capital": 0.0232,
+  "trades": 263,
+  "invested_from": "2016-12-16",
+  "years_invested": 10.0,
+  "market": "us",
+  "years": 10,
+  "start": "2016-12-16",
+  "end": "2026-12-16",
+  "reviews": 41,
+  "reviews_that_traded": 36,
+  "universe_size": 503,
+  "benchmark": "S&P 500 (SPY, total return)",
+  "caveats": [
+    "Survivorship bias: the universe is today's index list, so companies that fell out of it are missing.",
+    "Fills at the close with a flat cost per side; no taxes modelled.",
+    "The analyst is the deterministic template in the backtest (no hindsight from a language model).",
+    "US results come from SEC filings with their exact filing dates (no look-ahead)."
+  ]
+}

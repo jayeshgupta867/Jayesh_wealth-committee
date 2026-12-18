@@ -57,13 +57,13 @@ Reported EPS is restated to today's share count before it is compared with split
 |---|---|---|
 | Live screen | 101 companies, 19 eligible, 15 bought | 503 companies, 130 eligible, 20 bought |
 | Kept out | BPCL: analysts cut this year's estimate 37% in 90 days | INTU, ADBE, PODD: price down 43 to 59% in a year (analyst escalated) |
-| Backtest | too short to judge (free data starts in 2026 for most names) | Dec 2016 to Dec 2026: +17.6% a year vs +12.0% for SPY; worst fall -28.8% vs -34.1% |
+| Backtest | too short to judge (free data starts in 2026 for most names) | see the dashboard: rerun with a point-in-time universe on 18 Dec 2026 |
 
-The US backtest is the more instructive number and also the one most flattered: it screens today's S&P 500, so companies that fell out of the index over the decade never appear. Read it as evidence the process is coherent, not as a forecast.
+The first US backtest (+17.6% a year against +12.0% for SPY) screened today's S&P 500 and was flattered by survivorship bias. It has been rerun on the point-in-time universe described below; the dashboard shows the corrected figures, with an equal-weight line for the same universe as the fair yardstick.
 
 ## Limitations
 
-- **Survivorship bias.** The backtest uses today's index list; companies that dropped out are missing, which flatters results.
+- **Survivorship bias: fixed for the US, controlled for India.** The US backtest screens, on each review date, only the companies that were in the S&P 500 *on that date* (membership history from [fja05680/sp500](https://github.com/fja05680/sp500), MIT licence; renames such as FB to META are mapped onto today's tickers in `tools/build_us_membership.py`). What remains: companies taken over or bankrupt have no price history on Yahoo and cannot be traded; the backtest reports how many members it could see. India has no free membership history, so its backtest is compared with an **equal-weight portfolio of the same universe**, which carries the same bias: the gap between the two is the screen's own contribution, whatever the bias.
 - **The Indian backtest is short without Screener.in exports.** Yahoo keeps about four years of Indian results; each Screener.in export in `wealth/sources/screener/` adds a decade for that company. The cache also grows with every live run.
 - **Promoter pledges need your data.** The pledge rule (no buys above 20% pledged) acts only on companies listed in `wealth/sources/india.csv`.
 - **The Indian benchmark excludes dividends**, roughly 1–1.5% a year in the portfolio's favour.

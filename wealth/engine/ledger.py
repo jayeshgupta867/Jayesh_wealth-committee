@@ -16,7 +16,7 @@ POS_COLS = ["ticker", "sector", "entry_date", "cost_basis", "market_value", "las
             "mark_date", "strikes"]
 TRADE_COLS = ["date", "ticker", "action", "value", "price", "cost", "reason"]
 NAV_COLS = ["date", "nav", "cash", "invested_pct", "n_positions", "bench_close",
-            "bench_index", "fund_index", "costs_to_date"]
+            "bench_index", "fund_index", "costs_to_date", "ew_index"]
 
 
 @dataclass
@@ -88,7 +88,7 @@ class Ledger:
             p["mark_date"] = d.strftime("%Y-%m-%d")
         return stale
 
-    def record_nav(self, d: pd.Timestamp, bench_close: float) -> None:
+    def record_nav(self, d: pd.Timestamp, bench_close: float, ew: float | None = None) -> None:
         nav = self.nav_value()
         if not self.meta.get("bench_start"):
             self.meta["bench_start"] = bench_close
@@ -98,7 +98,8 @@ class Ledger:
             "date": d.strftime("%Y-%m-%d"), "nav": round(nav, 2), "cash": round(self.cash, 2),
             "invested_pct": round(invested / nav, 4) if nav else 0, "n_positions": len(self.positions),
             "bench_close": bench_close, "bench_index": round(100 * bench_close / self.meta["bench_start"], 4),
-            "fund_index": round(100 * nav / self.capital, 4), "costs_to_date": round(self.costs_to_date(), 2)})
+            "fund_index": round(100 * nav / self.capital, 4), "costs_to_date": round(self.costs_to_date(), 2),
+            "ew_index": round(100 * ew, 4) if ew is not None else None})
 
     # ---------------------------------------------------------------- trading
     def buy(self, d, ticker, sector, value, price, bps, reason):

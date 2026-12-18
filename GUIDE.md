@@ -67,11 +67,15 @@ Then `execute()`: sells first, buys from the cash raised.
 
 **The paper portfolio.** Cash plus positions, `mark()` revalues them every day, `buy()`/`sell()` charge costs. The one identity to keep in mind: NAV = cash + market values.
 
+### 6b. `wealth/engine/membership.py` (10 minutes)
+
+**Who was in the index, and when.** The backtest screens only the companies that were members on each review date, so it cannot accidentally use hindsight about which companies would survive. Read `members()` and the module docstring; then open `tools/build_us_membership.py` to see how renames (FB to META) are handled.
+
 ### 7. `wealth/engine/run.py` (15 minutes)
 
 **The loop that ties it together.**
 - `run_live()`: book every missed trading day; on a review date, screen, review, execute.
-- `run_backtest()`: the same functions over past dates, with point-in-time data.
+- `run_backtest()`: the same functions over past dates, with point-in-time results *and* point-in-time index membership, plus an equal-weight portfolio of the same universe as a yardstick.
 - `performance()`: CAGR, volatility, drawdown, turnover, costs.
 
 ### 8. `wealth/tests/` (15 minutes)

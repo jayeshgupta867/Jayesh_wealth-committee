@@ -477,3 +477,34 @@ def test_company_without_usable_results_is_skipped_not_fatal(synth, policy):
     rows = run_screen(comps, ASOF, policy["screen"])
     assert {r["ticker"] for r in rows} == {"NODATA", "LOSSY", "NOEPS", "GOOD1"}
     assert not by(rows)["NODATA"]["eligible"] and not by(rows)["LOSSY"]["eligible"]
+
+
+# ============================================================ survivorship: point-in-time universe
+
+from wealth.engine import membership as M  # noqa: E402
+
+
+def test_point_in_time_universe_never_buys_a_company_before_it_joined(synth, patched, tmp_path):
+    uni = synth.universe()
+    mem = pd.DataFrame({"ticker": uni["ticker"], "start": pd.Timestamp("2010-01-01"), "end": pd.NaT})
+    mem.loc[mem["ticker"] == "GOOD1", "start"] = pd.Timestamp("2026-06-01")   # joins late
+    mem.loc[mem["ticker"] == "GOOD2", "end"] = pd.Timestamp("2025-01-01")     # leaves early
+    stats = R.run_backtest("us", 3, data=synth, state_dir=tmp_path, uni=uni, membership=mem)
+    reviews = json.loads((tmp_path / "backtest" / "reviews.json").read_text())
+    for r in reviews:
+        if r["date"] < "2026-06-01":
+            assert "GOOD1" not in r["buys"], r
+        if r["date"] >= "2025-01-01":
+            assert "GOOD2" not in r["buys"], r
+    assert stats["universe"]["point_in_time"]
+    nav = pd.read_csv(tmp_path / "backtest" / "nav.csv")
+    assert nav["ew_index"].notna().all() and "ew_cagr" in stats
+
+
+def test_membership_lookup():
+    m = pd.DataFrame({"ticker": ["A", "B"], "start": pd.to_datetime(["2015-01-01", "2020-01-01"]),
+                      "end": pd.to_datetime([pd.NaT, "2022-01-01"])})
+    assert M.members(m, "2019-06-01") == {"A"}
+    assert M.members(m, "2021-06-01") == {"A", "B"}
+    assert M.members(m, "2022-01-01") == {"A"}          # the day it leaves, it is gone
+    assert M.ever(m, "2023-01-01", "2024-01-01") == {"A"}

@@ -75,24 +75,30 @@ def money(x, cur):
     return f"{sym}{x:,.0f}"
 
 
+EW = "#00a888"   # categorical slot 3, dark step
+
+
 def index_chart(nav: pd.DataFrame, bench_name: str, height=320):
-    df = nav[["date", "fund_index", "bench_index"]].copy()
+    cols = ["date", "fund_index", "bench_index"] + (["ew_index"] if "ew_index" in nav and nav["ew_index"].notna().any() else [])
+    df = nav[cols].copy()
     df["date"] = pd.to_datetime(df["date"])
     long = df.melt("date", var_name="series", value_name="index")
-    long["series"] = long["series"].map({"fund_index": "Portfolio", "bench_index": bench_name})
-    domain = ["Portfolio", bench_name]
+    names = {"fund_index": "Portfolio", "bench_index": bench_name, "ew_index": "Same universe, equal weight"}
+    long["series"] = long["series"].map(names)
+    domain = [names[c] for c in cols[1:]]
     hover = alt.selection_point(fields=["date"], nearest=True, on="pointerover", empty=False)
     base = alt.Chart(long).encode(
         x=alt.X("date:T", title=None, axis=alt.Axis(grid=False, labelColor=MUTED, domainColor=GRID, tickColor=GRID)),
         y=alt.Y("index:Q", title="Growth of 100", scale=alt.Scale(zero=False),
                 axis=alt.Axis(gridColor=GRID, labelColor=MUTED, titleColor=MUTED, domain=False)),
-        color=alt.Color("series:N", scale=alt.Scale(domain=domain, range=[FUND, BENCH]),
+        color=alt.Color("series:N", scale=alt.Scale(domain=domain, range=[FUND, BENCH, EW][:len(domain)]),
                         legend=alt.Legend(orient="top", title=None, labelColor="#e6edf6")))
     lines = base.mark_line(strokeWidth=2)
     rule = alt.Chart(df).mark_rule(color=MUTED).encode(
         x="date:T", opacity=alt.condition(hover, alt.value(0.6), alt.value(0)),
         tooltip=[alt.Tooltip("date:T", title="Date"), alt.Tooltip("fund_index:Q", title="Portfolio", format=".1f"),
-                 alt.Tooltip("bench_index:Q", title=bench_name, format=".1f")]).add_params(hover)
+                 alt.Tooltip("bench_index:Q", title=bench_name, format=".1f")]
+        + ([alt.Tooltip("ew_index:Q", title="Equal weight", format=".1f")] if "ew_index" in df else [])).add_params(hover)
     points = base.mark_point(size=60, filled=True).encode(
         opacity=alt.condition(hover, alt.value(1), alt.value(0))).transform_filter(hover)
     return (lines + rule + points).properties(height=height).configure_view(stroke=None) \
@@ -113,13 +119,14 @@ def funnel_chart(funnel: dict):
 
 
 def stats_row(s: dict, bench_name: str):
-    c = st.columns(5)
+    c = st.columns(6)
     kpi(c[0], "Portfolio CAGR", pct(s.get("cagr")), f"total {pct(s.get('total_return'), 0)}", tone(s.get("cagr")))
     kpi(c[1], "Benchmark CAGR", pct(s.get("bench_cagr")), bench_name)
     kpi(c[2], "Max drawdown", pct(s.get("max_drawdown")), f"benchmark {pct(s.get('bench_max_drawdown'))}", "neg")
     kpi(c[3], "Volatility", f"{(s.get('vol') or 0):.1%}", f"benchmark {(s.get('bench_vol') or 0):.1%}")
     kpi(c[4], "Turnover / year", f"{(s.get('turnover_per_year') or 0):.0%}",
         f"costs {(s.get('costs_pct_of_capital') or 0):.2%} of capital")
+    kpi(c[5], "Same universe, equal weight", pct(s.get("ew_cagr")), "a year: the fair yardstick")
 
 
 # ----------------------------------------------------------------------------- page
@@ -301,9 +308,18 @@ def render(market: str):
                 nv = bt["nav"]
                 if inv:
                     nv = nv[nv["date"] >= inv].copy()
-                    for c in ("fund_index", "bench_index"):
-                        nv[c] = 100 * nv[c] / nv[c].iloc[0]
+                    for c in ("fund_index", "bench_index", "ew_index"):
+                        if c in nv and nv[c].notna().any():
+                            nv[c] = 100 * nv[c] / nv[c].dropna().iloc[0]
                 st.altair_chart(index_chart(nv, bench_name), width="stretch")
+            u = s.get("universe") or {}
+            if u.get("point_in_time"):
+                st.markdown(f'<div class="note">Point-in-time universe: each review screens only the companies in the '
+                            f'index <i>on that date</i>, including those that later left it. On average '
+                            f'{u.get("avg_with_prices")} of {u.get("avg_members")} members had price data.</div>',
+                            unsafe_allow_html=True)
+            st.caption("The equal-weight line holds every company in the same universe, rebalanced on the same dates. It "
+                       "carries the same data gaps as the strategy, so the distance between the two is what the screen added.")
             st.markdown("**Read with care**")
             for c in s.get("caveats", []):
                 st.markdown(f"- {c}")

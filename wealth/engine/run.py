@@ -19,6 +19,7 @@ import pandas as pd
 
 from . import fundamentals as F
 from . import screener_in as SC
+from . import membership as M
 from .analyst import TemplateAnalyst, make_analyst
 from .committee import execute, review
 from .ledger import Ledger
@@ -202,11 +203,26 @@ def run_live(market: str, data=None, now: dt.datetime | None = None, force_revie
 # ------------------------------------------------------------------ backtest
 
 def run_backtest(market: str, years: int, data=None, end=None, state_dir: Path | None = None,
-                 uni: pd.DataFrame | None = None) -> dict:
-    """Replays the strategy. Fundamentals are point in time (nothing is used before it was
-    published); the universe is today's list, so there is survivorship bias (reported)."""
+                 uni: pd.DataFrame | None = None, membership="auto") -> dict:
+    """Replays the strategy with no look-ahead:
+    - fundamentals are point in time (nothing is used before it was published);
+    - the universe is point in time where a membership history exists (US: S&P 500 members on
+      each review date, including companies that later left the index);
+    - an equal-weight portfolio of the same universe, rebalanced on the same dates, is tracked
+      beside the index: it carries the same data gaps, so the gap between it and the strategy
+      is the screen's own contribution."""
     policy, overrides = load_policy(market), {}
-    uni = load_universe(market) if uni is None else uni
+    current = load_universe(market) if uni is None else uni
+    if isinstance(membership, pd.DataFrame):
+        m = membership
+    else:
+        m = M.load(market) if (membership == "auto" and uni is None) else None
+    end_guess = pd.Timestamp(end) if end is not None else pd.Timestamp.today().normalize()
+    if m is not None:
+        tickers = sorted(M.ever(m, end_guess - pd.DateOffset(years=years), end_guess) | set(current["ticker"]))
+        uni = M.resolve_meta(market, tickers, current) if uni is None else current[current["ticker"].isin(tickers)]
+    else:
+        uni = current
     state = Path(state_dir or STATE / market)
     data = data or LiveData(market, policy, state, uni)
     bench = policy["benchmark"]
@@ -218,31 +234,46 @@ def run_backtest(market: str, years: int, data=None, end=None, state_dir: Path |
     if len(days) < 50:
         raise DataError("not enough price history for the backtest")
     companies = build_companies(data, uni, prices)
+    has_fin = {t for t, c in companies.items() if not c.fin.empty}
     sectors = dict(zip(uni["ticker"], uni["sector"]))
     out = state / "backtest"
     led = Ledger(path=out, capital=policy["capital"], cash=policy["capital"])
     reviews = review_dates(policy, days[0], days[-1])
     pending = [days[0]] + reviews
-    summaries = []
+    summaries, coverage = [], []
     analyst = TemplateAnalyst()
+    adj = prices.adj.ffill(limit=10)
+    ew_units: dict = {}
+    ew_val, ew_start = 1.0, None
     for d in days:
         led.mark(d, prices.adj, prices.close)
+        if ew_units:
+            ew_val = sum(u * float(adj.at[d, t]) for t, u in ew_units.items() if pd.notna(adj.at[d, t]))
         if pending and d >= pending[0]:
             while pending and d >= pending[0]:
                 pending.pop(0)
-            rows = run_screen(companies, d, policy["screen"])
+            names = M.members(m, d) if m is not None else set(uni["ticker"])
+            priced = {t for t in names if t in prices.adj and pd.notna(prices.adj.at[d, t])}
+            allowed = (priced | set(led.positions)) & set(companies)
+            rows = run_screen({t: companies[t] for t in allowed}, d, policy["screen"])
             initial = not led.positions and not led.trades
             log = review(d, led, rows, policy, overrides, analyst, initial=initial)
             execute(d, led, log, prices.close, policy, sectors)
             s = screen_summary(rows)
+            coverage.append({"date": d.strftime("%Y-%m-%d"), "members": len(names), "with_prices": len(priced),
+                             "with_results": len(priced & has_fin)})
             summaries.append({"date": d.strftime("%Y-%m-%d"), "outcome": log["outcome"],
                               "orders": len(log["orders"]), "eligible": s["eligible"],
                               "assessed": s["assessed"], "holdings": len(led.positions),
                               "used_budget": log["budget"]["used_by_this_review"],
                               "buys": [o["ticker"] for o in log["orders"] if o["action"] == "BUY"],
                               "sells": [o["ticker"] for o in log["orders"] if o["action"] == "SELL"]})
+            # equal-weight portfolio of the same universe, rebalanced on the same dates
+            ew_names = [t for t in priced if t != bench]
+            if ew_names:
+                ew_units = {t: ew_val / len(ew_names) / float(adj.at[d, t]) for t in ew_names}
         if pd.notna(prices.close.at[d, bench]):
-            led.record_nav(d, float(prices.close.at[d, bench]))
+            led.record_nav(d, float(prices.close.at[d, bench]), ew=ew_val)
     led.save()
     nav = pd.DataFrame(led.nav)
     # measure from the first day the strategy could invest: before that the data was too short
@@ -251,22 +282,38 @@ def run_backtest(market: str, years: int, data=None, end=None, state_dir: Path |
     stats = performance(nav[nav["date"] >= first].reset_index(drop=True) if first else nav, led)
     stats["invested_from"] = first
     stats["years_invested"] = round((pd.Timestamp(nav["date"].iloc[-1]) - pd.Timestamp(first)).days / 365.25, 1) if first else 0
+    cov = pd.DataFrame(coverage)
+    stats["universe"] = {"point_in_time": m is not None,
+                         "companies_seen": int(len(uni)),
+                         "avg_members": round(float(cov["members"].mean()), 1) if len(cov) else None,
+                         "avg_with_prices": round(float(cov["with_prices"].mean()), 1) if len(cov) else None,
+                         "avg_with_results": round(float(cov["with_results"].mean()), 1) if len(cov) else None}
     stats.update({"market": market, "years": years, "start": days[0].strftime("%Y-%m-%d"),
                   "end": days[-1].strftime("%Y-%m-%d"), "reviews": len(summaries),
                   "reviews_that_traded": sum(1 for s in summaries if s["orders"]),
                   "universe_size": len(uni), "benchmark": policy["benchmark_name"],
-                  "caveats": caveats(market, first, days[0].strftime("%Y-%m-%d"))})
+                  "caveats": caveats(market, first, days[0].strftime("%Y-%m-%d"), stats["universe"])})
     _write_json(out / "summary.json", stats)
     _write_json(out / "reviews.json", summaries)
+    _write_json(out / "coverage.json", coverage)
     return stats
 
 
-def caveats(market: str, first=None, start=None) -> list[str]:
+def caveats(market: str, first=None, start=None, universe=None) -> list[str]:
     c = []
+    u = universe or {}
     if first and start and first > start:
         c.append(f"Returns are measured from {first}, the first day any company had a long enough record to "
                  f"pass the data step; before that the portfolio was in cash.")
-    c += ["Survivorship bias: the universe is today's index list, so companies that fell out of it are missing.",
+    if u.get("point_in_time"):
+        c.append(f"Point-in-time universe: on each review date only that day's index members are screened, "
+                 f"including companies that later left the index. On average {u.get('avg_with_prices')} of "
+                 f"{u.get('avg_members')} members had price history; the rest (mostly takeovers and bankruptcies) "
+                 f"could not be traded, a small remaining bias.")
+    else:
+        c.append("Survivorship bias: the universe is today's index list, so companies that fell out of it are "
+                 "missing. Compare the strategy with the equal-weight line, which carries the same bias.")
+    c += [
          "Fills at the close with a flat cost per side; no taxes modelled.",
          "The analyst is the deterministic template in the backtest (no hindsight from a language model)."]
     if market == "india":
@@ -296,6 +343,11 @@ def performance(nav: pd.DataFrame, led: Ledger | None = None) -> dict:
            "vol": float(rf.std() * np.sqrt(252)), "bench_vol": float(rb.std() * np.sqrt(252)),
            "max_drawdown": dd(f), "bench_max_drawdown": dd(b)}
     out["sharpe_like"] = out["cagr"] / out["vol"] if out["vol"] else None
+    if "ew_index" in nav and nav["ew_index"].notna().sum() > 2:
+        e = nav["ew_index"].astype(float)
+        out["ew_return"] = float(e.iloc[-1] / e.iloc[0] - 1)
+        out["ew_cagr"] = float((e.iloc[-1] / e.iloc[0]) ** (1 / yrs) - 1)
+        out["ew_max_drawdown"] = dd(e)
     if led is not None:
         tr = pd.DataFrame(led.trades)
         if not tr.empty:

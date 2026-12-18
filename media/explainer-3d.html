@@ -1,0 +1,632 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>How the Wealth Committee works</title>
+<meta name="claude:search" content="An interactive 3D explainer of a value-investing model: a glowing P/E landscape, a chart of a stock dipping below its 52-week average P/E, spheres falling through four glass filters, an AI thesis-test ring and a quarterly committee clock. Play, pause, scrub or jump between chapters, orbit the scene and tap a company to see why it passed or failed. Dark, cinematic, starfield background.">
+<style>
+@font-face{font-family:'Instrument Serif';src:url('https://cdn.jsdelivr.net/npm/@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2') format('woff2');font-style:normal}
+@font-face{font-family:'Instrument Serif';src:url('https://cdn.jsdelivr.net/npm/@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2') format('woff2');font-style:italic}
+@font-face{font-family:'Inter';src:url('https://cdn.jsdelivr.net/npm/@fontsource/inter/files/inter-latin-400-normal.woff2') format('woff2');font-weight:400}
+@font-face{font-family:'Inter';src:url('https://cdn.jsdelivr.net/npm/@fontsource/inter/files/inter-latin-500-normal.woff2') format('woff2');font-weight:500}
+@font-face{font-family:'JB';src:url('https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2') format('woff2')}
+:root{--mint:#8ff0dc;--ink:#eef3f8;--muted:#9fb0c2}
+html,body{margin:0;height:100%;overflow:hidden;color:var(--ink);font-family:Inter,system-ui,sans-serif;
+  background:radial-gradient(120% 80% at 50% 38%,#0b1a24 0%,#050a12 55%,#020408 100%)}
+canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#hud{position:fixed;inset:0;pointer-events:none}
+#hud>*{z-index:1}
+#hud::before,#hud::after{content:'';position:absolute;left:0;right:0;z-index:0;pointer-events:none}
+#hud::before{top:0;height:34vh;background:linear-gradient(rgba(3,6,11,.92),rgba(3,6,11,.55) 60%,rgba(3,6,11,0))}
+#hud::after{bottom:0;height:26vh;background:linear-gradient(rgba(3,6,11,0),rgba(3,6,11,.7) 45%,rgba(3,6,11,.9))}
+.top{position:absolute;top:calc(7.5vh + env(safe-area-inset-top));left:0;right:0;text-align:center;padding:0 7vw}
+.eyebrow{display:inline-block;font-family:JB,monospace;font-size:clamp(10px,1.45vh,27px);letter-spacing:.04em;color:var(--mint);
+  border:1px solid rgba(143,240,220,.32);border-radius:999px;padding:.5em 1.1em;background:rgba(6,22,26,.5)}
+h1{font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:clamp(32px,5.3vh,104px);line-height:1.03;
+  margin:.42em auto 0;max-width:16ch;letter-spacing:-.005em;text-shadow:0 2px 40px rgba(0,0,0,.7)}
+h1 em{font-style:italic;color:#b5f5e8}
+.cap{position:absolute;left:0;right:0;bottom:calc(13vh + env(safe-area-inset-bottom));text-align:center;padding:0 9vw;
+  font-size:clamp(14px,2.05vh,40px);line-height:1.42;color:#cdd8e3;text-shadow:0 1px 14px rgba(0,0,0,.9)}
+.cap b{color:#fff;font-weight:500}
+.cap .k{font-family:JB,monospace;font-size:.86em;color:var(--mint)}
+#budget{position:absolute;top:27vh;left:0;right:0;text-align:center;font-size:clamp(11px,1.55vh,28px);color:var(--muted);
+  letter-spacing:.08em;text-transform:uppercase;opacity:0}
+#budget .tok{display:inline-block;width:1.05em;height:1.05em;border-radius:50%;margin-left:.5em;vertical-align:-.18em;
+  background:radial-gradient(circle at 35% 30%,#fff3c4,#e8b64a 55%,#8a6215);box-shadow:0 0 14px rgba(232,182,74,.7);transition:none}
+#budget .tok.used{background:transparent;border:1.5px dashed rgba(232,182,74,.55);box-shadow:none}
+#budget .q{display:block;margin-top:.6em;font-family:JB,monospace;color:var(--mint);letter-spacing:.04em;text-transform:none}
+.tag{position:absolute;bottom:4.2vh;left:0;right:0;text-align:center;font-size:clamp(9px,1.15vh,20px);color:#5f7286;letter-spacing:.06em}
+/* interactive controls */
+#ui{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(3.2vh + env(safe-area-inset-bottom));width:min(560px,92vw);
+  display:flex;flex-direction:column;gap:10px;pointer-events:auto}
+#chips{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+#chips button{font:500 12px Inter;color:#cfe;background:rgba(20,40,48,.55);border:1px solid rgba(143,240,220,.22);
+  border-radius:999px;padding:7px 11px;cursor:pointer}
+#chips button.on{background:rgba(143,240,220,.18);border-color:var(--mint);color:#fff}
+#bar{display:flex;align-items:center;gap:10px}
+#play{width:38px;height:38px;border-radius:50%;border:1px solid rgba(143,240,220,.4);background:rgba(10,30,36,.7);color:#fff;
+  font-size:15px;cursor:pointer;flex:none}
+#scrub{flex:1;accent-color:#8ff0dc}
+#hint{font-size:11px;color:#6f8396;text-align:center}
+#card{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(340px,86vw);background:rgba(8,20,28,.92);
+  border:1px solid rgba(143,240,220,.3);border-radius:14px;padding:16px 18px;display:none;pointer-events:auto;
+  box-shadow:0 20px 60px rgba(0,0,0,.6)}
+#card h3{margin:0 0 4px;font:400 26px 'Instrument Serif',serif}
+#card .s{font-size:12px;color:var(--muted);margin-bottom:10px}
+#card .row{display:flex;justify-content:space-between;font-size:13px;padding:5px 0;border-top:1px solid rgba(255,255,255,.06)}
+#card .ok{color:#7be3b4} #card .no{color:#ff8a80}
+#card .x{position:absolute;right:12px;top:8px;background:none;border:0;color:#9ab;font-size:20px;cursor:pointer}
+#fade{position:fixed;inset:0;background:#02050a;opacity:0;pointer-events:none}
+#guide{position:absolute;left:0;right:0;top:30vh;display:flex;flex-direction:column;align-items:center;gap:1.35vh;opacity:0}
+#guide .it{display:flex;gap:1.4vh;align-items:baseline;width:min(78vw,52vh);font-size:clamp(13px,1.9vh,36px);color:#cdd8e3;opacity:0}
+#guide .n{font-family:'Instrument Serif',serif;font-size:1.6em;color:var(--mint);width:1.4em;flex:none;text-align:right}
+#guide .f{font-family:JB,monospace;color:#fff;font-size:.92em}
+#guide .d{color:#9fb0c2}
+body.film #ui,body.film #card{display:none!important}
+body.film .tag{display:none}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="hud">
+  <div class="top"><span class="eyebrow" id="eyebrow"></span><h1 id="title"></h1></div>
+  <div id="budget">Rebalance budget this year<span class="tok" id="tok1"></span><span class="tok" id="tok2"></span><span class="q" id="qlabel"></span></div>
+  <div id="guide"></div>
+  <div class="cap" id="cap"></div>
+  <div class="tag">Illustrative companies · the real model runs on the Nifty 100 and the S&amp;P 500</div>
+</div>
+<div id="fade"></div>
+<div id="card"><button class="x" id="cardx">×</button><h3 id="ct"></h3><div class="s" id="cs"></div><div id="cr"></div></div>
+<div id="ui">
+  <div id="chips"></div>
+  <div id="bar"><button id="play">❚❚</button><input id="scrub" type="range" min="0" max="1000" value="0"></div>
+  <div id="hint">Drag to orbit when paused · tap a sphere to see why it passed or failed</div>
+</div>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+
+const FILM = new URLSearchParams(location.search).has('film');
+if (FILM) document.body.classList.add('film');
+
+// ------------------------------------------------------------------ helpers
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const smooth=x=>{x=clamp(x);return x*x*(3-2*x);};
+const ease=x=>{x=clamp(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;};
+const lerp=(a,b,t)=>a+(b-a)*t;
+const win=(t,a,b,fi=.6,fo=.45)=>clamp((t-a)/fi)*clamp((b-t)/fo);
+function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);
+  t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+const R=rng(20261218);
+
+// ------------------------------------------------------------------ timeline
+
+const OLD_END=58;
+const TITLES=[
+ [0,7,'wealth/ · India &amp; US','What if you could <em>see</em> a stock become cheap?'],
+ [7,17,'screen.py · Company.metrics()','Cheaper than <em>its own</em> year'],
+ [17,30,'fundamentals.py → screen.py · check()','Four questions, <em>answered by code</em>'],
+ [30,37,'analyst.py','The AI may write. <em>It may not decide.</em>'],
+ [37,50,'committee.py · review()','Every quarter. <em>Trades only with a reason.</em>'],
+ [50,55.2,'ledger.py · run.py → GitHub Actions','Marked every day. <em>Every trade in Git.</em>'],
+ [55.2,58,'Wealth Committee','Patience, <em>as a rule.</em>'],
+];
+const CAPS=[
+ [0.8,7,'Each ridge is one company. Height is its P/E against its own 5-year median.'],
+ [7.6,12.4,'The bright line is one company\'s P/E. The glowing band is its <b>52-week average</b>.'],
+ [12.4,17,'Today the P/E slips <b>below its own average</b>. That is the trigger, not the verdict.'],
+ [17.4,21.5,'<b>0 · Data</b> enough clean history? &nbsp; <b>1 · Valuation</b> a real dip, not just cheap?'],
+ [21.5,26,'<b>2 · Earnings quality</b> is profit backed by cash? &nbsp; <b>3 · Balance sheet</b> can it survive a bad cycle?'],
+ [26,30,'A missing number never passes. Most companies fall through, <b>and that is the point.</b>'],
+ [30.4,34,'Each survivor gets a written thesis: <b>why is it discounted, and what would prove us wrong?</b>'],
+ [34,37,'The AI can <b>escalate</b> a doubt and keep a name out. It can never add one.'],
+ [37.5,39.8,'<b>Q1</b> · nothing triggered → <b>no trade</b>. The budget is untouched.'],
+ [39.8,42.3,'<b>Q2</b> · quality failed two reviews in a row → <b>forced sale</b>, replaced. Still free.'],
+ [42.3,44.8,'<b>Q3</b> · a clearly better candidate → <b>swap</b>. One of two discretionary changes used.'],
+ [44.8,47.4,'<b>Q4</b> · a weight drifted too far → <b>resize</b>. Budget spent for the year.'],
+ [47.4,50,'Until January only forced sales can trade. <b>Costs and taxes reward patience.</b>'],
+ [50.4,55.2,'<span class="k">run.py</span> books every trading day, <span class="k">GitHub Actions</span> commits it, the dashboard reads it.'],
+ [55.4,58,'Nifty 100 · S&amp;P 500 &nbsp;·&nbsp; a paper portfolio, no real money'],
+];
+
+// ------------------------------------------------------------------ renderer & scene
+const canvas=document.getElementById('c');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,preserveDrawingBuffer:FILM});
+renderer.setPixelRatio(FILM?1:Math.min(devicePixelRatio,2));
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1;
+const scene=new THREE.Scene();
+scene.fog=new THREE.FogExp2(0x03070c,0.028);
+const camera=new THREE.PerspectiveCamera(42,1,0.1,400);
+scene.add(new THREE.AmbientLight(0x9fd8ff,0.35));
+const key=new THREE.DirectionalLight(0xffffff,1.6);key.position.set(-6,10,8);scene.add(key);
+const rim=new THREE.PointLight(0x4fe0c8,40,40,1.6);rim.position.set(5,4,-6);scene.add(rim);
+
+function resize(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;
+  camera.fov=w/h<0.8?52:40;camera.updateProjectionMatrix();}
+addEventListener('resize',resize);resize();
+
+// stars
+{const n=2200,p=new Float32Array(n*3),c=new Float32Array(n*3);
+ for(let i=0;i<n;i++){const r=40+R()*120,th=R()*Math.PI*2,ph=Math.acos(2*R()-1);
+  p.set([r*Math.sin(ph)*Math.cos(th),r*Math.cos(ph),r*Math.sin(ph)*Math.sin(th)],i*3);
+  const k=.55+R()*.45;c.set([k*.85,k*.95,k],i*3);}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(p,3));g.setAttribute('color',new THREE.BufferAttribute(c,3));
+ scene.add(new THREE.Points(g,new THREE.PointsMaterial({size:.22,vertexColors:true,transparent:true,opacity:.85,depthWrite:false,fog:false})));}
+
+// soft glow sprite texture
+const glowTex=(()=>{const s=128,cv=document.createElement('canvas');cv.width=cv.height=s;const g=cv.getContext('2d');
+ const gr=g.createRadialGradient(s/2,s/2,0,s/2,s/2,s/2);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.25,'rgba(255,255,255,.45)');
+ gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(0,0,s,s);return new THREE.CanvasTexture(cv);})();
+function glow(color,size){const m=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,color,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}));
+ m.scale.setScalar(size);return m;}
+
+// text sprites (canvas), redrawn only when the text changes
+function label(w=1024,h=256){const cv=document.createElement('canvas');cv.width=w;cv.height=h;const tex=new THREE.CanvasTexture(cv);
+ tex.colorSpace=THREE.SRGBColorSpace;const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,depthWrite:false,depthTest:false,fog:false}));sp.renderOrder=10;
+ sp.userData={cv,tex,last:''};sp.scale.set(w/h*.55,.55,1);return sp;}
+function setLabel(sp,lines,opts={}){const key=JSON.stringify(lines);if(sp.userData.last===key)return;sp.userData.last=key;
+ const {cv,tex}=sp.userData,g=cv.getContext('2d');g.clearRect(0,0,cv.width,cv.height);g.textAlign=opts.align||'left';g.textBaseline='middle';
+ const x=opts.align==='center'?cv.width/2:(opts.align==='right'?cv.width-8:8);
+ let ink=[1,1,0,0];lines.forEach((ln,i)=>{g.shadowColor='rgba(2,6,12,.95)';g.shadowBlur=22;g.font=ln.font;g.fillStyle=ln.color;const yy=ln.y??(cv.height/2+(i-(lines.length-1)/2)*cv.height*.36);g.fillText(ln.text,x,yy);
+  if(!ln.text.trim())return;const m=g.measureText(ln.text),w=m.width,x0=g.textAlign==='center'?x-w/2:g.textAlign==='right'?x-w:x,h=(m.actualBoundingBoxAscent||30)+(m.actualBoundingBoxDescent||8);
+  ink=[Math.min(ink[0],x0/cv.width),Math.min(ink[1],(yy-h/2)/cv.height),Math.max(ink[2],(x0+w)/cv.width),Math.max(ink[3],(yy+h/2)/cv.height)];});
+ sp.userData.ink=ink[2]>ink[0]?ink:null;
+ tex.needsUpdate=true;}
+
+// ------------------------------------------------------------------ illustrative data
+const NC=24,NT=121;                      // companies x time samples (5 years)
+const rel=[];                            // P/E / 5-year median
+for(let c=0;c<NC;c++){const f1=.6+R()*1.2,f2=1.5+R()*2,p1=R()*6,p2=R()*6,a=.1+R()*.14,dip=(c===11)?1:(R()<.25?.5:0),row=[];
+ for(let i=0;i<NT;i++){let v=1+a*Math.sin(i*.05*f1+p1)+.07*Math.sin(i*.13*f2+p2);
+  if(dip&&i>NT-18)v-=.22*dip*smooth((i-(NT-18))/14);row.push(v);}rel.push(row);}
+const FEAT=11;
+const pe=rel[FEAT].map(v=>19.5*v);
+const avg=pe.map((v,i)=>{const s=pe.slice(Math.max(0,i-24),i+1);return s.reduce((a,b)=>a+b,0)/s.length;});
+
+// sieve companies
+const N=100,STEP=['Data','Valuation','Quality','Balance sheet'];
+const SECT=['Technology','Financials','Health care','Industrials','Consumer','Energy','Materials','Utilities'];
+const fate=[];{const counts=[12,52,14,8];let k=0;counts.forEach((n,s)=>{for(let i=0;i<n;i++)fate.push(s);});while(fate.length<N)fate.push(4);
+ for(let i=N-1;i>0;i--){const j=Math.floor(R()*(i+1));[fate[i],fate[j]]=[fate[j],fate[i]];}}
+const comp=[...Array(N)].map((_,i)=>{const p=+(9+R()*30).toFixed(1);const a=+(p*(fate[i]===1?.82+R()*.3:1.12+R()*.3)).toFixed(1);
+ return{name:'Company '+String(i+1).padStart(2,'0'),sector:SECT[Math.floor(R()*SECT.length)],pe:p,avg:a,
+  fcf:+(fate[i]===2?.25+R()*.35:.78+R()*.4).toFixed(2),de:+(fate[i]===3?1.7+R()*1.5:.1+R()*.9).toFixed(2),
+  hist:fate[i]===0?+(1+R()*1.6).toFixed(1):+(5+R()*10).toFixed(0),
+  ...(()=>{const a=R()*Math.PI*2,r=.25+1.85*Math.sqrt(R());return{x0:r*Math.cos(a),z0:r*Math.sin(a)};})(),
+  start:17.6+i*.052+R()*.15};});
+const survivors=comp.map((c,i)=>i).filter(i=>fate[i]===4);             // 14
+const ESC=survivors[5];                                                  // the analyst escalates one
+const kept=survivors.filter(i=>i!==ESC);                                 // 13 -> portfolio of 12 + 1 spare
+const holders=kept.slice(0,12), spare=kept[12];
+const PLANE_Y=[2.1,.55,-1.0,-2.55],BOTTOM=-4.3,GO=.32;
+
+// ------------------------------------------------------------------ terrain
+const tGeo=new THREE.PlaneGeometry(12,8,NT-1,NC-1);tGeo.rotateX(-Math.PI/2);
+const tCol=new Float32Array(tGeo.attributes.position.count*3);
+const lowC=new THREE.Color(0x0b5c6b),midC=new THREE.Color(0x2fd3b6),hiC=new THREE.Color(0xe9fff8);
+for(let r=0;r<NC;r++)for(let i=0;i<NT;i++){const idx=r*NT+i,v=rel[r][i];tGeo.attributes.position.setY(idx,(v-1)*4.2);
+ const k=clamp((v-.7)/.6),c=k<.5?lowC.clone().lerp(midC,k*2):midC.clone().lerp(hiC,(k-.5)*2);tCol.set([c.r,c.g,c.b],idx*3);}
+tGeo.setAttribute('color',new THREE.BufferAttribute(tCol,3));tGeo.computeVertexNormals();
+const terrain=new THREE.Group();
+const tMesh=new THREE.Mesh(tGeo,new THREE.MeshStandardMaterial({vertexColors:true,roughness:.35,metalness:.15,transparent:true,side:THREE.DoubleSide}));
+const tWire=new THREE.Mesh(tGeo,new THREE.MeshBasicMaterial({color:0x9ff0e1,wireframe:true,transparent:true,opacity:.16,depthWrite:false}));
+terrain.add(tMesh,tWire);terrain.position.y=-1.2;scene.add(terrain);
+
+// ------------------------------------------------------------------ the dip chart
+const dip=new THREE.Group();dip.position.y=-.75;scene.add(dip);
+const CW=2.7;const px=i=>-CW+2*CW*i/(NT-1),py=v=>(v-17)*.30;
+function tube(vals,r,color,op,emissive){const pts=vals.map((v,i)=>new THREE.Vector3(px(i),py(v),0));
+ const g=new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),NT*3,r,12,false);
+ const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color,emissive,emissiveIntensity:1,transparent:true,opacity:op,roughness:.3,depthWrite:op>.9}));
+ m.userData.segs=NT*3;return m;}
+const peLine=tube(pe,.035,0xffffff,1,0x8ff0dc);
+const avgBand=tube(avg,.15,0x2fd3b6,.22,0x0f5a52);
+dip.add(avgBand,peLine);
+const nowDot=new THREE.Mesh(new THREE.SphereGeometry(.13,24,16),new THREE.MeshBasicMaterial({color:0xffffff}));
+const nowGlow=glow(0x8ff0dc,1.6);dip.add(nowDot,nowGlow);
+const dipLabel=label(1024,256);dip.add(dipLabel);
+const axis=new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(-CW-.1,-1.9,0),new THREE.Vector3(CW+.1,-1.9,0)]),
+ new THREE.LineBasicMaterial({color:0x40606e,transparent:true}));dip.add(axis);
+const yrLabels=[0,1,2,3,4].map(i=>{const s=label(256,128);setLabel(s,[{text:String(2022+i),font:'500 54px Inter',color:'#6f8a9a'}],{align:'center'});
+ s.scale.set(.6,.3,1);s.position.set(px(Math.round((i+.5)*(NT-1)/5)),-2.15,0);dip.add(s);return s;});
+
+// ------------------------------------------------------------------ sieve
+const sieve=new THREE.Group();scene.add(sieve);
+const planes=PLANE_Y.map((y,s)=>{const g=new THREE.Group();g.position.y=y;
+ const disc=new THREE.Mesh(new THREE.CircleGeometry(2.75,64),new THREE.MeshStandardMaterial({color:0x7fe6d3,transparent:true,opacity:.07,side:THREE.DoubleSide,depthWrite:false,roughness:.1,metalness:.6}));
+ disc.rotation.x=-Math.PI/2;
+ const ring=new THREE.Mesh(new THREE.TorusGeometry(2.75,.018,8,128),new THREE.MeshBasicMaterial({color:0x8ff0dc,transparent:true,opacity:.75}));ring.rotation.x=Math.PI/2;
+ const lab=label(1024,256);lab.position.set(-2.55,.5,.4);lab.center.set(0,.5);lab.scale.set(2.3,.575,1);
+ g.add(disc,ring,lab);g.userData={disc,ring,lab};sieve.add(g);return g;});
+const sphGeo=new THREE.SphereGeometry(.1,20,14);
+const balls=new THREE.InstancedMesh(sphGeo,new THREE.MeshStandardMaterial({roughness:.25,metalness:.1,emissive:0x0d3b36}),N+1);
+balls.instanceMatrix.setUsage(THREE.DynamicDrawUsage);scene.add(balls);
+const halos=new THREE.InstancedMesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:glowTex,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,vertexColors:false}),N+1);
+halos.instanceMatrix.setUsage(THREE.DynamicDrawUsage);scene.add(halos);
+const C_ALIVE=new THREE.Color(0x9ff5e6),C_FAIL=new THREE.Color(0xff6b6b),C_AMBER=new THREE.Color(0xffb547),C_RED=new THREE.Color(0xff5050),C_NEW=new THREE.Color(0xd8fff6);
+
+// analyst ring
+const lens=new THREE.Group();scene.add(lens);
+const lensRing=new THREE.Mesh(new THREE.TorusGeometry(.62,.035,16,96),new THREE.MeshStandardMaterial({color:0xffffff,emissive:0x8ff0dc,emissiveIntensity:1.4}));
+lensRing.rotation.y=Math.PI/2;const lensGlow=glow(0x8ff0dc,2.4);const lensLab=label(1024,256);lensLab.position.set(0,1.05,0);lensLab.scale.set(2.4,.6,1);
+lens.add(lensRing,lensGlow,lensLab);lens.position.y=-.4;
+
+// committee clock
+const clock=new THREE.Group();scene.add(clock);
+const clockRing=new THREE.Mesh(new THREE.TorusGeometry(2.5,.02,8,180),new THREE.MeshBasicMaterial({color:0x5fbfb0,transparent:true,opacity:.6}));
+clockRing.rotation.x=Math.PI/2;clock.add(clockRing);
+const ticks=[0,1,2,3].map(q=>{const a=-Math.PI/2+q*Math.PI/2+Math.PI/4;const m=new THREE.Mesh(new THREE.SphereGeometry(.09,16,12),new THREE.MeshBasicMaterial({color:0x8ff0dc}));
+ m.position.set(2.5*Math.cos(a),0,2.5*Math.sin(a));const l=label(256,128);l.position.set(2.95*Math.cos(a),.15,2.95*Math.sin(a));l.scale.set(.8,.4,1);
+ setLabel(l,[{text:'Q'+(q+1),font:'500 64px Inter',color:'#bfeee4'}],{align:'center'});clock.add(m,l);return{m,l,a};});
+const needle=new THREE.Mesh(new THREE.SphereGeometry(.11,16,12),new THREE.MeshBasicMaterial({color:0xffffff}));const needleGlow=glow(0x8ff0dc,1.2);clock.add(needle,needleGlow);
+const pulse=new THREE.Mesh(new THREE.TorusGeometry(1.55,.03,8,160),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0}));pulse.rotation.x=Math.PI/2;clock.add(pulse);
+
+// record line
+const record=new THREE.Group();scene.add(record);
+const navVals=[...Array(160)].map((_,i)=>.0+i*.012+.25*Math.sin(i*.11)+.12*Math.sin(i*.37));
+const navPts=navVals.map((v,i)=>new THREE.Vector3(-2.6+5.2*i/159,-1.2+v*.8,0));
+const navTube=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(navPts),480,.04,10,false),
+ new THREE.MeshStandardMaterial({color:0xffffff,emissive:0x8ff0dc,emissiveIntensity:1.1}));record.add(navTube);
+const navDot=glow(0xffffff,1.0);record.add(navDot);
+const commits=new THREE.InstancedMesh(new THREE.BoxGeometry(.05,.05,.05),new THREE.MeshBasicMaterial({color:0x8ff0dc}),160);record.add(commits);
+const commitLab=label(1024,256);commitLab.position.set(0,-2.55,0);commitLab.scale.set(3.2,.8,1);record.add(commitLab);
+
+// ------------------------------------------------------------------ positions of each sphere over time
+const tmpM=new THREE.Matrix4(),tmpQ=new THREE.Quaternion(),tmpS=new THREE.Vector3(),tmpP=new THREE.Vector3();
+const ringPos=(k,n=12,r=1.55)=>{const a=k/n*Math.PI*2-Math.PI/2;return new THREE.Vector3(r*Math.cos(a),0,r*Math.sin(a));};
+const bottomPos=k=>{const a=k*2.399,r=.22*Math.sqrt(k+1);return new THREE.Vector3(r*Math.cos(a),BOTTOM,r*Math.sin(a));};
+
+// committee events: Q2 forced sale (slot 3 -> spare), Q3 swap (slot 7 -> new), Q4 drift resize (slot 10)
+const EV={q1:38.6,q2:41.1,q3:43.6,q4:46.1};
+
+function sizeAt(t){return 1+.8*win(t,30.1,52,.6,.8)-.15*win(t,37,52,1,.8);}
+function entrantState(t){ // the candidate that wins the Q3 swap
+ const d=clamp((t-(EV.q3+.7))/1.2);const tgt=ringPos(7);const p=new THREE.Vector3(0,5,0).lerp(tgt,ease(d));
+ let a=t>EV.q3+.7?1:0;if(t>50){const e=ease(clamp((t-50)/1.6));p.lerp(navPts[Math.floor(clamp((t-50.6)/4.2)*159)],e);a*=1-clamp((t-51.4)/.6);}
+ return{p,scale:a>0.01?1:0,color:C_NEW.clone(),alpha:a,halo:.9*a};}
+function sphereState(i,t){
+ if(i===N)return entrantState(t);
+ // returns {p,scale,color,alpha,halo}
+ const c=comp[i],f=fate[i];let p=new THREE.Vector3(c.x0,6.2,c.z0),col=C_ALIVE.clone(),a=1,s=1,h=.7;
+ if(t<c.start) return {p,scale:0,color:col,alpha:0,halo:0};
+ const fall=(t-c.start);const g=2.3;let y=6.2-fall*g;
+ const stopY=f<4?PLANE_Y[f]+.11:BOTTOM;
+ if(y<=stopY){ // reached its stop
+  const tStop=c.start+(6.2-stopY)/g;const after=t-tStop;y=stopY;
+  if(f<4){ // failed at this plane: blush red, slide outwards, fade
+   col=C_ALIVE.clone().lerp(C_FAIL,clamp(after/.35));const out=ease(clamp((after-.45)/1.4));
+   const r0=Math.hypot(c.x0,c.z0)||.01,ux=c.x0/r0,uz=c.z0/r0,r=r0+out*(3.4-r0+.3);
+   p.set(ux*r,y-Math.max(0,r-2.8)*1.6*out,uz*r);a=1-clamp((after-1.2)/.9);s=1-.3*out;h=.5*a;
+   return {p,scale:s*(a>0.01?1:0),color:col,alpha:a,halo:h};
+  }
+  // survivor: settle into the basket
+  const k=survivors.indexOf(i);const b=bottomPos(k);const m=ease(clamp(after/1.1));
+  p.set(lerp(c.x0,b.x,m),y,lerp(c.z0,b.z,m));
+  // ---- analyst: conveyor through the lens
+  const k2=survivors.indexOf(i),go=30.3+k2*GO;
+  if(t>go-1){const st=clamp((t-(go-1))/1),q=new THREE.Vector3(-4.2-k2*.0,-.4,0);p.lerpVectors(p,q,ease(st));}
+  if(t>go){const u=clamp((t-go)/2.2);p.set(lerp(-4.2,4.6,ease(u)),-.4,0);
+   if(i===ESC&&p.x>-0.05){const d=clamp((t-(go+1.1))/1.2);col=C_ALIVE.clone().lerp(C_AMBER,clamp(d*3));p.x=lerp(0,.4,d);p.y=-.4-ease(d)*3.4;a=1-clamp((d-.55)/.45);h=.9*a;
+    return {p,scale:a>0.01?1:0,color:col,alpha:a,halo:h};}
+  }
+  // ---- committee ring
+  const ki=holders.indexOf(i);
+  if(t>36.4&&i!==ESC){const target=ki>=0?ringPos(ki):(i===spare?new THREE.Vector3(0,5,0):null);
+   if(target){const m2=ease(clamp((t-36.4)/1.4));p.lerp(target,m2);}
+   if(i===spare){ // waits above, drops into slot 3 at Q2
+    const d=clamp((t-(EV.q2+.7))/1.1);const tgt=ringPos(3);p.copy(new THREE.Vector3(0,5,0)).lerp(tgt,ease(d));if(t<EV.q2+.7&&t>36.4){a=0;s=0;}
+    col=C_NEW.clone();}
+   if(ki===3&&t>EV.q2){const d=clamp((t-EV.q2)/1.3);col=C_ALIVE.clone().lerp(C_RED,clamp(d*3));const o=ringPos(3,12,1.55+ease(d)*2.2);p.copy(o);p.y=-ease(d)*1.5;a=1-clamp((d-.5)/.5);h=.8*a;}
+   if(ki===7&&t>EV.q3){const d=clamp((t-EV.q3)/1.3);p.copy(ringPos(7,12,1.55+ease(d)*2.4));p.y=ease(d)*1.2;a=1-clamp((d-.45)/.55);col=C_ALIVE.clone().lerp(new THREE.Color(0x6f7f90),clamp(d*2));}
+   if(ki===10&&t>EV.q4){const d=clamp((t-EV.q4)/1.6);s=1+.9*Math.sin(Math.PI*clamp(d*1.6))*(d<.62?1:0)+(d<.31?.0:0);col=C_ALIVE.clone().lerp(new THREE.Color(0xffffff),Math.sin(Math.PI*d));}
+   // ---- record: the ring collapses into the line's head
+   if(t>50){const d=ease(clamp((t-50)/1.6));const head=navPts[Math.floor(clamp((t-50.6)/4.2)*159)];p.lerp(head,d);s*=1-d*.85;a*=1-clamp((t-51.4)/.6);}
+  }
+  return {p,scale:s*(a>0.01?1:0),color:col,alpha:a,halo:h};
+ }
+ p.y=y;return {p,scale:1,color:col,alpha:1,halo:.7};
+}
+// the swap's new name enters at Q3
+const swapIn={i:-1};
+
+// ------------------------------------------------------------------ camera path
+const CAM=[
+ [0,   [5.5,7.5,15],[0,-1.6,0]],
+ [6.2, [2.5,4.2,11.5],[0,-1.4,0]],
+ [7.6, [0,.6,10.5], [0,-.4,0]],
+ [16.4,[.25,.1,9.6],[.2,-.7,0]],
+ [17.6,[0,1.6,13.6],[0,.3,0]],
+ [26.2,[3.4,.4,12.4],[0,-.4,0]],
+ [29.6,[1.5,-2.2,9.5],[0,-2.9,0]],
+ [30.6,[0,-.1,7.4], [0,-.4,0]],
+ [36.4,[.4,.2,7.2], [0,-.4,0]],
+ [37.6,[0,11,7.4], [0,-.2,0]],
+ [49.6,[-1.4,10.2,8.4],[0,-.2,0]],
+ [50.8,[0,.4,10.4], [0,-.8,0]],
+ [55.2,[0,.2,9.6],  [0,-.6,0]],
+ [58,  [0,.6,11],   [0,-.4,0]],
+];
+function camAt(t){let i=0;while(i<CAM.length-2&&t>CAM[i+1][0])i++;const [t0,p0,q0]=CAM[i],[t1,p1,q1]=CAM[i+1];
+ const u=ease(clamp((t-t0)/(t1-t0)));const pos=new THREE.Vector3(...p0).lerp(new THREE.Vector3(...p1),u);
+ const tg=new THREE.Vector3(...q0).lerp(new THREE.Vector3(...q1),u);
+ if(camera.aspect>1){pos.sub(tg).multiplyScalar(.72).add(tg);}
+ pos.x+=Math.sin(t*.21)*.35;pos.y+=Math.sin(t*.17)*.18;return{pos,tg};}
+
+// ------------------------------------------------------------------ DOM text
+const $=id=>document.getElementById(id);
+let lastTitle=-1,lastCap=-1;
+function hud(t){
+ const ti=TITLES.findIndex(x=>t>=x[0]&&t<x[1]);
+ if(ti!==lastTitle&&ti>=0){$('eyebrow').innerHTML=TITLES[ti][2];$('title').innerHTML=TITLES[ti][3];lastTitle=ti;}
+ const top=ti>=0?win(t,TITLES[ti][0]+.05,TITLES[ti][1],.7,.45):0;document.querySelector('.top').style.opacity=top;
+ document.querySelector('.top').style.transform=`translateY(${(1-top)*10}px)`;
+ const ci=CAPS.findIndex(x=>t>=x[0]&&t<x[1]);
+ if(ci!==lastCap){$('cap').innerHTML=ci>=0?CAPS[ci][2]:'';lastCap=ci;}
+ $('cap').style.opacity=ci>=0?win(t,CAPS[ci][0],CAPS[ci][1],.5,.35):0;
+ const b=win(t,37.4,50,.6,.6);$('budget').style.opacity=b;
+ $('tok1').classList.toggle('used',t>EV.q3+.6);$('tok2').classList.toggle('used',t>EV.q4+.6);
+ const q=t<EV.q1?'':t<EV.q2?'Q1 · no trade needed':t<EV.q3?'Q2 · forced sale (free)':t<EV.q4?'Q3 · swap (1 of 2)':t<47.4?'Q4 · resize (2 of 2)':'January: budget resets';
+ $('qlabel').textContent=q;
+}
+
+// ------------------------------------------------------------------ the frame
+const hidden=new THREE.Matrix4().makeScale(0,0,0);
+function renderOld(t){
+ t=clamp(t,0,OLD_END);
+ // terrain
+ const tv=clamp(1-(t-7)/1.4)+clamp((t-55.4)/2)*.5;terrain.visible=tv>0.01;
+ tMesh.material.opacity=.95*tv;tWire.material.opacity=.16*tv;terrain.rotation.y=-.35+t*.012;
+ const grow=ease(clamp(t/2.6));terrain.scale.set(1,.05+.95*grow,1);
+ // dip chart
+ const dv=win(t,7.2,17.2,.9,.8);dip.visible=dv>0.01;
+ const prog=ease(clamp((t-7.6)/5.6));
+ peLine.geometry.setDrawRange(0,Math.floor(prog*peLine.userData.segs)*12*6);
+ avgBand.geometry.setDrawRange(0,Math.floor(clamp(prog*1.02)*avgBand.userData.segs)*12*6);
+ peLine.material.opacity=dv;avgBand.material.opacity=.22*dv;axis.material.opacity=dv;
+ yrLabels.forEach(l=>l.material.opacity=dv*.9);
+ const hi=Math.min(NT-1,Math.floor(prog*(NT-1)));const head=new THREE.Vector3(px(hi),py(pe[hi]),0);
+ nowDot.position.copy(head);nowGlow.position.copy(head);
+ const below=pe[hi]<avg[hi]&&hi>NT-16;const pulseK=below?.75+.25*Math.sin(t*7):.4;
+ nowGlow.material.opacity=dv*pulseK;nowGlow.scale.setScalar(below?2.2:1.2);nowDot.material.color.set(below?0xffffff:0xbfe);
+ nowDot.material.opacity=dv;nowDot.material.transparent=true;
+ const lv=win(t,12.6,17,.6,.5);dipLabel.material.opacity=lv*dv;dipLabel.center.set(1,.5);dipLabel.position.set(head.x-.45,head.y+.35,0);dipLabel.scale.set(2.5,.625,1);
+ setLabel(dipLabel,[{text:`P/E ${pe[NT-1].toFixed(1)}`,font:'500 96px Inter',color:'#ffffff',y:90},
+  {text:`52-week average ${avg[NT-1].toFixed(1)}`,font:'400 70px Inter',color:'#8ff0dc',y:190}],{align:'right'});
+ dip.rotation.y=Math.sin(t*.25)*.08;
+ // sieve planes
+ const sv=win(t,17,26.4,.8,.7);sieve.visible=sv>0.01;
+ const passed=[0,0,0,0];
+ comp.forEach((c,i)=>{const y=6.2-(t-c.start)*2.3;PLANE_Y.forEach((py_,s)=>{if(t>c.start&&y<py_&&fate[i]>s)passed[s]++;});});
+ planes.forEach((g,s)=>{const reach=comp.filter((c,i)=>t>c.start+(6.2-PLANE_Y[s])/2.3&&fate[i]>=s).length;
+  const {disc,ring,lab}=g.userData;disc.material.opacity=.07*sv;ring.material.opacity=.75*sv;lab.material.opacity=sv;
+  const before=[100,88,36,22][s];
+  setLabel(lab,[{text:`${s} · ${STEP[s]}`,font:'500 74px Inter',color:'#e8f6f3',y:92},
+   {text:reach?`${passed[s]} of ${before} pass`:' ',font:'400 60px "JB"',color:'#8ff0dc',y:178}]);
+  const flash=comp.some((c,i)=>{const ts=c.start+(6.2-(PLANE_Y[s]+.11))/2.3;return fate[i]===s&&t>ts&&t<ts+.25;});
+  ring.material.color.set(flash?0xff8a80:0x8ff0dc);});
+ // spheres
+ const showBalls=t>17&&t<52.5;balls.visible=halos.visible=showBalls;
+ if(showBalls){[...comp,null].forEach((c,i)=>{const st=sphereState(i,t);let p=st.p.clone();
+   const sc=st.scale*sizeAt(t);tmpM.compose(p,tmpQ.identity(),tmpS.setScalar(Math.max(1e-4,sc)));balls.setMatrixAt(i,sc>0?tmpM:hidden);
+   balls.setColorAt(i,st.color.clone().multiplyScalar(.35+.65*st.alpha));
+   const hq=new THREE.Quaternion().copy(camera.quaternion);tmpM.compose(p,hq,tmpS.setScalar(.75*sc*(st.halo>0?1:0)));halos.setMatrixAt(i,tmpM);
+   halos.setColorAt(i,st.color.clone().multiplyScalar(st.halo*.55));});
+  balls.instanceMatrix.needsUpdate=true;balls.instanceColor.needsUpdate=true;halos.instanceMatrix.needsUpdate=true;if(halos.instanceColor)halos.instanceColor.needsUpdate=true;}
+ // lens
+ const lv2=win(t,30,37.2,.6,.6);lens.visible=lv2>.01;lensRing.material.opacity=lv2;lensRing.material.transparent=true;lensGlow.material.opacity=.55*lv2;
+ lensLab.material.opacity=lv2;setLabel(lensLab,[{text:'thesis test',font:'400 84px "Instrument Serif"',color:'#dffaf3'}],{align:'center'});
+ const escNow=t>30.3+5*GO+1.1&&t<30.3+5*GO+2.6;lensRing.material.emissive.set(escNow?0xffb547:0x8ff0dc);lensGlow.material.color.set(escNow?0xffb547:0x8ff0dc);
+ // clock
+ const cv_=win(t,37.2,50.4,.8,.8);clock.visible=cv_>.01;clockRing.material.opacity=.6*cv_;
+ const yearU=clamp((t-37.8)/9.4);const na=-Math.PI/2+yearU*Math.PI*2;needle.position.set(2.5*Math.cos(na),0,2.5*Math.sin(na));needleGlow.position.copy(needle.position);
+ needle.visible=needleGlow.visible=t>37.8&&t<50.2;
+ ticks.forEach(({m,l},q)=>{const at=[EV.q1,EV.q2,EV.q3,EV.q4][q];const on=t>at;m.material.color.set(on?0xffffff:0x5fbfb0);m.scale.setScalar(on&&t<at+.6?1.8:1);l.material.opacity=cv_;});
+ const pu=t>EV.q1&&t<EV.q1+1.2?(t-EV.q1)/1.2:-1;pulse.material.opacity=pu>=0?(1-pu)*.8:0;pulse.scale.setScalar(pu>=0?1+pu*.6:1);
+ // record
+ const rv=win(t,50.2,58,.8,.6);record.visible=rv>.01;
+ const np=clamp((t-50.6)/4.2);navTube.geometry.setDrawRange(0,Math.floor(ease(np)*480)*10*6);navTube.material.opacity=rv;navTube.material.transparent=true;
+ const hk=Math.floor(ease(np)*159);navDot.position.copy(navPts[hk]);navDot.material.opacity=rv;
+ for(let k=0;k<160;k++){const on=k<=hk&&k%4===0;tmpM.compose(new THREE.Vector3(navPts[k].x,-2.05,0),tmpQ.identity(),tmpS.setScalar(on?1:0));commits.setMatrixAt(k,tmpM);}
+ commits.instanceMatrix.needsUpdate=true;commits.material.opacity=rv;commits.material.transparent=true;
+ commitLab.material.opacity=rv*win(t,51.2,55.4,.6,.4);
+ setLabel(commitLab,[{text:'one commit per trading day',font:'400 64px "JB"',color:'#8ff0dc'}],{align:'center'});
+ record.position.y=0;navTube.material.opacity=rv*(1-clamp((t-55)/1.2));navDot.material.opacity*=(1-clamp((t-55)/1.2));commits.material.opacity=navTube.material.opacity;
+ // camera
+ if(!userCam){const {pos,tg}=camAt(t);camera.position.copy(pos);camera.lookAt(tg);controls.target.copy(tg);}
+ hud(t);
+}
+
+
+// ================================================================== the longer cut: new chapters
+// Segments of the full film. 'old' segments replay the original timeline (o0..o1);
+// 'new' segments are the chapters added for the full explanation.
+const SEG=[
+ {k:'old',o0:0,o1:7,chip:'Idea'},
+ {k:'sources',d:14,chip:'Data'},
+ {k:'pit',d:12,chip:'Known that day'},
+ {k:'old',o0:7,o1:17,chip:'The dip'},
+ {k:'old',o0:17,o1:30,chip:'The filters'},
+ {k:'fwd',d:11,chip:'Value traps'},
+ {k:'old',o0:30,o1:37,chip:'The analyst'},
+ {k:'old',o0:37,o1:50,chip:'The committee'},
+ {k:'old',o0:50,o1:55.2,chip:'The record'},
+ {k:'guide',d:11,chip:'Read the code'},
+ {k:'old',o0:55.2,o1:58,chip:null},
+];
+{let t=0;SEG.forEach(g=>{g.t0=t;g.d=g.k==='old'?g.o1-g.o0:g.d;g.t1=t+g.d;t=g.t1;});}
+const T_END=SEG[SEG.length-1].t1;
+const CH=SEG.filter(g=>g.chip).map(g=>({t0:g.t0,t1:g.t1,chip:g.chip}));
+const CUTS=SEG.slice(1).filter((g,i)=>!(g.k==='old'&&SEG[i].k==='old'&&SEG[i].o1===g.o0)).map(g=>g.t0);
+
+const NT_TEXT={
+ sources:{eyebrow:'fundamentals.py · screener_in.py · sources.py',title:'Three sources, <em>one table</em>',caps:[
+  [.4,3.6,'<b>SEC EDGAR</b> · every US filing, with the exact day it was filed. Values as first reported, so later restatements never leak backwards.'],
+  [3.6,7,'<b>Yahoo Finance</b> · daily prices for both markets, Indian results, and analyst consensus: forward P/E, estimate revisions, headlines.'],
+  [7,10.4,'<b>Screener.in</b> · ten-plus years of Indian results from your own exports. Yahoo adds only the newest quarters.'],
+  [10.4,14,'All of it becomes <b>one table</b>: one row per reported period, and the day it became public.']]},
+ pit:{eyebrow:'fundamentals.ttm(fin, asof)',title:'Only what was <em>known that day</em>',caps:[
+  [.4,4.2,'A quarter ends on 31 March. The market learns the numbers only when they are filed: in India, up to <b>45 days</b> later.'],
+  [4.2,8.2,'For every past review the backtest asks one question: <b>what was public on that day?</b> Anything filed later is invisible.'],
+  [8.2,12,'That single rule, <span class="k">available ≤ date</span>, is what keeps the backtest honest.']]},
+ fwd:{eyebrow:'sources.py · committee.take()',title:'Cheap, <em>while estimates fall?</em>',caps:[
+  [.4,3.8,'Before buying, the committee reads what analysts expect next: live, from Yahoo consensus or your own exports.'],
+  [3.8,7.4,'Estimates cut by more than 10% in 90 days → <b>not bought</b>. Last night this kept out <b>BPCL</b> (−37%).'],
+  [7.4,11,'In India, promoters pledging more than 20% of their stake → <b>not bought</b>. A pledge can force selling in a fall.']]},
+ guide:{eyebrow:'GUIDE.md',title:'Read the code <em>in this order</em>',caps:[[.4,11,'Each file uses only what came before it. About two hours, start to finish.']]},
+};
+const GUIDE=[['policy/*.json','the rules, as numbers'],['fundamentals.py','what was known, and when'],['screen.py','steps 0 to 3'],
+ ['analyst.py','step 4, the thesis test'],['sources.py','the forward view'],['committee.py','trade, or not'],['ledger.py','the paper portfolio'],['run.py','the daily loop'],['tests/','the rules, as tests']];
+$('guide').innerHTML=GUIDE.map(([f,d],i)=>`<div class="it"><span class="n">${i+1}</span><span><span class="f">${f}</span> <span class="d">· ${d}</span></span></div>`).join('');
+
+// ---------------- sources scene
+const src=new THREE.Group();scene.add(src);
+const SRC=[{name:'SEC EDGAR',sub:'US filings',pos:[-1.5,.55,0],col:0x8ff0dc},{name:'Yahoo Finance',sub:'prices · consensus',pos:[0,.95,0],col:0xb9a6ff},
+ {name:'Screener.in',sub:'India · 10+ years',pos:[1.5,.55,0],col:0xf0c46a}];
+const slab=new THREE.Mesh(new THREE.BoxGeometry(3.1,.16,1.6),new THREE.MeshStandardMaterial({color:0x0f3a3a,emissive:0x0c4a44,emissiveIntensity:.8,roughness:.3,metalness:.4,transparent:true}));
+slab.position.set(0,-1.55,0);const slabEdge=new THREE.LineSegments(new THREE.EdgesGeometry(slab.geometry),new THREE.LineBasicMaterial({color:0x8ff0dc,transparent:true}));
+slabEdge.position.copy(slab.position);src.add(slab,slabEdge);
+const slabLab=label(1024,256);slabLab.position.set(0,-2.12,0);slabLab.scale.set(2.8,.7,1);src.add(slabLab);
+setLabel(slabLab,[{text:'one table',font:'400 104px "Instrument Serif"',color:'#ffffff',y:95},{text:'period · available · eps · cash · debt',font:'400 50px "JB"',color:'#8ff0dc',y:195}],{align:'center'});
+const orbs=SRC.map(o=>{const m=new THREE.Mesh(new THREE.SphereGeometry(.3,32,20),new THREE.MeshStandardMaterial({color:0xffffff,emissive:o.col,emissiveIntensity:1.2}));
+ m.position.set(...o.pos);const g=glow(o.col,2.2);g.position.copy(m.position);const l=label(1024,256);l.position.set(o.pos[0],o.pos[1]+.62,o.pos[2]);l.scale.set(1.6,.4,1);
+ setLabel(l,[{text:o.name,font:'500 92px Inter',color:'#ffffff',y:95},{text:o.sub,font:'400 60px Inter',color:'#9fb0c2',y:190}],{align:'center'});src.add(m,g,l);return{m,g,l,o};});
+const NP=96;const parts=new THREE.InstancedMesh(new THREE.BoxGeometry(.09,.06,.012),new THREE.MeshBasicMaterial({color:0xffffff}),NP);parts.instanceMatrix.setUsage(THREE.DynamicDrawUsage);src.add(parts);
+const pdat=[...Array(NP)].map((_,i)=>({s:i%3,off:R(),tx:(R()-.5)*3.2,tz:(R()-.5)*1.5}));
+function renderSources(lt){const v=clamp(lt/.6)*clamp((14-lt)/.5);src.visible=true;
+ const active=lt<3.6?0:lt<7?1:lt<10.4?2:-1;
+ orbs.forEach((b,i)=>{const on=active<0||active===i;const k=on?1:.28;b.m.material.emissiveIntensity=1.2*k;b.g.material.opacity=v*(on?.9+.1*Math.sin(lt*5):.25);b.l.material.opacity=v*(on?1:.8);
+  b.m.scale.setScalar(on&&active===i?1.15:1);});
+ slab.material.opacity=v*.9;slabEdge.material.opacity=v*(.5+.5*clamp((lt-1)/9));slabLab.material.opacity=v;
+ pdat.forEach((p,i)=>{const srcOn=active<0||active===p.s;const rate=srcOn?.55:.18;let u=((lt*rate+p.off)%1);const o=SRC[p.s].pos;
+  const a=new THREE.Vector3(...o),c=new THREE.Vector3(p.tx*.8,-1.45,p.tz*.8),mid=new THREE.Vector3((a.x+c.x)/2,a.y+.4,(a.z+c.z)/2);
+  const q=a.clone().multiplyScalar((1-u)*(1-u)).add(mid.clone().multiplyScalar(2*u*(1-u))).add(c.clone().multiplyScalar(u*u));
+  const sc=(lt<.3?0:1)*v*(srcOn?1:.6)*(u<.95?1:0);tmpM.compose(q,tmpQ.setFromEuler(new THREE.Euler(u*3,u*5,0)),tmpS.setScalar(sc));parts.setMatrixAt(i,tmpM);
+  parts.setColorAt(i,new THREE.Color(SRC[p.s].col).multiplyScalar(srcOn?1:.5));});
+ parts.instanceMatrix.needsUpdate=true;if(parts.instanceColor)parts.instanceColor.needsUpdate=true;src.rotation.y=Math.sin(lt*.25)*.12;
+ camera.position.set(Math.sin(lt*.2)*.3,.7,9.6);camera.lookAt(0,-.2,0);}
+
+// ---------------- point-in-time scene
+const pit=new THREE.Group();scene.add(pit);
+const QX=i=>-1.95+i*.54,AX_Y=-1.05;
+const axisL=new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(-2.15,AX_Y,0),new THREE.Vector3(2.25,AX_Y,0)]),new THREE.LineBasicMaterial({color:0x5a7a88,transparent:true}));pit.add(axisL);
+const QN=['Mar','Jun','Sep','Dec','Mar','Jun','Sep','Dec'];
+const qs=QN.map((n,i)=>{const tick=new THREE.Mesh(new THREE.SphereGeometry(.05,12,8),new THREE.MeshBasicMaterial({color:0x8fb0c0,transparent:true}));tick.position.set(QX(i),AX_Y,0);
+ const tl=label(256,128);tl.scale.set(.55,.28,1);tl.position.set(QX(i),AX_Y-.32,0);setLabel(tl,[{text:n,font:'500 60px Inter',color:'#7f97a8',y:64}],{align:'center'});
+ const fx=QX(i)+.29;const card=new THREE.Mesh(new THREE.BoxGeometry(.34,.46,.03),new THREE.MeshStandardMaterial({color:0xffffff,emissive:0x2fd3b6,emissiveIntensity:.6,transparent:true}));
+ card.position.set(fx,AX_Y+.9+(i%2)*.5,0);const ghost=new THREE.LineSegments(new THREE.EdgesGeometry(card.geometry),new THREE.LineBasicMaterial({color:0x8fb0c0,transparent:true}));ghost.position.copy(card.position);
+ const pts=[];for(let k=0;k<=16;k++){const u=k/16;pts.push(new THREE.Vector3(lerp(QX(i),fx,u),AX_Y+Math.sin(u*Math.PI/2)*(card.position.y-.26-AX_Y),0));}
+ const arc=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineDashedMaterial({color:0x6fa8a0,dashSize:.05,gapSize:.04,transparent:true}));arc.computeLineDistances();
+ pit.add(tick,tl,card,ghost,arc);return{tick,tl,card,ghost,arc,fx};});
+const yrs=[['2025',1.5],['2026',5.5]].map(([y,i])=>{const l=label(256,128);l.scale.set(.7,.35,1);l.position.set(lerp(QX(Math.floor(i)),QX(Math.ceil(i)),i%1),AX_Y-.68,0);setLabel(l,[{text:y,font:'500 64px Inter',color:'#9fb0c2',y:64}],{align:'center'});pit.add(l);return l;});
+const rev=new THREE.Mesh(new THREE.PlaneGeometry(.035,2.5),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true}));const revGlow=glow(0x8ff0dc,1.4);
+const revLab=label(512,128);revLab.scale.set(1.5,.375,1);setLabel(revLab,[{text:'review date',font:'500 64px Inter',color:'#ffffff',y:64}],{align:'center'});pit.add(rev,revGlow,revLab);
+const lagLab=label(512,128);lagLab.scale.set(1.3,.33,1);setLabel(lagLab,[{text:'+45 days',font:'400 58px "JB"',color:'#8ff0dc',y:64}],{align:'center'});pit.add(lagLab);
+function renderPit(lt){const v=clamp(lt/.6)*clamp((12-lt)/.5);pit.visible=true;axisL.material.opacity=v;
+ const x=lt<4.2?lerp(-1.6,-.3,ease(clamp((lt-.6)/3.2))):lt<8.2?lerp(-.3,1.25,ease(clamp((lt-4.4)/3.4))):1.25+Math.sin((lt-8.2)*1.6)*.08;
+ rev.position.set(x,.2,.02);revGlow.position.set(x,1.45,.02);revLab.position.set(x,1.72,0);rev.material.opacity=v*.85;revGlow.material.opacity=v*.7;revLab.material.opacity=v;
+ qs.forEach((q,i)=>{const known=q.fx<=x;const k=known?1:.12;q.card.material.opacity=v*(known?.95:.05);q.card.material.emissiveIntensity=known?.7:0;q.ghost.material.opacity=v*(known?0:.55);
+  q.arc.material.opacity=v*(known?.8:.25);q.tick.material.opacity=v;q.tl.material.opacity=v;});
+ yrs.forEach(l=>l.material.opacity=v);const q0=qs[0];lagLab.center.set(0,.5);lagLab.position.set(QX(0)+.06,AX_Y+.3,0);lagLab.material.opacity=v*win(lt,.6,4.4,.5,.4);
+ pit.rotation.y=Math.sin(lt*.3)*.06;camera.position.set(.15,.3,8.8);camera.lookAt(0,-.15,0);}
+
+// ---------------- forward-check scene
+const fwdG=new THREE.Group();scene.add(fwdG);
+const FW=[{name:'Company A',note:'estimates +4% · 90 days',bad:-1,x:-1.4},{name:'BPCL',note:'estimates −37% · 90 days',bad:3.9,x:0},{name:'Company C',note:'promoter pledge 35%',bad:7.6,x:1.4}];
+const fws=FW.map(f=>{const m=new THREE.Mesh(new THREE.SphereGeometry(.28,32,20),new THREE.MeshStandardMaterial({color:0x9ff5e6,emissive:0x1a6b62,emissiveIntensity:.8,transparent:true}));
+ m.position.set(f.x,.3,0);const g=glow(0x8ff0dc,1.8);const ring=new THREE.Mesh(new THREE.TorusGeometry(.55,.012,8,80),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true}));
+ ring.position.copy(m.position);const l=label(1024,256);l.scale.set(1.8,.45,1);setLabel(l,[{text:f.name,font:'400 112px "Instrument Serif"',color:'#ffffff',y:90},{text:f.note,font:'400 64px Inter',color:'#9fb0c2',y:195}],{align:'center'});
+ const verdict=label(512,128);verdict.scale.set(1.2,.3,1);fwdG.add(m,g,ring,l,verdict);return{f,m,g,ring,l,verdict};});
+function renderFwd(lt){const v=clamp(lt/.6)*clamp((11-lt)/.5);fwdG.visible=true;
+ fws.forEach(({f,m,g,ring,l,verdict},i)=>{const scanT=.9+i*.5;const sc=clamp((lt-scanT)/1.1);ring.rotation.set(Math.PI/2*sc,lt*1.5,0);ring.material.opacity=v*(sc>0&&sc<1?.9:0);
+  ring.scale.setScalar(.6+sc*.8);const bad=f.bad>0&&lt>f.bad;const d=bad?clamp((lt-f.bad-.6)/1.4):0;const col=bad?new THREE.Color(0xffb547):new THREE.Color(0x9ff5e6);
+  m.material.color.copy(col);m.material.emissive.copy(bad?new THREE.Color(0x6a4200):new THREE.Color(0x1a6b62));m.position.y=.3-ease(d)*1.3;m.material.opacity=v*(1-clamp((d-.35)/.4));
+  g.position.copy(m.position);g.material.color.copy(col);g.material.opacity=v*(1-d)*.8;l.position.set(f.x,1.05,0);l.material.opacity=v*(1-.22*d);
+  const vt=f.bad>0?(lt>f.bad?'not bought':' '):(lt>3?'eligible':' ');setLabel(verdict,[{text:vt,font:'500 60px Inter',color:f.bad>0?'#ffb547':'#7be3b4',y:64}],{align:'center'});
+  verdict.position.set(f.x,-.45,0);verdict.material.opacity=v*(vt.trim()?1:0);});
+ camera.position.set(Math.sin(lt*.25)*.15,.3,8.2);camera.lookAt(0,.1,0);}
+
+// ---------------- the frame dispatcher
+function hideAll(){[terrain,dip,sieve,balls,halos,lens,clock,record,src,pit,fwdG].forEach(o=>o.visible=false);}
+function hudNew(k,lt,d){const T_=NT_TEXT[k];if(lastTitle!==k){$('eyebrow').innerHTML=T_.eyebrow;$('title').innerHTML=T_.title;lastTitle=k;}
+ const top=win(lt,.15,d,.7,.45);document.querySelector('.top').style.opacity=top;document.querySelector('.top').style.transform=`translateY(${(1-top)*10}px)`;
+ const ci=T_.caps.findIndex(x=>lt>=x[0]&&lt<x[1]);const key=k+ci;if(key!==lastCap){$('cap').innerHTML=ci>=0?T_.caps[ci][2]:'';lastCap=key;}
+ $('cap').style.opacity=ci>=0?win(lt,T_.caps[ci][0],T_.caps[ci][1],.5,.35):0;$('budget').style.opacity=0;}
+function renderAt(T){T=clamp(T,0,T_END);const g=SEG.find(s=>T>=s.t0&&T<s.t1)||SEG[SEG.length-1];const lt=T-g.t0;
+ hideAll();$('guide').style.opacity=0;
+ if(g.k==='old'){renderOld(g.o0+lt);}
+ else{hudNew(g.k,lt,g.d);
+  if(g.k==='sources')renderSources(lt);else if(g.k==='pit')renderPit(lt);else if(g.k==='fwd')renderFwd(lt);
+  else if(g.k==='guide'){terrain.visible=true;tMesh.material.opacity=.16;tWire.material.opacity=.04;terrain.scale.set(1,1,1);terrain.rotation.y=-.35+lt*.03;
+   camera.position.set(4,5,15);camera.lookAt(0,-2.2,0);$('guide').style.opacity=win(lt,.4,11,.6,.5);
+   [...$('guide').children].forEach((el,i)=>{el.style.opacity=clamp((lt-.8-i*.55)/.5);});}}
+ // dip to black across cuts between chapters
+ const f=Math.max(0,...CUTS.map(c=>1-Math.abs(T-c)/.42));$('fade').style.opacity=clamp(f);
+ renderer.render(scene,camera);}
+
+// ------------------------------------------------------------------ interaction
+const controls=new OrbitControls(camera,canvas);controls.enableDamping=true;controls.enabled=false;controls.enablePan=false;
+let userCam=false,playing=!FILM,T=0,last=performance.now();
+const chips=$('chips');CH.forEach(c=>{const b=document.createElement('button');b.textContent=c.chip;b.onclick=()=>{T=c.t0+.01;userCam=false;controls.enabled=!playing;};chips.appendChild(b);});
+$('play').onclick=()=>{playing=!playing;$('play').textContent=playing?'❚❚':'▶';userCam=false;controls.enabled=!playing;if(T>=T_END)T=0;};
+$('scrub').oninput=e=>{T=e.target.value/1000*T_END;playing=false;$('play').textContent='▶';userCam=false;controls.enabled=true;};
+controls.addEventListener('start',()=>{if(!playing)userCam=true;});
+const ray=new THREE.Raycaster(),mouse=new THREE.Vector2();let downAt=null;
+canvas.addEventListener('pointerdown',e=>{downAt=[e.clientX,e.clientY];});
+canvas.addEventListener('pointerup',e=>{if(!downAt||Math.hypot(e.clientX-downAt[0],e.clientY-downAt[1])>6)return;
+ mouse.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);ray.setFromCamera(mouse,camera);
+ const hit=balls.visible&&ray.intersectObject(balls)[0];if(hit)showCard(hit.instanceId);});
+$('cardx').onclick=()=>$('card').style.display='none';
+function showCard(i){const c=comp[i],f=fate[i];playing=false;$('play').textContent='▶';controls.enabled=true;
+ $('ct').textContent=c.name;$('cs').textContent=`${c.sector} · illustrative`+(i===ESC?' · escalated by the analyst':'');
+ const rows=[['0 · Data',`${c.hist} years of results`,f!==0],['1 · Valuation',`P/E ${c.pe} vs 52-week avg ${c.avg}`,f>1||f===4],
+  ['2 · Earnings quality',`FCF ${Math.round(c.fcf*100)}% of profit`,f>2||f===4],['3 · Balance sheet',`debt/equity ${c.de}`,f===4]];
+ let html='';rows.forEach(([k,v,ok],s)=>{if(s>f&&f<4)return;html+=`<div class="row"><span>${k}</span><span class="${ok?'ok':'no'}">${ok?'✓':'✗'} ${v}</span></div>`;});
+ if(f<4)html+=`<div class="row"><span>Verdict</span><span class="no">stops at step ${f}</span></div>`;
+ else html+=`<div class="row"><span>Verdict</span><span class="${i===ESC?'no':'ok'}">${i===ESC?'kept out: analyst escalated':'eligible for the portfolio'}</span></div>`;
+ $('cr').innerHTML=html;$('card').style.display='block';}
+
+function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(playing){T+=dt;if(T>=T_END){T=T_END;playing=false;$('play').textContent='↺';}}
+ $('scrub').value=T/T_END*1000;CH.forEach((c,k)=>chips.children[k].classList.toggle('on',T>=c.t0&&T<c.t1));
+ if(userCam){controls.update();renderer.render(scene,camera);}else renderAt(T);
+ requestAnimationFrame(loop);}
+
+// film hook: the recorder calls renderAt(t) for every frame
+window.renderAt=t=>{userCam=false;renderAt(t);};
+
+// ------------------------------------------------------------------ layout check (used before every render)
+// Projects every visible text sprite to the screen and reports overlaps with the headline,
+// captions, other panels, other labels, or the frame edge.
+function _rectOf(sp){const ink=sp.userData.ink;if(!ink)return null;const cv=sp.userData.cv;
+ sp.updateMatrixWorld();const pos=new THREE.Vector3().setFromMatrixPosition(sp.matrixWorld);
+ const sc=new THREE.Vector3().setFromMatrixScale(sp.matrixWorld);const c=sp.center;
+ const pts=[[ink[0],ink[1]],[ink[2],ink[3]]].map(([fx,fy])=>{const lx=(fx-c.x)*sc.x,ly=((1-fy)-c.y)*sc.y;
+  const right=new THREE.Vector3(1,0,0).applyQuaternion(camera.quaternion),up=new THREE.Vector3(0,1,0).applyQuaternion(camera.quaternion);
+  const p=pos.clone().add(right.multiplyScalar(lx)).add(up.multiplyScalar(ly)).project(camera);
+  return[(p.x+1)/2*innerWidth,(1-p.y)/2*innerHeight];});
+ return{x0:Math.min(pts[0][0],pts[1][0]),x1:Math.max(pts[0][0],pts[1][0]),y0:Math.min(pts[0][1],pts[1][1]),y1:Math.max(pts[0][1],pts[1][1])};}
+function _vis(o){let p=o;while(p){if(!p.visible)return false;p=p.parent;}return true;}
+function _ov(a,b){return Math.max(0,Math.min(a.x1,b.x1)-Math.max(a.x0,b.x0))*Math.max(0,Math.min(a.y1,b.y1)-Math.max(a.y0,b.y0));}
+window.layoutIssues=function(){const out=[];const dom=[];
+ const add=(el,name)=>{if(!el)return;let o=1,p=el;while(p&&p!==document.body){const cs=getComputedStyle(p);o*=+cs.opacity;if(cs.display==='none')o=0;p=p.parentElement;}
+  if(o<.2||!el.textContent.trim())return;const r=document.createRange();r.selectNodeContents(el);const b=r.getBoundingClientRect();if(b.width<2)return;dom.push({name,x0:b.left,x1:b.right,y0:b.top,y1:b.bottom,o});};
+ add(document.getElementById('title'),'headline');add(document.getElementById('eyebrow'),'eyebrow');add(document.getElementById('cap'),'caption');
+ ['budget','stats','guide'].forEach(id=>{const e=document.getElementById(id);if(e)add(e,id);});
+ const sprites=[];scene.traverse(o=>{if(o.isSprite&&o.userData.ink&&_vis(o)&&o.material.opacity>.2&&o.userData.last&&o.userData.last.replace(/[\[\]{}",:\s]/g,'').length>3){
+  if(o.userData.last.includes('"text":" "'))return;const r=_rectOf(o);if(r)sprites.push({o,r,txt:(JSON.parse(o.userData.last)[0]||{}).text});}});
+ for(const s of sprites){const r=s.r;if(r.x0<4||r.x1>innerWidth-4||r.y0<4||r.y1>innerHeight-4)out.push(`"${s.txt}" off the frame`);
+  if(s.o.material.opacity<.55)out.push(`"${s.txt}" too faint (${s.o.material.opacity.toFixed(2)})`);
+  for(const d of dom){const a=_ov(r,d);if(a>40)out.push(`"${s.txt}" under ${d.name}`);}}
+ for(let i=0;i<sprites.length;i++)for(let j=i+1;j<sprites.length;j++){const a=_ov(sprites[i].r,sprites[j].r);
+  if(a>60&&a>.08*Math.min((sprites[i].r.x1-sprites[i].r.x0)*(sprites[i].r.y1-sprites[i].r.y0),(sprites[j].r.x1-sprites[j].r.x0)*(sprites[j].r.y1-sprites[j].r.y0)))out.push(`"${sprites[i].txt}" overlaps "${sprites[j].txt}"`);}
+ for(let i=0;i<dom.length;i++)for(let j=i+1;j<dom.length;j++)if(_ov(dom[i],dom[j])>40)out.push(`${dom[i].name} overlaps ${dom[j].name}`);
+ for(const d of dom)if(d.y0<0||d.y1>innerHeight)out.push(`${d.name} off the frame`);
+ return out;};
+
+window.T_END=T_END;window._dbg={balls,sphereState};
+Promise.all(['400 60px JB','400 80px "Instrument Serif"','500 60px Inter','400 60px Inter'].map(f=>document.fonts.load(f))).then(()=>document.fonts.ready).then(()=>{window.ready=true;if(!FILM)requestAnimationFrame(loop);else renderAt(0);});
+</script>
+</body>
+</html>

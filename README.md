@@ -92,4 +92,4 @@ python -m wealth.engine.cli backtest us --years 10
 streamlit run streamlit_app.py
 ```
 
-New to the code? Start with [`GUIDE.md`](GUIDE.md), which walks through it file by file.
+New to the code? Start with [`GUIDE.md`](GUIDE.md), which walks through it file by file, and the two short videos in [`media/`](media/): how the code works, and the model in action on real data.

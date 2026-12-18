@@ -1,0 +1,56 @@
+{
+  "market": "us",
+  "currency": "USD",
+  "capital": 1000000,
+  "benchmark": "SPY",
+  "benchmark_name": "S&P 500 (SPY, total return)",
+  "max_holdings": 20,
+  "max_weight": 0.08,
+  "sector_cap": 0.25,
+  "cash_buffer": 0.02,
+  "min_trade_pct": 0.005,
+  "costs": {
+    "bps_per_side": 8,
+    "_note": "zero commission, half-spread and slippage on large caps"
+  },
+  "report_lag_days": {
+    "quarter": 45,
+    "annual": 75,
+    "_note": "fallback only: SEC filings carry their exact filing date"
+  },
+  "screen": {
+    "_note": "Step 1 is the entry trigger. Steps 2-4 decide whether the cheapness can be trusted. REITs are excluded: P/E is not meaningful for them (FFO is).",
+    "min_history_years": 3,
+    "pe_min": 5,
+    "pe_max": 60,
+    "pe_vs_52w_avg_max": 1.0,
+    "pe_vs_5y_median_max": 1.1,
+    "pe_vs_sector_median_max": 1.5,
+    "eps_growth_min": -0.1,
+    "fcf_conversion_min": 0.7,
+    "de_max": 1.5,
+    "interest_cover_min": 4.0,
+    "financials_roe_min": 0.1,
+    "exclude_sectors": [
+      "Real Estate"
+    ]
+  },
+  "rebalance": {
+    "review_dates": [
+      "03-10",
+      "05-20",
+      "08-20",
+      "11-20"
+    ],
+    "max_rebalances_per_year": 2,
+    "drift_band": 0.35,
+    "swap_hurdle": 0.15,
+    "max_swaps_per_review": 3,
+    "min_holding_days_for_discretionary_sale": 365,
+    "replace_forced_sales_without_using_budget": true
+  },
+  "exit": {
+    "pe_5y_percentile_full": 0.9,
+    "quality_strikes_to_sell": 2
+  }
+}

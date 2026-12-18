@@ -1,0 +1,82 @@
+# Wealth Committee · value-dip portfolios for India and the US
+
+Two long-only paper portfolios, one for the Nifty 100 and one for the S&P 500, built on a single question: **when a good company becomes cheaper than it has been all year, is that an opportunity or a warning?**
+
+A low price-to-earnings ratio on its own answers nothing. A stock can be cheap because the market is briefly pessimistic, or because it has correctly spotted that earnings are about to fall. The model treats a P/E below its own 52-week average as a *clue*, then insists on the evidence that separates a temporary discount from a value trap: earnings backed by cash, a balance sheet that survives a bad cycle, and a long, clean record against which "cheap" can be measured at all.
+
+**Live dashboard:** _add the Streamlit link here after deploying_ · No real money is involved.
+
+## The method
+
+| Step | Done by | Rule |
+|---|---|---|
+| 0 · Data | code | at least 3 years of reported results and 2 years of P/E history |
+| 1 · Valuation dip | code | P/E below its 52-week average; not above 1.1× its 5-year median or 1.5× its sector median |
+| 2 · Earnings quality | code | trailing EPS not down more than 10%; 3-year free cash flow ≥ 70% of net income (banks and insurers: ROE ≥ 10%) |
+| 3 · Balance sheet | code | debt/equity ≤ 1.5 and interest cover ≥ 4× (not applied to financials) |
+| 4 · Thesis test | AI analyst | why is the market discounting it, and what evidence over 2–3 years would prove the thesis wrong? |
+
+Eligible companies are ranked (40% quality, 40% valuation, 20% balance sheet) and the committee builds an equal-weight portfolio under position and sector caps.
+
+## Patience as a rule
+
+The portfolio is reviewed every quarter, just after results season, but **a review is not an instruction to trade**. Turnover is the quiet tax on every long-horizon strategy: Indian delivery trades pay securities transaction tax on both sides, and in both countries a sale inside twelve months is taxed as a short-term gain. So a review trades only when a rule gives it a reason:
+
+- **Forced, always:** a holding fails the quality or balance-sheet checks at two reviews in a row (one bad quarter is a strike, not a verdict); the PM orders a sale; a forced sale's cash is reinvested.
+- **Discretionary, at most twice a year:** fill an empty slot; sell a holding whose P/E has re-rated to the top of its 5-year range (the thesis has played out); swap a holding for a candidate that scores clearly higher; resize a position that has drifted far from its target.
+- **Not before a year:** a discretionary sale waits until the position is 365 days old.
+
+When nothing triggers, the review records *no trade needed* and the yearly budget is untouched. Most reviews should end that way; the backtest reports how many did.
+
+## Who decides what
+
+The design follows one principle: **a language model may write, but it may not decide.**
+
+- The **screener** and **risk officer** are code. Every number, every pass or fail, every weight.
+- The **analyst** is a language model (Groq) that drafts the thesis test for each buy. Every number it cites is checked against the screen's row; a draft that misquotes is returned once with the errors, then replaced by a template. It may escalate a concern, which keeps a name out of the review. It can never add a name, set a weight or overrule a rule.
+- The **committee chair** is a set of rules in `wealth/policy/`, which the engine only reads. The PM steers through `overrides.json` (veto a stock, sell a stock, freeze new buys).
+- Missing data fails closed: a company with a gap is never bought, and a holding is never sold on the gap alone.
+
+## Data, and why it can be trusted
+
+| | India | United States |
+|---|---|---|
+| Universe | Nifty 100 (refreshed from NSE Indices) | S&P 500 (REITs excluded: P/E is the wrong lens for them) |
+| Results | Yahoo Finance; publication dates set conservatively from SEBI deadlines (45 days after a quarter, 60 after a year) | SEC EDGAR filings with their exact filing dates; values as first reported, so later restatements never leak backwards |
+| Prices | Yahoo Finance, total-return marking | Yahoo Finance, total-return marking |
+| Benchmark | Nifty 100 price index | SPY (total return) |
+| Paper capital | ₹1 crore, up to 15 holdings | $1m, up to 20 holdings |
+
+Reported EPS is restated to today's share count before it is compared with split-adjusted prices, and the engine checks whether the source had already done so, so no figure is divided twice.
+
+## Limitations
+
+- **Survivorship bias.** The backtest uses today's index list; companies that dropped out are missing, which flatters results.
+- **The Indian backtest is short.** Free sources keep about four years of Indian results. The cache grows with every live run.
+- **The Indian benchmark excludes dividends**, roughly 1–1.5% a year in the portfolio's favour.
+- **Simulated execution.** Fills at the close with a flat cost per side; taxes are respected as a rule, not modelled as a cost.
+- **No forward estimates.** Trailing earnings cannot see a downturn coming; the 12-month holding rule, the strike system and the analyst's challenge are the defences, not a forecast.
+
+## Running it
+
+Everything runs on GitHub Actions (`.github/workflows/wealth.yml`): India after the NSE close, the US after the NYSE close. Each run first passes the test suite, then books every closed day not yet booked, reviews when a review date has arrived, and commits the results to `wealth/state/`. The Git history is the audit trail.
+
+| Action (Actions → Wealth run → Run workflow) | What it does |
+|---|---|
+| `live` | book missed days; review if one is due |
+| `review` | run a review now, outside the calendar |
+| `backtest` | replay the strategy (10 years for the US, 3 for India by default) |
+| `universe` | refresh the Nifty 100 and S&P 500 lists |
+
+Optional settings: repository secret `GROQ_API_KEY` for the AI analyst (without it, template memos are used); repository variable `SEC_USER_AGENT` with a name and email, as the SEC asks of automated clients.
+
+Locally:
+
+```bash
+pip install -r wealth/requirements.txt -r requirements.txt
+python -m pytest wealth/tests -q          # offline, synthetic data, about 30 seconds
+python -m wealth.engine.cli backtest us --years 10
+streamlit run streamlit_app.py
+```
+
+New to the code? Start with [`GUIDE.md`](GUIDE.md), which walks through it file by file.

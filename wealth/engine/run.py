@@ -1,0 +1,302 @@
+"""Daily run, quarterly review and backtest for one market. The only module that touches state.
+
+live      Mark the paper portfolio for every closed trading day not yet booked. On a review
+          date (or on the very first run) download the whole universe, screen it and let the
+          committee decide. Results are written to wealth/state/<market>/.
+backtest  Replay the same screen and committee over past years with point-in-time
+          fundamentals, written to wealth/state/<market>/backtest/.
+
+Data comes through a DataSource, so the tests run the identical code on synthetic data.
+"""
+from __future__ import annotations
+
+import datetime as dt
+import json
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+from . import fundamentals as F
+from .analyst import TemplateAnalyst, make_analyst
+from .committee import execute, review
+from .ledger import Ledger
+from .prices import DataError, Prices, download, validate
+from .screen import Company, run_screen
+
+ROOT = Path(__file__).resolve().parents[1]
+POLICY = ROOT / "policy"
+STATE = ROOT / "state"
+UNIVERSE = ROOT / "universe"
+
+MARKETS = {
+    "india": {"close_utc": 10.5, "provider": "yahoo"},   # NSE closes 15:30 IST = 10:00 UTC
+    "us": {"close_utc": 21.5, "provider": "edgar"},       # NYSE closes 16:00 ET = 21:00 UTC (20:00 in summer)
+}
+
+
+# ------------------------------------------------------------------ inputs
+
+def load_policy(market: str) -> dict:
+    return json.loads((POLICY / f"{market}.json").read_text())
+
+
+def load_overrides(market: str) -> dict:
+    f = POLICY / "overrides.json"
+    return json.loads(f.read_text()).get(market, {}) if f.exists() else {}
+
+
+def load_universe(market: str) -> pd.DataFrame:
+    df = pd.read_csv(UNIVERSE / f"{market}.csv", dtype={"cik": str})
+    return df.drop_duplicates("ticker").reset_index(drop=True)
+
+
+class LiveData:
+    def __init__(self, market: str, policy: dict, cache: Path):
+        self.market = market
+        lag = policy["report_lag_days"]
+        if MARKETS[market]["provider"] == "edgar":
+            self.fin = F.EdgarProvider(cache / "fundamentals")
+        else:
+            self.fin = F.YahooProvider(cache / "fundamentals", lag["quarter"], lag["annual"])
+
+    def prices(self, tickers, period) -> Prices:
+        return download(tickers, period=period)
+
+    def fundamentals(self, ticker, cik):
+        return self.fin.get(ticker, cik)
+
+
+def build_companies(data, uni: pd.DataFrame, prices: Prices) -> dict[str, Company]:
+    out = {}
+    for _, u in uni.iterrows():
+        t = u["ticker"]
+        if t not in prices.close:
+            continue
+        fin = data.fundamentals(t, u.get("cik"))
+        vol = prices.volume[t] if t in prices.volume else None
+        out[t] = Company(t, u["sector"], fin, prices.close[t], vol, prices.splits.get(t))
+    return out
+
+
+# ------------------------------------------------------------------ review dates
+
+def review_dates(policy: dict, start: pd.Timestamp, end: pd.Timestamp) -> list[pd.Timestamp]:
+    out = []
+    for y in range(start.year, end.year + 1):
+        for md in policy["rebalance"]["review_dates"]:
+            d = pd.Timestamp(f"{y}-{md}")
+            if start < d <= end:
+                out.append(d)
+    return sorted(out)
+
+
+def next_review(policy: dict, after: pd.Timestamp) -> str:
+    ds = review_dates(policy, after, after + pd.Timedelta(days=400))
+    return ds[0].strftime("%Y-%m-%d")
+
+
+def closed_dates(idx: pd.DatetimeIndex, market: str, now: dt.datetime | None = None) -> pd.DatetimeIndex:
+    """Drop today's bar if the market has not closed yet (it would be an intraday price)."""
+    now = now or dt.datetime.now(dt.timezone.utc)
+    today = pd.Timestamp(now.date())
+    hour = now.hour + now.minute / 60
+    if hour < MARKETS[market]["close_utc"] + 0.5:
+        return idx[idx < today]
+    return idx[idx <= today]
+
+
+# ------------------------------------------------------------------ live
+
+def run_live(market: str, data=None, now: dt.datetime | None = None, force_review: bool = False,
+             state_dir: Path | None = None, uni: pd.DataFrame | None = None) -> dict:
+    policy, overrides = load_policy(market), load_overrides(market)
+    uni = load_universe(market) if uni is None else uni
+    state = Path(state_dir or STATE / market)
+    data = data or LiveData(market, policy, state)
+    led = Ledger.load(state / "live", policy["capital"])
+    bench = policy["benchmark"]
+    last = pd.Timestamp(led.last_date) if led.last_date else None
+    initial = last is None
+    nxt = pd.Timestamp(led.meta["next_review"]) if led.meta.get("next_review") else None
+    today = pd.Timestamp((now or dt.datetime.now(dt.timezone.utc)).date())
+    due = initial or force_review or (nxt is not None and nxt <= today)
+
+    tickers = sorted(set(uni["ticker"]) | {bench}) if due else sorted(set(led.positions) | {bench})
+    prices = data.prices(tickers, "7y" if due else "6mo")
+    dates = closed_dates(prices.adj.index, market, now)
+    prices = prices.upto(dates[-1]) if len(dates) else prices
+    validate(prices, tickers, bench)
+    todo = [d for d in dates if last is None or d > last]
+    if initial:
+        todo = todo[-1:]
+    status = {"market": market, "run_at_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M"),
+              "days_booked": [d.strftime("%Y-%m-%d") for d in todo], "ok": True}
+    if not todo:
+        status["message"] = "nothing new to book (market closed or already up to date)"
+        _write_json(state / "status.json", status)
+        return status
+
+    sectors = dict(zip(uni["ticker"], uni["sector"]))
+    companies = None
+    for d in todo:
+        stale = led.mark(d, prices.adj, prices.close)
+        if stale:
+            status.setdefault("stale_marks", {})[d.strftime("%Y-%m-%d")] = stale
+        review_now = initial or (force_review and d == todo[-1]) or (nxt is not None and d >= nxt)
+        if review_now and due:
+            companies = companies or build_companies(data, uni, prices)
+            rows = run_screen(companies, d, policy["screen"])
+            log = review(d, led, rows, policy, overrides, make_analyst("live"), initial=initial)
+            execute(d, led, log, prices.close, policy, sectors)
+            log["screen_summary"] = screen_summary(rows)
+            log["screen"] = [_slim(r) for r in rows]
+            _write_json(state / "live" / "reviews" / f"{d.strftime('%Y-%m-%d')}.json", log)
+            led.meta["last_review"] = d.strftime("%Y-%m-%d")
+            led.meta["next_review"] = next_review(policy, d)
+            nxt = pd.Timestamp(led.meta["next_review"])
+            initial, force_review = False, False
+            status["review"] = log["outcome"]
+        led.record_nav(d, float(prices.close.at[d, bench]))
+    led.save()
+    status["nav"] = round(led.nav_value(), 2)
+    status["next_review"] = led.meta.get("next_review")
+    _write_json(state / "status.json", status)
+    return status
+
+
+# ------------------------------------------------------------------ backtest
+
+def run_backtest(market: str, years: int, data=None, end=None, state_dir: Path | None = None,
+                 uni: pd.DataFrame | None = None) -> dict:
+    """Replays the strategy. Fundamentals are point in time (nothing is used before it was
+    published); the universe is today's list, so there is survivorship bias (reported)."""
+    policy, overrides = load_policy(market), {}
+    uni = load_universe(market) if uni is None else uni
+    state = Path(state_dir or STATE / market)
+    data = data or LiveData(market, policy, state)
+    bench = policy["benchmark"]
+    prices = data.prices(sorted(set(uni["ticker"]) | {bench}), f"{years + 6}y")
+    idx = prices.adj.index
+    end = pd.Timestamp(end) if end is not None else idx[-1]
+    start = end - pd.DateOffset(years=years)
+    days = idx[(idx >= start) & (idx <= end)]
+    if len(days) < 50:
+        raise DataError("not enough price history for the backtest")
+    companies = build_companies(data, uni, prices)
+    sectors = dict(zip(uni["ticker"], uni["sector"]))
+    out = state / "backtest"
+    led = Ledger(path=out, capital=policy["capital"], cash=policy["capital"])
+    reviews = review_dates(policy, days[0], days[-1])
+    pending = [days[0]] + reviews
+    summaries = []
+    analyst = TemplateAnalyst()
+    for d in days:
+        led.mark(d, prices.adj, prices.close)
+        if pending and d >= pending[0]:
+            while pending and d >= pending[0]:
+                pending.pop(0)
+            rows = run_screen(companies, d, policy["screen"])
+            initial = not led.positions and not led.trades
+            log = review(d, led, rows, policy, overrides, analyst, initial=initial)
+            execute(d, led, log, prices.close, policy, sectors)
+            s = screen_summary(rows)
+            summaries.append({"date": d.strftime("%Y-%m-%d"), "outcome": log["outcome"],
+                              "orders": len(log["orders"]), "eligible": s["eligible"],
+                              "assessed": s["assessed"], "holdings": len(led.positions),
+                              "used_budget": log["budget"]["used_by_this_review"],
+                              "buys": [o["ticker"] for o in log["orders"] if o["action"] == "BUY"],
+                              "sells": [o["ticker"] for o in log["orders"] if o["action"] == "SELL"]})
+        if pd.notna(prices.close.at[d, bench]):
+            led.record_nav(d, float(prices.close.at[d, bench]))
+    led.save()
+    stats = performance(pd.DataFrame(led.nav), led)
+    stats.update({"market": market, "years": years, "start": days[0].strftime("%Y-%m-%d"),
+                  "end": days[-1].strftime("%Y-%m-%d"), "reviews": len(summaries),
+                  "reviews_that_traded": sum(1 for s in summaries if s["orders"]),
+                  "universe_size": len(uni), "benchmark": policy["benchmark_name"],
+                  "caveats": caveats(market)})
+    _write_json(out / "summary.json", stats)
+    _write_json(out / "reviews.json", summaries)
+    return stats
+
+
+def caveats(market: str) -> list[str]:
+    c = ["Survivorship bias: the universe is today's index list, so companies that fell out of it are missing.",
+         "Fills at the close with a flat cost per side; no taxes modelled.",
+         "The analyst is the deterministic template in the backtest (no hindsight from a language model)."]
+    if market == "india":
+        c.append("Yahoo keeps only about 4 years of Indian results, so the Indian backtest is short; "
+                 "report dates are estimated from SEBI deadlines.")
+        c.append("The benchmark is the Nifty 100 price index, which excludes dividends (about 1-1.5% a year), "
+                 "so it flatters the portfolio by that much.")
+    else:
+        c.append("US results come from SEC filings with their exact filing dates (no look-ahead).")
+    return c
+
+
+def performance(nav: pd.DataFrame, led: Ledger | None = None) -> dict:
+    if nav.empty or len(nav) < 2:
+        return {}
+    f = nav["fund_index"].astype(float)
+    b = nav["bench_index"].astype(float)
+    yrs = max((pd.Timestamp(nav["date"].iloc[-1]) - pd.Timestamp(nav["date"].iloc[0])).days / 365.25, 1 / 365)
+    rf, rb = f.pct_change().dropna(), b.pct_change().dropna()
+
+    def dd(x):
+        return float((x / x.cummax() - 1).min())
+
+    out = {"total_return": float(f.iloc[-1] / f.iloc[0] - 1), "bench_return": float(b.iloc[-1] / b.iloc[0] - 1),
+           "cagr": float((f.iloc[-1] / f.iloc[0]) ** (1 / yrs) - 1),
+           "bench_cagr": float((b.iloc[-1] / b.iloc[0]) ** (1 / yrs) - 1),
+           "vol": float(rf.std() * np.sqrt(252)), "bench_vol": float(rb.std() * np.sqrt(252)),
+           "max_drawdown": dd(f), "bench_max_drawdown": dd(b)}
+    out["sharpe_like"] = out["cagr"] / out["vol"] if out["vol"] else None
+    if led is not None:
+        tr = pd.DataFrame(led.trades)
+        if not tr.empty:
+            avg_nav = nav["nav"].astype(float).mean()
+            out["turnover_per_year"] = float(tr["value"].sum() / 2 / avg_nav / yrs)
+            out["costs_pct_of_capital"] = float(tr["cost"].sum() / led.capital)
+            out["trades"] = int(len(tr))
+    return {k: (round(v, 4) if isinstance(v, float) else v) for k, v in out.items()}
+
+
+# ------------------------------------------------------------------ helpers
+
+def screen_summary(rows: list[dict]) -> dict:
+    steps = ["data", "valuation", "quality", "balance_sheet"]
+    alive = len(rows)
+    funnel = {"universe": alive}
+    remaining = rows
+    for s in steps:
+        remaining = [r for r in remaining if r["pass"][s]]
+        funnel[f"after_{s}"] = len(remaining)
+    return {"universe": len(rows), "assessed": sum(1 for r in rows if r["pass"]["data"]),
+            "eligible": sum(1 for r in rows if r["eligible"]), "funnel": funnel}
+
+
+SLIM = ["ticker", "sector", "price", "pe", "pe_52w_avg", "pe_5y_median", "pe_5y_pct", "eps_growth",
+        "fcf_conversion", "roe", "debt_equity", "interest_cover", "history_years", "basis", "score",
+        "eligible", "return_52w"]
+
+
+def _slim(r: dict) -> dict:
+    out = {k: r.get(k) for k in SLIM}
+    out["fails"] = [x for v in r["reasons"].values() for x in v]
+    return out
+
+
+def _write_json(f: Path, obj) -> None:
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_text(json.dumps(obj, indent=2, default=_jsonable))
+
+
+def _jsonable(o):
+    if isinstance(o, (np.integer,)):
+        return int(o)
+    if isinstance(o, (np.floating,)):
+        return None if np.isnan(o) else float(o)
+    if isinstance(o, (pd.Timestamp, dt.date)):
+        return str(o)[:10]
+    return str(o)

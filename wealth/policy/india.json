@@ -1,0 +1,54 @@
+{
+  "market": "india",
+  "currency": "INR",
+  "capital": 10000000,
+  "benchmark": "^CNX100",
+  "benchmark_name": "Nifty 100 (price index)",
+  "max_holdings": 15,
+  "max_weight": 0.1,
+  "sector_cap": 0.3,
+  "cash_buffer": 0.02,
+  "min_trade_pct": 0.005,
+  "costs": {
+    "bps_per_side": 20,
+    "_note": "STT 0.1% on delivery each side, stamp duty, exchange and SEBI fees, GST, plus slippage"
+  },
+  "report_lag_days": {
+    "quarter": 45,
+    "annual": 60,
+    "_note": "SEBI LODR: quarterly results within 45 days, annual within 60"
+  },
+  "screen": {
+    "_note": "Step 1 is the entry trigger. Steps 2-4 decide whether the cheapness can be trusted.",
+    "min_history_years": 3,
+    "pe_min": 5,
+    "pe_max": 60,
+    "pe_vs_52w_avg_max": 1.0,
+    "pe_vs_5y_median_max": 1.1,
+    "pe_vs_sector_median_max": 1.5,
+    "eps_growth_min": -0.1,
+    "fcf_conversion_min": 0.7,
+    "de_max": 1.5,
+    "interest_cover_min": 4.0,
+    "financials_roe_min": 0.1,
+    "exclude_sectors": []
+  },
+  "rebalance": {
+    "review_dates": [
+      "02-20",
+      "06-05",
+      "08-20",
+      "11-20"
+    ],
+    "max_rebalances_per_year": 2,
+    "drift_band": 0.35,
+    "swap_hurdle": 0.15,
+    "max_swaps_per_review": 3,
+    "min_holding_days_for_discretionary_sale": 365,
+    "replace_forced_sales_without_using_budget": true
+  },
+  "exit": {
+    "pe_5y_percentile_full": 0.9,
+    "quality_strikes_to_sell": 2
+  }
+}

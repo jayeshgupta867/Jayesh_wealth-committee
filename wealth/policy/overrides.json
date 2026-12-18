@@ -1,0 +1,5 @@
+{
+  "_note": "PM controls, read at every run. veto: never buy. sell: exit at the next run. freeze_buys: no new names.",
+  "india": {"veto": [], "sell": [], "freeze_buys": false},
+  "us": {"veto": [], "sell": [], "freeze_buys": false}
+}

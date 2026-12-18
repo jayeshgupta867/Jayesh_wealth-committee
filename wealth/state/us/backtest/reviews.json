@@ -1,33 +1,33 @@
 [
   {
-    "date": "2016-12-16",
+    "date": "2016-12-19",
     "outcome": "20 orders: discretionary",
     "orders": 20,
-    "eligible": 54,
-    "assessed": 307,
+    "eligible": 49,
+    "assessed": 292,
     "holdings": 20,
     "used_budget": false,
     "buys": [
       "VZ",
-      "IBKR",
       "CAH",
-      "FDS",
       "TSN",
       "GILD",
-      "GLW",
       "JCI",
-      "NXPI",
       "T",
-      "TT",
-      "HD",
-      "BMY",
-      "FIX",
+      "GLW",
       "WAT",
-      "SHW",
+      "BMY",
+      "HD",
       "MCK",
-      "CPRT",
+      "SHW",
       "SPGI",
-      "FISV"
+      "CPRI",
+      "FISV",
+      "PVH",
+      "EBAY",
+      "TXT",
+      "NKE",
+      "EL"
     ],
     "sells": []
   },
@@ -35,8 +35,8 @@
     "date": "2017-03-10",
     "outcome": "no trade needed",
     "orders": 0,
-    "eligible": 33,
-    "assessed": 313,
+    "eligible": 38,
+    "assessed": 297,
     "holdings": 20,
     "used_budget": false,
     "buys": [],
@@ -46,8 +46,8 @@
     "date": "2017-05-22",
     "outcome": "8 orders: forced",
     "orders": 8,
-    "eligible": 48,
-    "assessed": 287,
+    "eligible": 50,
+    "assessed": 277,
     "holdings": 20,
     "used_budget": false,
     "buys": [
@@ -67,8 +67,8 @@
     "date": "2017-08-21",
     "outcome": "no trade needed",
     "orders": 0,
-    "eligible": 64,
-    "assessed": 282,
+    "eligible": 63,
+    "assessed": 271,
     "holdings": 20,
     "used_budget": false,
     "buys": [],
@@ -76,61 +76,69 @@
   },
   {
     "date": "2017-11-20",
-    "outcome": "5 orders: discretionary, forced",
-    "orders": 5,
-    "eligible": 44,
-    "assessed": 284,
+    "outcome": "8 orders: discretionary, forced",
+    "orders": 8,
+    "eligible": 46,
+    "assessed": 277,
     "holdings": 20,
     "used_budget": true,
     "buys": [
       "CAH",
       "OMC",
-      "META"
+      "META",
+      "SYY"
     ],
     "sells": [
-      "TT",
-      "SHW"
+      "SHW",
+      "CPRI",
+      "PVH",
+      "EL"
     ]
   },
   {
     "date": "2018-03-12",
-    "outcome": "5 orders: discretionary",
-    "orders": 5,
-    "eligible": 53,
-    "assessed": 288,
+    "outcome": "6 orders: discretionary, forced",
+    "orders": 6,
+    "eligible": 54,
+    "assessed": 279,
     "holdings": 20,
     "used_budget": true,
     "buys": [
       "CMCSA",
-      "GL"
+      "GL",
+      "CPB"
     ],
     "sells": [
-      "CPRT",
-      "FISV",
-      "IBKR"
+      "TXT",
+      "EL",
+      "FISV"
     ]
   },
   {
     "date": "2018-05-21",
-    "outcome": "10 orders: discretionary, forced",
-    "orders": 10,
-    "eligible": 61,
-    "assessed": 270,
+    "outcome": "14 orders: discretionary, forced",
+    "orders": 14,
+    "eligible": 66,
+    "assessed": 264,
     "holdings": 20,
     "used_budget": true,
     "buys": [
       "SJM",
       "PFG",
       "WM",
-      "GNRC",
-      "LOW"
+      "PRU",
+      "LOW",
+      "NEE",
+      "AMG"
     ],
     "sells": [
-      "GLW",
       "T",
+      "GLW",
       "SPGI",
+      "EBAY",
       "AKAM",
-      "HD"
+      "HD",
+      "NKE"
     ]
   },
   {
@@ -138,12 +146,12 @@
     "outcome": "4 orders: forced",
     "orders": 4,
     "eligible": 63,
-    "assessed": 282,
+    "assessed": 273,
     "holdings": 20,
     "used_budget": false,
     "buys": [
       "PFE",
-      "PRU"
+      "AMAT"
     ],
     "sells": [
       "APD",
@@ -154,8 +162,8 @@
     "date": "2018-11-20",
     "outcome": "4 orders: forced",
     "orders": 4,
-    "eligible": 88,
-    "assessed": 287,
+    "eligible": 87,
+    "assessed": 280,
     "holdings": 20,
     "used_budget": false,
     "buys": [
@@ -163,83 +171,88 @@
       "NVDA"
     ],
     "sells": [
-      "FDS",
-      "MCK"
+      "MCK",
+      "CPB"
     ]
   },
   {
     "date": "2019-03-11",
-    "outcome": "6 orders: discretionary, forced",
-    "orders": 6,
-    "eligible": 92,
-    "assessed": 339,
+    "outcome": "7 orders: discretionary, forced",
+    "orders": 7,
+    "eligible": 89,
+    "assessed": 325,
     "holdings": 20,
     "used_budget": true,
     "buys": [
+      "AMG",
       "A",
       "TTWO",
       "PCAR"
     ],
     "sells": [
       "CAH",
-      "NXPI",
-      "FIX"
+      "SYY",
+      "META"
     ]
   },
   {
     "date": "2019-05-20",
-    "outcome": "14 orders: discretionary, forced",
-    "orders": 14,
-    "eligible": 91,
-    "assessed": 325,
+    "outcome": "16 orders: discretionary, forced",
+    "orders": 16,
+    "eligible": 86,
+    "assessed": 315,
     "holdings": 20,
     "used_budget": true,
     "buys": [
       "BIIB",
-      "ZBRA",
-      "BKNG",
-      "NTAP",
       "PEP",
+      "BKNG",
+      "RHI",
+      "NTAP",
       "CMI",
-      "MRK"
+      "FCX",
+      "SCHW"
     ],
     "sells": [
       "TSN",
       "CMCSA",
       "GL",
       "PFG",
-      "PFE",
       "PRU",
+      "AMG",
+      "PFE",
       "WAT"
     ]
   },
   {
     "date": "2019-08-20",
-    "outcome": "2 orders: forced",
-    "orders": 2,
-    "eligible": 93,
+    "outcome": "4 orders: forced",
+    "orders": 4,
+    "eligible": 92,
     "assessed": 324,
     "holdings": 20,
     "used_budget": false,
     "buys": [
-      "ANET"
+      "ANET",
+      "WU"
     ],
     "sells": [
-      "LOW"
+      "LOW",
+      "NEE"
     ]
   },
   {
     "date": "2019-11-20",
     "outcome": "6 orders: forced",
     "orders": 6,
-    "eligible": 57,
-    "assessed": 326,
+    "eligible": 60,
+    "assessed": 327,
     "holdings": 20,
     "used_budget": false,
     "buys": [
+      "CAH",
       "GM",
-      "SYF",
-      "DECK"
+      "SYF"
     ],
     "sells": [
       "WM",
@@ -251,39 +264,42 @@
     "date": "2020-03-10",
     "outcome": "6 orders: discretionary, forced",
     "orders": 6,
-    "eligible": 101,
-    "assessed": 357,
+    "eligible": 100,
+    "assessed": 360,
     "holdings": 20,
     "used_budget": true,
     "buys": [
-      "IBKR",
+      "ZBRA",
       "VRTX",
       "CDNS"
     ],
     "sells": [
       "COR",
-      "PCAR",
-      "GNRC"
+      "WU",
+      "PCAR"
     ]
   },
   {
     "date": "2020-05-20",
-    "outcome": "9 orders: discretionary, forced",
-    "orders": 9,
-    "eligible": 84,
-    "assessed": 344,
+    "outcome": "12 orders: discretionary, forced",
+    "orders": 12,
+    "eligible": 81,
+    "assessed": 343,
     "holdings": 20,
     "used_budget": true,
     "buys": [
-      "OMC",
       "SYF",
       "ALGN",
       "RL",
-      "SYY"
+      "SYY",
+      "VFC",
+      "NEM"
     ],
     "sells": [
+      "AMAT",
       "A",
       "PEP",
+      "FCX",
       "GM",
       "TTWO"
     ]
@@ -298,7 +314,7 @@
     "used_budget": false,
     "buys": [
       "EBAY",
-      "ACGL"
+      "PNC"
     ],
     "sells": [
       "BKNG",
@@ -307,67 +323,67 @@
   },
   {
     "date": "2020-11-20",
-    "outcome": "8 orders: forced",
-    "orders": 8,
-    "eligible": 35,
-    "assessed": 322,
+    "outcome": "14 orders: forced",
+    "orders": 14,
+    "eligible": 34,
+    "assessed": 319,
     "holdings": 20,
     "used_budget": false,
     "buys": [
       "LOW",
       "AFL",
       "PGR",
-      "ALL"
+      "ALL",
+      "INTC",
+      "AKAM",
+      "TSCO"
     ],
     "sells": [
       "OMC",
       "SJM",
+      "RHI",
+      "SCHW",
       "SYF",
-      "RL"
+      "RL",
+      "VFC"
     ]
   },
   {
     "date": "2021-03-10",
-    "outcome": "9 orders: discretionary",
-    "orders": 9,
+    "outcome": "5 orders: discretionary",
+    "orders": 5,
     "eligible": 35,
-    "assessed": 331,
+    "assessed": 328,
     "holdings": 20,
     "used_budget": true,
     "buys": [
-      "MRK",
       "VRTX",
-      "ADBE",
-      "PG"
+      "ADBE"
     ],
     "sells": [
-      "GNRC",
       "CDNS",
       "ZBRA",
-      "DECK",
       "ALGN"
     ]
   },
   {
     "date": "2021-05-20",
-    "outcome": "12 orders: forced",
-    "orders": 12,
-    "eligible": 46,
-    "assessed": 333,
+    "outcome": "10 orders: forced",
+    "orders": 10,
+    "eligible": 47,
+    "assessed": 337,
     "holdings": 20,
     "used_budget": false,
     "buys": [
       "COO",
+      "CRM",
       "DGX",
-      "ROK",
-      "REGN",
-      "LH",
-      "NOC"
+      "CINF",
+      "ROK"
     ],
     "sells": [
       "ABBV",
       "BIIB",
-      "MRK",
       "ANET",
       "ALGN",
       "EBAY"
@@ -375,54 +391,60 @@
   },
   {
     "date": "2021-08-20",
-    "outcome": "3 orders: discretionary",
-    "orders": 3,
-    "eligible": 77,
-    "assessed": 344,
+    "outcome": "2 orders: forced",
+    "orders": 2,
+    "eligible": 78,
+    "assessed": 350,
     "holdings": 20,
-    "used_budget": true,
+    "used_budget": false,
     "buys": [
-      "TTWO",
       "GM"
     ],
     "sells": [
-      "META"
+      "NEM"
     ]
   },
   {
     "date": "2021-11-22",
-    "outcome": "no forced trades; discretionary changes wait (rebalance budget for the year is used)",
-    "orders": 0,
-    "eligible": 90,
-    "assessed": 351,
-    "holdings": 20,
-    "used_budget": false,
-    "buys": [],
-    "sells": []
-  },
-  {
-    "date": "2022-03-10",
-    "outcome": "12 orders: discretionary, forced",
-    "orders": 12,
-    "eligible": 121,
-    "assessed": 370,
+    "outcome": "11 orders: discretionary, forced",
+    "orders": 11,
+    "eligible": 92,
+    "assessed": 356,
     "holdings": 20,
     "used_budget": true,
     "buys": [
-      "WSM",
+      "CAH",
+      "AIZ",
+      "OMC",
+      "GILD",
+      "PTC",
+      "LYB"
+    ],
+    "sells": [
+      "PNC",
+      "TSCO",
+      "ZBRA",
+      "AKAM",
+      "INTC"
+    ]
+  },
+  {
+    "date": "2022-03-10",
+    "outcome": "6 orders: forced",
+    "orders": 6,
+    "eligible": 123,
+    "assessed": 379,
+    "holdings": 20,
+    "used_budget": false,
+    "buys": [
       "BBY",
       "NUE",
-      "AIZ",
-      "AMP",
-      "GILD"
+      "AMP"
     ],
     "sells": [
       "PGR",
       "ALL",
-      "ROK",
-      "PG",
-      "ACGL",
-      "VRTX"
+      "ROK"
     ]
   },
   {
@@ -430,132 +452,133 @@
     "outcome": "5 orders: discretionary, forced",
     "orders": 5,
     "eligible": 142,
-    "assessed": 372,
+    "assessed": 380,
     "holdings": 20,
     "used_budget": true,
     "buys": [
+      "TTWO",
       "CF",
-      "EXPD"
+      "TPR"
     ],
     "sells": [
       "COO",
-      "NOC",
-      "REGN"
+      "CRM"
     ]
   },
   {
     "date": "2022-08-22",
-    "outcome": "8 orders: forced",
-    "orders": 8,
-    "eligible": 110,
-    "assessed": 367,
+    "outcome": "9 orders: discretionary, forced",
+    "orders": 9,
+    "eligible": 115,
+    "assessed": 379,
     "holdings": 20,
-    "used_budget": false,
+    "used_budget": true,
     "buys": [
       "CVX",
+      "RHI",
       "GLW",
-      "ABBV",
-      "MCHP"
+      "RL"
     ],
     "sells": [
       "TTWO",
       "AFL",
       "ADBE",
-      "LH"
+      "CINF",
+      "CAH"
     ]
   },
   {
     "date": "2022-11-21",
-    "outcome": "10 orders: forced",
-    "orders": 10,
-    "eligible": 100,
-    "assessed": 367,
+    "outcome": "6 orders: forced",
+    "orders": 6,
+    "eligible": 104,
+    "assessed": 377,
     "holdings": 20,
     "used_budget": false,
     "buys": [
       "MAR",
       "MPC",
-      "CPAY",
-      "CTSH",
-      "ROP"
+      "CPAY"
     ],
     "sells": [
-      "ZBRA",
       "DGX",
-      "REGN",
       "GM",
       "GILD"
     ]
   },
   {
     "date": "2023-03-10",
-    "outcome": "6 orders: forced",
-    "orders": 6,
-    "eligible": 82,
-    "assessed": 371,
-    "holdings": 20,
-    "used_budget": false,
-    "buys": [
-      "AVGO",
-      "EOG",
-      "FANG"
-    ],
-    "sells": [
-      "SYY",
-      "BBY",
-      "AIZ"
-    ]
-  },
-  {
-    "date": "2023-05-22",
-    "outcome": "5 orders: discretionary, forced",
-    "orders": 5,
-    "eligible": 75,
-    "assessed": 359,
+    "outcome": "10 orders: discretionary, forced",
+    "orders": 10,
+    "eligible": 83,
+    "assessed": 380,
     "holdings": 20,
     "used_budget": true,
     "buys": [
       "CF",
+      "AVGO",
+      "EOG",
+      "FANG",
+      "AMCR"
+    ],
+    "sells": [
+      "SYY",
+      "AIZ",
+      "LYB",
+      "BBY",
+      "OMC"
+    ]
+  },
+  {
+    "date": "2023-05-22",
+    "outcome": "4 orders: discretionary, forced",
+    "orders": 4,
+    "eligible": 78,
+    "assessed": 369,
+    "holdings": 20,
+    "used_budget": true,
+    "buys": [
       "VZ",
       "SYY"
     ],
     "sells": [
-      "ABBV",
-      "ROP"
+      "PTC",
+      "TPR"
     ]
   },
   {
     "date": "2023-08-21",
-    "outcome": "5 orders: discretionary, forced",
-    "orders": 5,
-    "eligible": 67,
-    "assessed": 356,
+    "outcome": "4 orders: forced",
+    "orders": 4,
+    "eligible": 73,
+    "assessed": 367,
     "holdings": 20,
-    "used_budget": true,
+    "used_budget": false,
     "buys": [
       "KHC",
-      "AMCR"
+      "MCHP"
     ],
     "sells": [
       "AMP",
-      "GLW",
-      "DECK"
+      "GLW"
     ]
   },
   {
     "date": "2023-11-20",
-    "outcome": "4 orders: forced",
-    "orders": 4,
-    "eligible": 68,
-    "assessed": 349,
+    "outcome": "6 orders: forced",
+    "orders": 6,
+    "eligible": 75,
+    "assessed": 362,
     "holdings": 20,
     "used_budget": false,
     "buys": [
       "CMCSA",
+      "PYPL",
       "CVS"
     ],
     "sells": [
       "NUE",
+      "RHI",
       "FANG"
     ]
   },
@@ -563,8 +586,8 @@
     "date": "2024-03-11",
     "outcome": "8 orders: discretionary, forced",
     "orders": 8,
-    "eligible": 47,
-    "assessed": 357,
+    "eligible": 50,
+    "assessed": 369,
     "holdings": 20,
     "used_budget": true,
     "buys": [
@@ -574,131 +597,134 @@
     ],
     "sells": [
       "CF",
-      "EXPD",
       "CVX",
-      "DECK",
+      "CAH",
+      "RL",
       "AVGO"
     ]
   },
   {
     "date": "2024-05-20",
-    "outcome": "8 orders: forced",
-    "orders": 8,
-    "eligible": 61,
-    "assessed": 350,
+    "outcome": "7 orders: discretionary, forced",
+    "orders": 7,
+    "eligible": 64,
+    "assessed": 360,
     "holdings": 20,
-    "used_budget": false,
+    "used_budget": true,
     "buys": [
       "LULU",
-      "GL",
-      "CINF",
-      "FFIV"
+      "PAYC",
+      "GL"
     ],
     "sells": [
-      "WSM",
       "MPC",
+      "AMCR",
       "VZ",
-      "AMCR"
+      "VRTX"
     ]
   },
   {
     "date": "2024-08-20",
-    "outcome": "6 orders: discretionary, forced",
-    "orders": 6,
-    "eligible": 60,
-    "assessed": 344,
+    "outcome": "4 orders: forced",
+    "orders": 4,
+    "eligible": 61,
+    "assessed": 352,
     "holdings": 20,
-    "used_budget": true,
+    "used_budget": false,
     "buys": [
-      "TPL",
       "DXCM",
-      "AOS"
+      "ACGL"
     ],
     "sells": [
       "EOG",
-      "GE",
-      "AVGO"
+      "GE"
     ]
   },
   {
     "date": "2024-11-20",
-    "outcome": "4 orders: forced",
-    "orders": 4,
-    "eligible": 56,
-    "assessed": 337,
+    "outcome": "6 orders: forced",
+    "orders": 6,
+    "eligible": 58,
+    "assessed": 345,
     "holdings": 20,
     "used_budget": false,
     "buys": [
       "LDOS",
+      "AOS",
       "ULTA"
     ],
     "sells": [
-      "MCHP",
-      "KHC"
+      "AVGO",
+      "KHC",
+      "MCHP"
     ]
   },
   {
     "date": "2025-03-10",
     "outcome": "7 orders: discretionary, forced",
     "orders": 7,
-    "eligible": 93,
-    "assessed": 366,
+    "eligible": 89,
+    "assessed": 375,
     "holdings": 20,
     "used_budget": true,
     "buys": [
-      "EME",
-      "NVDA"
+      "NVDA",
+      "SNPS",
+      "TPL"
     ],
     "sells": [
       "CVS",
       "JNJ",
-      "IBKR",
-      "FFIV",
-      "TPL"
+      "OMC",
+      "GL"
     ]
   },
   {
     "date": "2025-05-20",
-    "outcome": "6 orders: discretionary, forced",
-    "orders": 6,
-    "eligible": 89,
-    "assessed": 364,
+    "outcome": "8 orders: discretionary, forced",
+    "orders": 8,
+    "eligible": 90,
+    "assessed": 370,
     "holdings": 20,
     "used_budget": true,
     "buys": [
-      "SYY",
       "CMCSA",
       "ADBE",
-      "LRCX"
+      "LRCX",
+      "MET"
     ],
     "sells": [
+      "VRTX",
       "EG",
-      "CPAY"
+      "CPAY",
+      "RL"
     ]
   },
   {
     "date": "2025-08-20",
-    "outcome": "4 orders: forced",
-    "orders": 4,
-    "eligible": 79,
-    "assessed": 368,
+    "outcome": "6 orders: forced",
+    "orders": 6,
+    "eligible": 84,
+    "assessed": 373,
     "holdings": 20,
     "used_budget": false,
     "buys": [
+      "ACN",
       "PGR",
-      "MET"
+      "NWSA"
     ],
     "sells": [
-      "CINF",
-      "DXCM"
+      "PAYC",
+      "DXCM",
+      "ACGL"
     ]
   },
   {
     "date": "2025-11-20",
     "outcome": "no forced trades; discretionary changes wait (rebalance budget for the year is used)",
     "orders": 0,
-    "eligible": 96,
-    "assessed": 373,
+    "eligible": 99,
+    "assessed": 376,
     "holdings": 20,
     "used_budget": false,
     "buys": [],
@@ -706,28 +732,25 @@
   },
   {
     "date": "2026-03-10",
-    "outcome": "15 orders: discretionary",
-    "orders": 15,
+    "outcome": "12 orders: discretionary",
+    "orders": 12,
     "eligible": 99,
-    "assessed": 402,
+    "assessed": 404,
     "holdings": 20,
     "used_budget": true,
     "buys": [
-      "DECK",
+      "PYPL",
       "LULU",
       "ADBE",
       "ALL",
       "DXCM",
-      "CI",
-      "CRM"
+      "CI"
     ],
     "sells": [
       "TPL",
       "GL",
       "LDOS",
-      "CTSH",
       "ULTA",
-      "EME",
       "NVDA",
       "LRCX"
     ]
@@ -737,31 +760,31 @@
     "outcome": "11 orders: discretionary, forced",
     "orders": 11,
     "eligible": 112,
-    "assessed": 403,
+    "assessed": 406,
     "holdings": 20,
     "used_budget": true,
     "buys": [
-      "LOW",
+      "PTC",
       "VEEV",
       "WTW",
-      "PYPL",
-      "AMP",
-      "BR"
+      "CRM",
+      "AMP"
     ],
     "sells": [
+      "SNPS",
       "MET",
-      "IBKR",
       "LRCX",
       "ULTA",
-      "AOS"
+      "AOS",
+      "MAR"
     ]
   },
   {
     "date": "2026-08-20",
     "outcome": "no forced trades; discretionary changes wait (rebalance budget for the year is used)",
     "orders": 0,
-    "eligible": 92,
-    "assessed": 403,
+    "eligible": 93,
+    "assessed": 404,
     "holdings": 20,
     "used_budget": false,
     "buys": [],
@@ -769,19 +792,21 @@
   },
   {
     "date": "2026-11-20",
-    "outcome": "4 orders: forced",
-    "orders": 4,
-    "eligible": 117,
+    "outcome": "6 orders: forced",
+    "orders": 6,
+    "eligible": 119,
     "assessed": 408,
     "holdings": 20,
     "used_budget": false,
     "buys": [
+      "CVS",
       "MPC",
-      "CVS"
+      "VRT"
     ],
     "sells": [
       "CMCSA",
-      "LULU"
+      "LULU",
+      "NWSA"
     ]
   }
 ]

@@ -1,264 +1,287 @@
 date,ticker,action,value,price,cost,reason
-2016-12-16,VZ,BUY,48960.83,52.27000045776367,39.17,fills an empty slot
-2016-12-16,IBKR,BUY,48960.83,9.494999885559082,39.17,fills an empty slot
-2016-12-16,CAH,BUY,48960.83,73.76000213623047,39.17,fills an empty slot
-2016-12-16,FDS,BUY,48960.83,165.33999633789062,39.17,fills an empty slot
-2016-12-16,TSN,BUY,48960.83,62.439998626708984,39.17,fills an empty slot
-2016-12-16,GILD,BUY,48960.83,74.0999984741211,39.17,fills an empty slot
-2016-12-16,GLW,BUY,48960.83,24.299999237060547,39.17,fills an empty slot
-2016-12-16,JCI,BUY,48960.83,42.08000183105469,39.17,fills an empty slot
-2016-12-16,NXPI,BUY,48960.83,97.19000244140625,39.17,fills an empty slot
-2016-12-16,T,BUY,48960.83,31.472810745239258,39.17,fills an empty slot
-2016-12-16,TT,BUY,48960.83,59.84484100341797,39.17,fills an empty slot
-2016-12-16,HD,BUY,48960.83,135.11000061035156,39.17,fills an empty slot
-2016-12-16,BMY,BUY,48960.83,58.619998931884766,39.17,fills an empty slot
-2016-12-16,FIX,BUY,48960.83,34.29999923706055,39.17,fills an empty slot
-2016-12-16,WAT,BUY,48960.83,137.0800018310547,39.17,fills an empty slot
-2016-12-16,SHW,BUY,48960.83,90.586669921875,39.17,fills an empty slot
-2016-12-16,MCK,BUY,48960.83,142.2899932861328,39.17,fills an empty slot
-2016-12-16,CPRT,BUY,48960.83,6.981249809265137,39.17,fills an empty slot
-2016-12-16,SPGI,BUY,48960.83,107.00094604492188,39.17,fills an empty slot
-2016-12-16,FISV,BUY,48960.83,53.51499938964844,39.17,fills an empty slot
-2017-05-22,VZ,SELL,43569.89,45.47999954223633,34.86,quality failed 2 reviews in a row: trailing EPS down -27% on a year ago
-2017-05-22,GILD,SELL,42852.44,64.36000061035156,34.28,quality failed 2 reviews in a row: trailing EPS down -17% on a year ago
-2017-05-22,JCI,SELL,49909.7,42.63999938964844,39.93,quality failed 2 reviews in a row: trailing EPS down -219% on a year ago
-2017-05-22,BMY,SELL,45814.03,54.099998474121094,36.65,quality failed 2 reviews in a row: free cash flow only 66% of net income over 3 years
-2017-05-22,ABBV,BUY,45170.71,65.44000244140625,36.14,replaces a forced sale
-2017-05-22,APD,BUY,45170.71,143.30999755859375,36.14,replaces a forced sale
-2017-05-22,AKAM,BUY,45170.71,47.75,36.14,replaces a forced sale
-2017-05-22,ILMN,BUY,45170.71,170.1556396484375,36.14,replaces a forced sale
-2017-11-20,TT,SELL,54585.17,65.73312377929688,43.67,quality failed 2 reviews in a row: trailing EPS down -30% on a year ago
-2017-11-20,SHW,SELL,70549.95,129.22999572753906,56.44,quality failed 2 reviews in a row: debt/equity 3.99 above 1.5
-2017-11-20,CAH,BUY,18855.79,55.0,15.08,weight 3.1% drifted -37% from target 4.9%
-2017-11-20,OMC,BUY,51595.63,69.62000274658203,41.28,replaces a forced sale
-2017-11-20,META,BUY,51595.63,178.74000549316406,41.28,replaces a forced sale
-2018-03-12,CPRT,SELL,89611.04,12.77750015258789,71.69,valuation full: P/E near the top of its 5-year range
-2018-03-12,FISV,SELL,67537.86,73.81999969482422,54.03,"swapped for GL (score 0.53 vs 0.74, hurdle 0.15)"
-2018-03-12,IBKR,SELL,28143.23,18.329999923706055,22.51,weight 6.9% drifted +42% from target 4.9%
-2018-03-12,CMCSA,BUY,67428.55,34.63917541503906,53.94,fills an empty slot
-2018-03-12,GL,BUY,67428.55,87.0199966430664,53.94,swap for FISV
-2018-05-21,GLW,SELL,57477.54,27.760000228881836,45.98,quality failed 2 reviews in a row: trailing EPS down -120% on a year ago
-2018-05-21,T,SELL,42362.37,24.614803314208984,33.89,quality failed 2 reviews in a row: interest cover 3.3x below 4.0x
-2018-05-21,SPGI,SELL,88071.77,189.80133056640625,70.46,quality failed 2 reviews in a row: trailing EPS down -22% on a year ago
-2018-05-21,AKAM,SELL,72329.89,76.45999908447266,57.86,quality failed 2 reviews in a row: trailing EPS down -40% on a year ago
-2018-05-21,HD,SELL,70761.51,189.7899932861328,56.61,valuation full: P/E near the top of its 5-year range
-2018-05-21,SJM,BUY,65196.42,108.29000091552734,52.16,replaces a forced sale
-2018-05-21,PFG,BUY,65196.42,59.18000030517578,52.16,replaces a forced sale
-2018-05-21,WM,BUY,65196.42,82.33999633789062,52.16,replaces a forced sale
-2018-05-21,GNRC,BUY,65196.42,50.400001525878906,52.16,replaces a forced sale
-2018-05-21,LOW,BUY,65196.42,87.38999938964844,52.16,fills an empty slot
-2018-08-20,APD,SELL,54380.74,166.99000549316406,43.5,quality failed 2 reviews in a row: trailing EPS down -48% on a year ago
-2018-08-20,ILMN,SELL,84182.48,317.11090087890625,67.35,quality failed 2 reviews in a row: trailing EPS down -13% on a year ago
-2018-08-20,PFE,BUY,65773.96,40.16128921508789,52.62,replaces a forced sale
-2018-08-20,PRU,BUY,65773.96,98.16000366210938,52.62,replaces a forced sale
-2018-11-20,FDS,SELL,68535.81,226.55999755859375,54.83,quality failed 2 reviews in a row: trailing EPS down -17% on a year ago
-2018-11-20,MCK,SELL,42838.44,122.55000305175781,34.27,quality failed 2 reviews in a row: trailing EPS down -97% on a year ago
-2018-11-20,COR,BUY,63260.2,88.87000274658203,50.61,replaces a forced sale
-2018-11-20,NVDA,BUY,63260.2,3.7269999980926514,50.61,replaces a forced sale
-2019-03-11,CAH,SELL,52222.2,48.849998474121094,41.78,quality failed 2 reviews in a row: trailing EPS down -81% on a year ago; interest cover 0.4x below 4.0x
-2019-03-11,NXPI,SELL,47771.67,94.27999877929688,38.22,"swapped for TTWO (score 0.58 vs 0.81, hurdle 0.15)"
-2019-03-11,FIX,SELL,77155.5,53.16999816894531,61.72,"swapped for PCAR (score 0.60 vs 0.77, hurdle 0.15)"
-2019-03-11,A,BUY,65633.08,79.30000305175781,52.51,replaces a forced sale
-2019-03-11,TTWO,BUY,65633.08,89.80000305175781,52.51,swap for NXPI
-2019-03-11,PCAR,BUY,65633.08,45.43333435058594,52.51,swap for FIX
-2019-05-20,TSN,SELL,66850.77,81.87000274658203,53.48,quality failed 2 reviews in a row: trailing EPS down -26% on a year ago
-2019-05-20,CMCSA,SELL,80232.49,40.093719482421875,64.19,quality failed 2 reviews in a row: trailing EPS down -46% on a year ago
-2019-05-20,GL,SELL,69096.72,88.30000305175781,55.28,quality failed 2 reviews in a row: trailing EPS down -51% on a year ago
-2019-05-20,PFG,SELL,62925.4,54.869998931884766,50.34,quality failed 2 reviews in a row: trailing EPS down -30% on a year ago
-2019-05-20,PFE,SELL,66274.22,39.45920181274414,53.02,quality failed 2 reviews in a row: trailing EPS down -45% on a year ago
-2019-05-20,PRU,SELL,67930.46,99.30999755859375,54.34,quality failed 2 reviews in a row: trailing EPS down -52% on a year ago; return on equity 7% below 10%
-2019-05-20,WAT,SELL,74380.6,208.25,59.5,"swapped for MRK (score 0.46 vs 0.69, hurdle 0.15)"
-2019-05-20,BIIB,BUY,68919.28,230.75999450683594,55.14,replaces a forced sale
-2019-05-20,ZBRA,BUY,68919.28,173.27000427246094,55.14,replaces a forced sale
-2019-05-20,BKNG,BUY,68919.28,70.08920288085938,55.14,replaces a forced sale
-2019-05-20,NTAP,BUY,68919.28,68.12999725341797,55.14,replaces a forced sale
-2019-05-20,PEP,BUY,68919.28,129.99000549316406,55.14,replaces a forced sale
-2019-05-20,CMI,BUY,68919.28,161.17999267578125,55.14,replaces a forced sale
-2019-05-20,MRK,BUY,68919.28,75.26717376708984,55.14,swap for WAT
-2019-08-20,LOW,SELL,74813.26,97.87000274658203,59.85,quality failed 2 reviews in a row: trailing EPS down -36% on a year ago
-2019-08-20,ANET,BUY,70342.8,13.69937515258789,56.27,replaces a forced sale
-2019-11-20,WM,SELL,91812.71,112.56999969482422,73.45,quality failed 2 reviews in a row: trailing EPS down -22% on a year ago
-2019-11-20,NVDA,SELL,89985.14,5.2795000076293945,71.99,quality failed 2 reviews in a row: trailing EPS down -48% on a year ago
-2019-11-20,NTAP,SELL,63227.94,61.439998626708984,50.58,quality failed 2 reviews in a row: debt/equity 3.07 above 1.5
-2019-11-20,GM,BUY,76675.04,35.279998779296875,61.34,replaces a forced sale
-2019-11-20,SYF,BUY,76675.04,36.560001373291016,61.34,replaces a forced sale
-2019-11-20,DECK,BUY,76675.04,26.708332061767578,61.34,replaces a forced sale
-2020-03-10,COR,SELL,66511.63,86.06999969482422,53.21,quality failed 2 reviews in a row: trailing EPS down -43% on a year ago
-2020-03-10,PCAR,SELL,65197.64,43.099998474121094,52.16,"swapped for CDNS (score 0.61 vs 0.78, hurdle 0.15)"
-2020-03-10,GNRC,SELL,67184.07,108.05999755859375,53.75,weight 9.4% drifted +93% from target 4.9%
-2020-03-10,IBKR,BUY,29060.34,11.664999961853027,23.25,weight 2.9% drifted -40% from target 4.9%
-2020-03-10,VRTX,BUY,72600.15,230.50999450683594,58.08,replaces a forced sale
-2020-03-10,CDNS,BUY,72600.15,62.91999816894531,58.08,swap for PCAR
-2020-05-20,A,SELL,68378.58,81.70999908447266,54.7,quality failed 2 reviews in a row: trailing EPS down -31% on a year ago
-2020-05-20,PEP,SELL,71560.95,131.25999450683594,57.25,quality failed 2 reviews in a row: trailing EPS down -41% on a year ago; debt/equity 2.36 above 1.5
-2020-05-20,GM,SELL,56653.3,25.479999542236328,45.32,quality failed 2 reviews in a row: trailing EPS down -48% on a year ago
-2020-05-20,TTWO,SELL,30789.22,146.83999633789062,24.63,weight 6.9% drifted +40% from target 4.9%
-2020-05-20,OMC,BUY,33335.22,52.439998626708984,26.67,weight 2.7% drifted -45% from target 4.9%
-2020-05-20,SYF,BUY,36860.64,18.110000610351562,29.49,weight 2.5% drifted -49% from target 4.9%
-2020-05-20,ALGN,BUY,74491.64,236.02000427246094,59.59,replaces a forced sale
-2020-05-20,RL,BUY,74491.64,71.4000015258789,59.59,replaces a forced sale
-2020-05-20,SYY,BUY,74491.64,52.58000183105469,59.59,replaces a forced sale
-2020-08-20,BKNG,SELL,69566.66,70.74759674072266,55.65,quality failed 2 reviews in a row: trailing EPS down -34% on a year ago; debt/equity 2.66 above 1.5
-2020-08-20,CMI,SELL,93497.08,209.0,74.8,quality failed 2 reviews in a row: trailing EPS down -32% on a year ago
-2020-08-20,EBAY,BUY,79078.29,57.65999984741211,63.26,replaces a forced sale
-2020-08-20,ACGL,BUY,79078.29,31.399999618530273,63.26,replaces a forced sale
-2020-11-20,OMC,SELL,88057.59,59.650001525878906,70.45,quality failed 2 reviews in a row: trailing EPS down -26% on a year ago
-2020-11-20,SJM,SELL,75583.51,116.2300033569336,60.47,quality failed 2 reviews in a row: trailing EPS down -32% on a year ago
-2020-11-20,SYF,SELL,125071.57,29.450000762939453,100.06,quality failed 2 reviews in a row: trailing EPS down -60% on a year ago
-2020-11-20,RL,SELL,81606.95,78.22000122070312,65.29,quality failed 2 reviews in a row: trailing EPS down -118% on a year ago; interest cover -7.9x below 4.0x
-2020-11-20,LOW,BUY,91546.86,149.92999267578125,73.24,replaces a forced sale
-2020-11-20,AFL,BUY,91546.86,43.849998474121094,73.24,replaces a forced sale
-2020-11-20,PGR,BUY,91546.86,93.13999938964844,73.24,replaces a forced sale
-2020-11-20,ALL,BUY,91546.86,100.18000030517578,73.24,replaces a forced sale
-2021-03-10,GNRC,SELL,211296.93,314.5,169.04,valuation full: P/E near the top of its 5-year range
-2021-03-10,CDNS,SELL,146400.3,126.87999725341797,117.12,valuation full: P/E near the top of its 5-year range
-2021-03-10,ZBRA,SELL,75870.83,470.510009765625,60.7,weight 8.2% drifted +68% from target 4.9%
-2021-03-10,DECK,SELL,39890.64,52.65666580200195,31.91,weight 6.7% drifted +36% from target 4.9%
-2021-03-10,ALGN,SELL,50251.4,511.7900085449219,40.2,weight 7.1% drifted +45% from target 4.9%
-2021-03-10,MRK,BUY,42514.82,71.33587646484375,34.01,weight 3.0% drifted -38% from target 4.9%
-2021-03-10,VRTX,BUY,43786.02,214.2899932861328,35.03,weight 3.0% drifted -39% from target 4.9%
-2021-03-10,ADBE,BUY,111277.61,437.010009765625,89.02,fills an empty slot
-2021-03-10,PG,BUY,111277.61,127.33999633789062,89.02,fills an empty slot
-2021-05-20,ABBV,SELL,97431.57,117.11000061035156,77.95,quality failed 2 reviews in a row: trailing EPS down -50% on a year ago
-2021-05-20,BIIB,SELL,85587.62,286.57000732421875,68.47,quality failed 2 reviews in a row: trailing EPS down -41% on a year ago
-2021-05-20,MRK,SELL,119612.85,76.0114517211914,95.69,quality failed 2 reviews in a row: trailing EPS down -30% on a year ago
-2021-05-20,ANET,SELL,107807.18,20.995624542236328,86.25,quality failed 2 reviews in a row: trailing EPS down -14% on a year ago
-2021-05-20,ALGN,SELL,127826.08,587.9000244140625,102.26,quality failed 2 reviews in a row: trailing EPS down -76% on a year ago; free cash flow only 55% of net income over 3 years
-2021-05-20,EBAY,SELL,82317.57,59.470001220703125,65.85,quality failed 2 reviews in a row: trailing EPS down -32% on a year ago; free cash flow only 65% of net income over 3 years
-2021-05-20,COO,BUY,119493.91,97.27749633789062,95.6,replaces a forced sale
-2021-05-20,DGX,BUY,119493.91,131.4499969482422,95.6,replaces a forced sale
-2021-05-20,ROK,BUY,119493.91,258.3500061035156,95.6,replaces a forced sale
-2021-05-20,REGN,BUY,119493.91,513.2100219726562,95.6,replaces a forced sale
-2021-05-20,LH,BUY,119493.91,231.62371826171875,95.6,replaces a forced sale
-2021-05-20,NOC,BUY,119493.91,371.9599914550781,95.6,replaces a forced sale
-2021-08-20,META,SELL,103736.84,359.3699951171875,82.99,"swapped for GM (score 0.50 vs 0.69, hurdle 0.15)"
-2021-08-20,TTWO,BUY,45753.7,160.9600067138672,36.6,weight 3.2% drifted -35% from target 4.9%
-2021-08-20,GM,BUY,129646.37,48.79999923706055,103.72,swap for META
-2022-03-10,PGR,SELL,109949.79,104.66999816894531,87.96,quality failed 2 reviews in a row: trailing EPS down -41% on a year ago
-2022-03-10,ALL,SELL,116723.87,122.91000366210938,93.38,quality failed 2 reviews in a row: trailing EPS down -71% on a year ago; return on equity 6% below 10%
-2022-03-10,ROK,SELL,122758.68,262.54998779296875,98.21,quality failed 2 reviews in a row: trailing EPS down -23% on a year ago; debt/equity 1.63 above 1.5
-2022-03-10,PG,SELL,129761.69,144.94000244140625,103.81,"swapped for AIZ (score 0.41 vs 0.74, hurdle 0.15)"
-2022-03-10,ACGL,SELL,113832.44,45.20000076293945,91.07,"swapped for AMP (score 0.53 vs 0.73, hurdle 0.15)"
-2022-03-10,VRTX,SELL,125630.65,241.92999267578125,100.5,"swapped for GILD (score 0.56 vs 0.72, hurdle 0.15)"
-2022-03-10,WSM,BUY,121229.49,73.22000122070312,96.98,replaces a forced sale
-2022-03-10,BBY,BUY,121229.49,98.66000366210938,96.98,replaces a forced sale
-2022-03-10,NUE,BUY,121229.49,133.55999755859375,96.98,replaces a forced sale
-2022-03-10,AIZ,BUY,121229.49,169.39999389648438,96.98,swap for PG
-2022-03-10,AMP,BUY,121229.49,272.5400085449219,96.98,swap for ACGL
-2022-03-10,GILD,BUY,121229.49,57.91999816894531,96.98,swap for VRTX
-2022-05-20,COO,SELL,104799.59,85.30249786376953,83.84,quality failed 2 reviews in a row: trailing EPS down -59% on a year ago; free cash flow only 31% of net income over 3 years
-2022-05-20,NOC,SELL,144844.72,443.3299865722656,115.88,quality failed 2 reviews in a row: free cash flow only 65% of net income over 3 years
-2022-05-20,REGN,SELL,42291.0,661.1400146484375,33.83,weight 6.8% drifted +38% from target 4.9%
-2022-05-20,CF,BUY,111646.38,95.79000091552734,89.32,replaces a forced sale
-2022-05-20,EXPD,BUY,111646.38,105.44000244140625,89.32,replaces a forced sale
-2022-08-22,TTWO,SELL,100939.88,125.31999969482422,80.75,quality failed 2 reviews in a row: trailing EPS down -30% on a year ago
-2022-08-22,AFL,SELL,134883.4,62.209999084472656,107.91,quality failed 2 reviews in a row: trailing EPS down -20% on a year ago
-2022-08-22,ADBE,SELL,104743.7,411.3500061035156,83.79,quality failed 2 reviews in a row: trailing EPS down -11% on a year ago
-2022-08-22,LH,SELL,108533.31,209.18385314941406,86.83,quality failed 2 reviews in a row: trailing EPS down -29% on a year ago
-2022-08-22,CVX,BUY,119627.49,156.89999389648438,95.7,replaces a forced sale
-2022-08-22,GLW,BUY,119627.49,35.13999938964844,95.7,replaces a forced sale
-2022-08-22,ABBV,BUY,119627.49,140.33999633789062,95.7,replaces a forced sale
-2022-08-22,MCHP,BUY,119627.49,68.08999633789062,95.7,replaces a forced sale
-2022-11-21,ZBRA,SELL,60781.59,257.0,48.63,quality failed 2 reviews in a row: trailing EPS down -44% on a year ago
-2022-11-21,DGX,SELL,137027.31,146.5,109.62,quality failed 2 reviews in a row: trailing EPS down -39% on a year ago
-2022-11-21,REGN,SELL,124791.17,738.97998046875,99.83,quality failed 2 reviews in a row: trailing EPS down -24% on a year ago
-2022-11-21,GM,SELL,105232.02,39.52000045776367,84.19,quality failed 2 reviews in a row: trailing EPS down -21% on a year ago
-2022-11-21,GILD,SELL,183086.5,84.3499984741211,146.47,quality failed 2 reviews in a row: trailing EPS down -55% on a year ago
-2022-11-21,MAR,BUY,125316.61,160.52999877929688,100.25,replaces a forced sale
-2022-11-21,MPC,BUY,125316.61,120.30999755859375,100.25,replaces a forced sale
-2022-11-21,CPAY,BUY,125316.61,188.8699951171875,100.25,replaces a forced sale
-2022-11-21,CTSH,BUY,125316.61,58.20000076293945,100.25,replaces a forced sale
-2022-11-21,ROP,BUY,125316.61,434.5,100.25,replaces a forced sale
-2023-03-10,SYY,SELL,111033.31,73.12999725341797,88.83,quality failed 2 reviews in a row: trailing EPS down -15% on a year ago
-2023-03-10,BBY,SELL,100948.1,78.61000061035156,80.76,quality failed 2 reviews in a row: trailing EPS down -35% on a year ago
-2023-03-10,AIZ,SELL,85144.67,116.75,68.12,quality failed 2 reviews in a row: trailing EPS down -78% on a year ago; return on equity 6% below 10%
-2023-03-10,AVGO,BUY,113858.82,61.483001708984375,91.09,replaces a forced sale
-2023-03-10,EOG,BUY,113858.82,112.18000030517578,91.09,replaces a forced sale
-2023-03-10,FANG,BUY,113858.82,135.91000366210938,91.09,replaces a forced sale
-2023-05-22,ABBV,SELL,127116.12,144.89999389648438,101.69,quality failed 2 reviews in a row: trailing EPS down -39% on a year ago
-2023-05-22,ROP,SELL,132300.45,457.2799987792969,105.84,quality failed 2 reviews in a row: free cash flow only 64% of net income over 3 years
-2023-05-22,CF,BUY,40015.72,67.04000091552734,32.01,weight 3.1% drifted -37% from target 4.9%
-2023-05-22,VZ,BUY,109304.62,35.959999084472656,87.44,replaces a forced sale
-2023-05-22,SYY,BUY,109304.62,71.80000305175781,87.44,replaces a forced sale
-2023-08-21,AMP,SELL,151973.58,333.04998779296875,121.58,quality failed 2 reviews in a row: trailing EPS down -19% on a year ago
-2023-08-21,GLW,SELL,112604.23,32.0,90.08,quality failed 2 reviews in a row: trailing EPS down -69% on a year ago
-2023-08-21,DECK,SELL,56869.84,93.40833282470703,45.5,weight 6.9% drifted +40% from target 4.9%
-2023-08-21,KHC,BUY,140526.93,33.47999954223633,112.42,replaces a forced sale
-2023-08-21,AMCR,BUY,140526.93,47.25,112.42,replaces a forced sale
-2023-11-20,NUE,SELL,146353.06,157.0500030517578,117.08,quality failed 2 reviews in a row: trailing EPS down -38% on a year ago
-2023-11-20,FANG,SELL,135245.94,156.14999389648438,108.2,quality failed 2 reviews in a row: trailing EPS down -28% on a year ago
-2023-11-20,CMCSA,BUY,143974.23,40.243675231933594,115.18,replaces a forced sale
-2023-11-20,CVS,BUY,143974.23,68.26000213623047,115.18,replaces a forced sale
-2024-03-11,CF,SELL,154304.38,85.06999969482422,123.44,quality failed 2 reviews in a row: trailing EPS down -52% on a year ago
-2024-03-11,EXPD,SELL,130914.54,120.7300033569336,104.73,quality failed 2 reviews in a row: trailing EPS down -39% on a year ago
-2024-03-11,CVX,SELL,122701.12,152.0,98.16,quality failed 2 reviews in a row: trailing EPS down -38% on a year ago
-2024-03-11,DECK,SELL,59245.72,150.27667236328125,47.4,weight 6.6% drifted +36% from target 4.9%
-2024-03-11,AVGO,SELL,78083.82,129.31199645996094,62.47,weight 7.2% drifted +47% from target 4.9%
-2024-03-11,JNJ,BUY,166836.04,161.22999572753906,133.47,replaces a forced sale
-2024-03-11,GE,BUY,166836.04,132.92897033691406,133.47,replaces a forced sale
-2024-03-11,EG,BUY,166836.04,379.6700134277344,133.47,replaces a forced sale
-2024-05-20,WSM,SELL,276200.42,158.2899932861328,220.96,quality failed 2 reviews in a row: trailing EPS down -11% on a year ago
-2024-05-20,MPC,SELL,189523.98,176.0800018310547,151.62,quality failed 2 reviews in a row: trailing EPS down -39% on a year ago
-2024-05-20,VZ,SELL,131007.76,40.119998931884766,104.81,quality failed 2 reviews in a row: trailing EPS down -48% on a year ago; interest cover 3.8x below 4.0x
-2024-05-20,AMCR,SELL,155898.53,50.349998474121094,124.72,quality failed 2 reviews in a row: trailing EPS down -31% on a year ago; interest cover 3.5x below 4.0x
-2024-05-20,LULU,BUY,170672.82,327.07000732421875,136.54,replaces a forced sale
-2024-05-20,GL,BUY,170672.82,86.01000213623047,136.54,replaces a forced sale
-2024-05-20,CINF,BUY,170672.82,117.94999694824219,136.54,replaces a forced sale
-2024-05-20,FFIV,BUY,170672.82,174.25,136.54,replaces a forced sale
-2024-08-20,EOG,SELL,135419.37,125.25,108.34,quality failed 2 reviews in a row: trailing EPS down -13% on a year ago
-2024-08-20,GE,SELL,214091.74,169.99000549316406,171.27,quality failed 2 reviews in a row: trailing EPS down -45% on a year ago
-2024-08-20,AVGO,SELL,215700.3,165.9499969482422,172.56,valuation full: P/E near the top of its 5-year range
-2024-08-20,TPL,BUY,174453.78,272.5033264160156,139.56,replaces a forced sale
-2024-08-20,DXCM,BUY,174453.78,72.8499984741211,139.56,replaces a forced sale
-2024-08-20,AOS,BUY,174453.78,80.80000305175781,139.56,fills an empty slot
-2024-11-20,MCHP,SELL,119024.61,65.12000274658203,95.22,quality failed 2 reviews in a row: trailing EPS down -68% on a year ago
-2024-11-20,KHC,SELL,137328.02,30.8799991607666,109.86,quality failed 2 reviews in a row: trailing EPS down -54% on a year ago; interest cover 3.3x below 4.0x
-2024-11-20,LDOS,BUY,196310.75,162.14999389648438,157.05,replaces a forced sale
-2024-11-20,ULTA,BUY,196310.75,343.260009765625,157.05,replaces a forced sale
-2025-03-10,CVS,SELL,145160.3,65.2300033569336,116.13,quality failed 2 reviews in a row: trailing EPS down -43% on a year ago; interest cover 2.9x below 4.0x
-2025-03-10,JNJ,SELL,179098.04,167.6999969482422,143.28,quality failed 2 reviews in a row: trailing EPS down -55% on a year ago
-2025-03-10,IBKR,SELL,78589.05,41.790000915527344,62.87,weight 6.9% drifted +41% from target 4.9%
-2025-03-10,FFIV,SELL,71601.52,266.5,57.28,weight 6.8% drifted +38% from target 4.9%
-2025-03-10,TPL,SELL,95648.07,443.75665283203125,76.52,weight 7.4% drifted +50% from target 4.9%
-2025-03-10,EME,BUY,189427.5,361.1600036621094,151.54,replaces a forced sale
-2025-03-10,NVDA,BUY,189427.5,106.9800033569336,151.54,replaces a forced sale
-2025-05-20,EG,SELL,156668.84,347.510009765625,125.34,quality failed 2 reviews in a row: trailing EPS down -71% on a year ago; return on equity 6% below 10%
-2025-05-20,CPAY,SELL,226143.17,340.8299865722656,180.91,"swapped for LRCX (score 0.46 vs 0.71, hurdle 0.15)"
-2025-05-20,SYY,BUY,85531.36,73.72000122070312,68.43,weight 2.8% drifted -42% from target 4.9%
-2025-05-20,CMCSA,BUY,79031.48,33.355201721191406,63.23,weight 3.0% drifted -39% from target 4.9%
-2025-05-20,ADBE,BUY,204105.88,417.6099853515625,163.28,replaces a forced sale
-2025-05-20,LRCX,BUY,204105.88,84.29000091552734,163.28,swap for CPAY
-2025-08-20,CINF,SELL,229270.44,153.64999389648438,183.42,quality failed 2 reviews in a row: trailing EPS down -15% on a year ago
-2025-08-20,DXCM,SELL,195575.02,81.66999816894531,156.46,quality failed 2 reviews in a row: trailing EPS down -11% on a year ago
-2025-08-20,PGR,BUY,212410.99,252.67999267578125,169.93,replaces a forced sale
-2025-08-20,MET,BUY,212410.99,79.02999877929688,169.93,replaces a forced sale
-2026-03-10,TPL,SELL,223669.62,520.760009765625,178.94,valuation full: P/E near the top of its 5-year range
-2026-03-10,GL,SELL,288020.01,142.91000366210938,230.42,"swapped for DXCM (score 0.45 vs 0.78, hurdle 0.15)"
-2026-03-10,LDOS,SELL,211535.93,172.50999450683594,169.23,"swapped for CI (score 0.46 vs 0.74, hurdle 0.15)"
-2026-03-10,CTSH,SELL,143198.61,62.97999954223633,114.56,"swapped for CRM (score 0.50 vs 0.72, hurdle 0.15)"
-2026-03-10,ULTA,SELL,133840.86,647.22998046875,107.07,weight 7.7% drifted +57% from target 4.9%
-2026-03-10,EME,SELL,143886.79,723.3800048828125,115.11,weight 7.9% drifted +61% from target 4.9%
-2026-03-10,NVDA,SELL,90947.68,184.77000427246094,72.76,weight 6.8% drifted +38% from target 4.9%
-2026-03-10,LRCX,SELL,288681.41,215.22999572753906,230.95,weight 10.9% drifted +122% from target 4.9%
-2026-03-10,DECK,BUY,119451.76,105.26000213623047,95.56,weight 2.4% drifted -51% from target 4.9%
-2026-03-10,LULU,BUY,149463.54,166.42999267578125,119.57,weight 1.8% drifted -63% from target 4.9%
-2026-03-10,ADBE,BUY,101841.49,275.1300048828125,81.47,weight 2.8% drifted -43% from target 4.9%
-2026-03-10,ALL,BUY,236310.62,207.5,189.05,fills an empty slot
-2026-03-10,DXCM,BUY,236310.62,67.79000091552734,189.05,swap for GL
-2026-03-10,CI,BUY,236310.62,262.44000244140625,189.05,swap for LDOS
-2026-03-10,CRM,BUY,236310.62,194.91000366210938,189.05,swap for CTSH
-2026-05-20,MET,SELL,226690.54,82.51000213623047,181.35,quality failed 2 reviews in a row: trailing EPS down -13% on a year ago
-2026-05-20,IBKR,SELL,381752.58,83.79000091552734,305.4,valuation full: P/E near the top of its 5-year range
-2026-05-20,LRCX,SELL,320698.69,292.0899963378906,256.56,valuation full: P/E near the top of its 5-year range
-2026-05-20,ULTA,SELL,180043.41,493.1199951171875,144.03,"swapped for AMP (score 0.46 vs 0.68, hurdle 0.15)"
-2026-05-20,AOS,SELL,126794.62,56.68000030517578,101.44,"swapped for BR (score 0.51 vs 0.67, hurdle 0.15)"
-2026-05-20,LOW,BUY,94325.28,221.0500030517578,75.46,weight 3.0% drifted -39% from target 4.9%
-2026-05-20,VEEV,BUY,243685.72,164.9600067138672,194.95,replaces a forced sale
-2026-05-20,WTW,BUY,243685.72,254.0500030517578,194.95,fills an empty slot
-2026-05-20,PYPL,BUY,243685.72,44.375,194.95,fills an empty slot
-2026-05-20,AMP,BUY,243685.72,457.2699890136719,194.95,swap for ULTA
-2026-05-20,BR,BUY,243685.72,149.1999969482422,194.95,swap for AOS
-2026-11-20,CMCSA,SELL,163718.65,24.899999618530273,130.97,quality failed 2 reviews in a row: trailing EPS down -47% on a year ago
-2026-11-20,LULU,SELL,145708.09,102.62000274658203,116.57,quality failed 2 reviews in a row: trailing EPS down -17% on a year ago
-2026-11-20,MPC,BUY,216949.26,367.19000244140625,173.56,replaces a forced sale
-2026-11-20,CVS,BUY,216949.26,80.83999633789062,173.56,replaces a forced sale
+2016-12-19,VZ,BUY,48960.83,52.90999984741211,39.17,fills an empty slot
+2016-12-19,CAH,BUY,48960.83,73.69999694824219,39.17,fills an empty slot
+2016-12-19,TSN,BUY,48960.83,62.33000183105469,39.17,fills an empty slot
+2016-12-19,GILD,BUY,48960.83,74.4000015258789,39.17,fills an empty slot
+2016-12-19,JCI,BUY,48960.83,42.310001373291016,39.17,fills an empty slot
+2016-12-19,T,BUY,48960.83,31.81268882751465,39.17,fills an empty slot
+2016-12-19,GLW,BUY,48960.83,24.360000610351562,39.17,fills an empty slot
+2016-12-19,WAT,BUY,48960.83,136.1300048828125,39.17,fills an empty slot
+2016-12-19,BMY,BUY,48960.83,59.41999816894531,39.17,fills an empty slot
+2016-12-19,HD,BUY,48960.83,135.44000244140625,39.17,fills an empty slot
+2016-12-19,MCK,BUY,48960.83,141.55999755859375,39.17,fills an empty slot
+2016-12-19,SHW,BUY,48960.83,89.62666320800781,39.17,fills an empty slot
+2016-12-19,SPGI,BUY,48960.83,106.52790832519531,39.17,fills an empty slot
+2016-12-19,CPRI,BUY,48960.83,44.849998474121094,39.17,fills an empty slot
+2016-12-19,FISV,BUY,48960.83,53.67499923706055,39.17,fills an empty slot
+2016-12-19,PVH,BUY,48960.83,91.70999908447266,39.17,fills an empty slot
+2016-12-19,EBAY,BUY,48960.83,29.3799991607666,39.17,fills an empty slot
+2016-12-19,TXT,BUY,48960.83,48.34000015258789,39.17,fills an empty slot
+2016-12-19,NKE,BUY,48960.83,50.849998474121094,39.17,fills an empty slot
+2016-12-19,EL,BUY,48960.83,76.27999877929688,39.17,fills an empty slot
+2017-05-22,VZ,SELL,43042.87,45.47999954223633,34.43,quality failed 2 reviews in a row: trailing EPS down -27% on a year ago
+2017-05-22,GILD,SELL,42679.65,64.36000061035156,34.14,quality failed 2 reviews in a row: trailing EPS down -17% on a year ago
+2017-05-22,JCI,SELL,49638.4,42.63999938964844,39.71,quality failed 2 reviews in a row: trailing EPS down -219% on a year ago
+2017-05-22,BMY,SELL,45197.2,54.099998474121094,36.16,quality failed 2 reviews in a row: free cash flow only 66% of net income over 3 years
+2017-05-22,ABBV,BUY,44768.71,65.44000244140625,35.81,replaces a forced sale
+2017-05-22,APD,BUY,44768.71,143.30999755859375,35.81,replaces a forced sale
+2017-05-22,AKAM,BUY,44768.71,47.75,35.81,replaces a forced sale
+2017-05-22,ILMN,BUY,44768.71,170.1556396484375,35.81,replaces a forced sale
+2017-11-20,SHW,SELL,71305.65,129.22999572753906,57.04,quality failed 2 reviews in a row: debt/equity 3.99 above 1.5
+2017-11-20,CPRI,SELL,61296.56,56.150001525878906,49.04,quality failed 2 reviews in a row: trailing EPS down -16% on a year ago
+2017-11-20,PVH,SELL,72884.52,136.3699951171875,58.31,quality failed 2 reviews in a row: trailing EPS down -24% on a year ago
+2017-11-20,EL,SELL,21362.0,125.18000030517578,17.09,weight 6.6% drifted +36% from target 4.9%
+2017-11-20,CAH,BUY,22423.61,55.0,17.94,weight 3.1% drifted -37% from target 4.9%
+2017-11-20,OMC,BUY,59866.93,69.62000274658203,47.89,replaces a forced sale
+2017-11-20,META,BUY,59866.93,178.74000549316406,47.89,replaces a forced sale
+2017-11-20,SYY,BUY,59866.93,54.970001220703125,47.89,replaces a forced sale
+2018-03-12,TXT,SELL,59873.23,59.0,47.9,quality failed 2 reviews in a row: trailing EPS down -68% on a year ago
+2018-03-12,EL,SELL,69919.6,145.3699951171875,55.94,valuation full: P/E near the top of its 5-year range
+2018-03-12,FISV,SELL,67336.54,73.81999969482422,53.87,"swapped for CPB (score 0.53 vs 0.72, hurdle 0.15)"
+2018-03-12,CMCSA,BUY,67588.92,34.63917541503906,54.07,replaces a forced sale
+2018-03-12,GL,BUY,67588.92,87.0199966430664,54.07,fills an empty slot
+2018-03-12,CPB,BUY,67588.92,43.59000015258789,54.07,swap for FISV
+2018-05-21,T,SELL,41909.77,24.614803314208984,33.53,quality failed 2 reviews in a row: interest cover 3.3x below 4.0x
+2018-05-21,GLW,SELL,57335.95,27.760000228881836,45.87,quality failed 2 reviews in a row: trailing EPS down -120% on a year ago
+2018-05-21,SPGI,SELL,88462.86,189.80133056640625,70.77,quality failed 2 reviews in a row: trailing EPS down -22% on a year ago
+2018-05-21,EBAY,SELL,63809.04,38.290000915527344,51.05,quality failed 2 reviews in a row: trailing EPS down -123% on a year ago
+2018-05-21,AKAM,SELL,71686.18,76.45999908447266,57.35,quality failed 2 reviews in a row: trailing EPS down -40% on a year ago
+2018-05-21,HD,SELL,70589.13,189.7899932861328,56.47,valuation full: P/E near the top of its 5-year range
+2018-05-21,NKE,SELL,69856.16,71.37999725341797,55.88,valuation full: P/E near the top of its 5-year range
+2018-05-21,SJM,BUY,64356.05,108.29000091552734,51.48,replaces a forced sale
+2018-05-21,PFG,BUY,64356.05,59.18000030517578,51.48,replaces a forced sale
+2018-05-21,WM,BUY,64356.05,82.33999633789062,51.48,replaces a forced sale
+2018-05-21,PRU,BUY,64356.05,101.61000061035156,51.48,replaces a forced sale
+2018-05-21,LOW,BUY,64356.05,87.38999938964844,51.48,replaces a forced sale
+2018-05-21,NEE,BUY,64356.05,40.05500030517578,51.48,fills an empty slot
+2018-05-21,AMG,BUY,64356.05,166.82000732421875,51.48,fills an empty slot
+2018-08-20,APD,SELL,53896.76,166.99000549316406,43.12,quality failed 2 reviews in a row: trailing EPS down -48% on a year ago
+2018-08-20,ILMN,SELL,83433.29,317.11090087890625,66.75,quality failed 2 reviews in a row: trailing EPS down -13% on a year ago
+2018-08-20,PFE,BUY,66137.21,40.16128921508789,52.91,replaces a forced sale
+2018-08-20,AMAT,BUY,66137.21,43.529998779296875,52.91,replaces a forced sale
+2018-11-20,MCK,SELL,43059.34,122.55000305175781,34.45,quality failed 2 reviews in a row: trailing EPS down -97% on a year ago
+2018-11-20,CPB,SELL,64514.26,40.54999923706055,51.61,quality failed 2 reviews in a row: trailing EPS down -70% on a year ago; debt/equity 7.14 above 1.5; interest cover 2.3x below 4.0x
+2018-11-20,COR,BUY,62574.49,88.87000274658203,50.06,replaces a forced sale
+2018-11-20,NVDA,BUY,62574.49,3.7269999980926514,50.06,replaces a forced sale
+2019-03-11,CAH,SELL,55561.69,48.849998474121094,44.45,quality failed 2 reviews in a row: trailing EPS down -81% on a year ago; interest cover 0.4x below 4.0x
+2019-03-11,SYY,SELL,74465.26,66.45999908447266,59.57,"swapped for TTWO (score 0.59 vs 0.82, hurdle 0.15)"
+2019-03-11,META,SELL,57632.89,172.07000732421875,46.11,"swapped for PCAR (score 0.61 vs 0.78, hurdle 0.15)"
+2019-03-11,AMG,BUY,21723.1,106.55999755859375,17.38,weight 3.1% drifted -37% from target 4.9%
+2019-03-11,A,BUY,59399.75,79.30000305175781,47.52,replaces a forced sale
+2019-03-11,TTWO,BUY,59399.75,89.80000305175781,47.52,swap for SYY
+2019-03-11,PCAR,BUY,59399.75,45.43333435058594,47.52,swap for META
+2019-05-20,TSN,SELL,66968.76,81.87000274658203,53.58,quality failed 2 reviews in a row: trailing EPS down -26% on a year ago
+2019-05-20,CMCSA,SELL,80423.32,40.093719482421875,64.34,quality failed 2 reviews in a row: trailing EPS down -46% on a year ago
+2019-05-20,GL,SELL,69261.05,88.30000305175781,55.41,quality failed 2 reviews in a row: trailing EPS down -51% on a year ago
+2019-05-20,PFG,SELL,62114.29,54.869998931884766,49.69,quality failed 2 reviews in a row: trailing EPS down -30% on a year ago
+2019-05-20,PRU,SELL,64799.61,99.30999755859375,51.84,quality failed 2 reviews in a row: trailing EPS down -52% on a year ago; return on equity 7% below 10%
+2019-05-20,AMG,SELL,52703.39,88.62999725341797,42.16,quality failed 2 reviews in a row: trailing EPS down -118% on a year ago; return on equity -4% below 10%
+2019-05-20,PFE,SELL,66640.22,39.45920181274414,53.31,quality failed 2 reviews in a row: trailing EPS down -45% on a year ago
+2019-05-20,WAT,SELL,74899.68,208.25,59.92,"swapped for SCHW (score 0.47 vs 0.67, hurdle 0.15)"
+2019-05-20,BIIB,BUY,66982.02,230.75999450683594,53.59,replaces a forced sale
+2019-05-20,PEP,BUY,66982.02,129.99000549316406,53.59,replaces a forced sale
+2019-05-20,BKNG,BUY,66982.02,70.08920288085938,53.59,replaces a forced sale
+2019-05-20,RHI,BUY,66982.02,55.84000015258789,53.59,replaces a forced sale
+2019-05-20,NTAP,BUY,66982.02,68.12999725341797,53.59,replaces a forced sale
+2019-05-20,CMI,BUY,66982.02,161.17999267578125,53.59,replaces a forced sale
+2019-05-20,FCX,BUY,66982.02,10.199999809265137,53.59,replaces a forced sale
+2019-05-20,SCHW,BUY,66982.02,43.54999923706055,53.59,swap for WAT
+2019-08-20,LOW,SELL,73848.94,97.87000274658203,59.08,quality failed 2 reviews in a row: trailing EPS down -36% on a year ago
+2019-08-20,NEE,SELL,90933.36,54.782501220703125,72.75,quality failed 2 reviews in a row: trailing EPS down -60% on a year ago
+2019-08-20,ANET,BUY,67818.31,13.69937515258789,54.25,replaces a forced sale
+2019-08-20,WU,BUY,67818.31,21.389999389648438,54.25,replaces a forced sale
+2019-11-20,WM,SELL,90629.25,112.56999969482422,72.5,quality failed 2 reviews in a row: trailing EPS down -22% on a year ago
+2019-11-20,NVDA,SELL,89009.75,5.2795000076293945,71.21,quality failed 2 reviews in a row: trailing EPS down -48% on a year ago
+2019-11-20,NTAP,SELL,61450.66,61.439998626708984,49.16,quality failed 2 reviews in a row: debt/equity 3.07 above 1.5
+2019-11-20,CAH,BUY,74997.04,55.40999984741211,60.0,replaces a forced sale
+2019-11-20,GM,BUY,74997.04,35.279998779296875,60.0,replaces a forced sale
+2019-11-20,SYF,BUY,74997.04,36.560001373291016,60.0,replaces a forced sale
+2020-03-10,COR,SELL,65790.68,86.06999969482422,52.63,quality failed 2 reviews in a row: trailing EPS down -43% on a year ago
+2020-03-10,WU,SELL,70542.87,21.899999618530273,56.43,quality failed 2 reviews in a row: return on equity n/a below 10%
+2020-03-10,PCAR,SELL,59005.66,43.099998474121094,47.2,"swapped for CDNS (score 0.60 vs 0.78, hurdle 0.15)"
+2020-03-10,ZBRA,BUY,67711.93,202.19000244140625,54.17,replaces a forced sale
+2020-03-10,VRTX,BUY,67711.93,230.50999450683594,54.17,replaces a forced sale
+2020-03-10,CDNS,BUY,67711.93,62.91999816894531,54.17,swap for PCAR
+2020-05-20,AMAT,SELL,89540.64,56.880001068115234,71.63,quality failed 2 reviews in a row: trailing EPS down -24% on a year ago
+2020-05-20,A,SELL,61884.51,81.70999908447266,49.51,quality failed 2 reviews in a row: trailing EPS down -31% on a year ago
+2020-05-20,PEP,SELL,69549.44,131.25999450683594,55.64,quality failed 2 reviews in a row: trailing EPS down -41% on a year ago; debt/equity 2.36 above 1.5
+2020-05-20,FCX,SELL,60722.8,9.119999885559082,48.58,quality failed 2 reviews in a row: trailing EPS down -110% on a year ago
+2020-05-20,GM,SELL,55413.47,25.479999542236328,44.33,quality failed 2 reviews in a row: trailing EPS down -48% on a year ago
+2020-05-20,TTWO,SELL,25508.9,146.83999633789062,20.41,weight 6.6% drifted +36% from target 4.9%
+2020-05-20,SYF,BUY,33804.65,18.110000610351562,27.04,weight 2.6% drifted -47% from target 4.9%
+2020-05-20,ALGN,BUY,71620.93,236.02000427246094,57.3,replaces a forced sale
+2020-05-20,RL,BUY,71620.93,71.4000015258789,57.3,replaces a forced sale
+2020-05-20,SYY,BUY,71620.93,52.58000183105469,57.3,replaces a forced sale
+2020-05-20,VFC,BUY,71620.93,55.97999954223633,57.3,replaces a forced sale
+2020-05-20,NEM,BUY,71620.93,65.72000122070312,57.3,replaces a forced sale
+2020-08-20,BKNG,SELL,67611.23,70.74759674072266,54.09,quality failed 2 reviews in a row: trailing EPS down -34% on a year ago; debt/equity 2.66 above 1.5
+2020-08-20,CMI,SELL,90868.96,209.0,72.7,quality failed 2 reviews in a row: trailing EPS down -32% on a year ago
+2020-08-20,EBAY,BUY,78132.88,57.65999984741211,62.51,replaces a forced sale
+2020-08-20,PNC,BUY,78132.88,106.08000183105469,62.51,replaces a forced sale
+2020-11-20,OMC,SELL,57132.94,59.650001525878906,45.71,quality failed 2 reviews in a row: trailing EPS down -26% on a year ago
+2020-11-20,SJM,SELL,74609.25,116.2300033569336,59.69,quality failed 2 reviews in a row: trailing EPS down -32% on a year ago
+2020-11-20,RHI,SELL,75799.07,60.9900016784668,60.64,quality failed 2 reviews in a row: trailing EPS down -26% on a year ago
+2020-11-20,SCHW,SELL,73625.36,46.61000061035156,58.9,quality failed 2 reviews in a row: trailing EPS down -20% on a year ago; return on equity 10% below 10%
+2020-11-20,SYF,SELL,118609.43,29.450000762939453,94.89,quality failed 2 reviews in a row: trailing EPS down -60% on a year ago
+2020-11-20,RL,SELL,78462.0,78.22000122070312,62.77,quality failed 2 reviews in a row: trailing EPS down -118% on a year ago; interest cover -7.9x below 4.0x
+2020-11-20,VFC,SELL,110126.99,84.87000274658203,88.1,quality failed 2 reviews in a row: trailing EPS down -104% on a year ago
+2020-11-20,LOW,BUY,84018.22,149.92999267578125,67.21,replaces a forced sale
+2020-11-20,AFL,BUY,84018.22,43.849998474121094,67.21,replaces a forced sale
+2020-11-20,PGR,BUY,84018.22,93.13999938964844,67.21,replaces a forced sale
+2020-11-20,ALL,BUY,84018.22,100.18000030517578,67.21,replaces a forced sale
+2020-11-20,INTC,BUY,84018.22,45.38999938964844,67.21,replaces a forced sale
+2020-11-20,AKAM,BUY,84018.22,102.31999969482422,67.21,replaces a forced sale
+2020-11-20,TSCO,BUY,84018.22,25.940000534057617,67.21,replaces a forced sale
+2021-03-10,CDNS,SELL,136543.08,126.87999725341797,109.23,valuation full: P/E near the top of its 5-year range
+2021-03-10,ZBRA,SELL,58392.25,470.510009765625,46.71,weight 7.8% drifted +59% from target 4.9%
+2021-03-10,ALGN,SELL,56126.03,511.7900085449219,44.9,weight 7.7% drifted +57% from target 4.9%
+2021-03-10,VRTX,BUY,36230.73,214.2899932861328,28.98,weight 3.1% drifted -37% from target 4.9%
+2021-03-10,ADBE,BUY,99178.07,437.010009765625,79.34,fills an empty slot
+2021-05-20,ABBV,SELL,96564.47,117.11000061035156,77.25,quality failed 2 reviews in a row: trailing EPS down -50% on a year ago
+2021-05-20,BIIB,SELL,83181.83,286.57000732421875,66.55,quality failed 2 reviews in a row: trailing EPS down -41% on a year ago
+2021-05-20,ANET,SELL,103938.16,20.995624542236328,83.15,quality failed 2 reviews in a row: trailing EPS down -14% on a year ago
+2021-05-20,ALGN,SELL,113927.17,587.9000244140625,91.14,quality failed 2 reviews in a row: trailing EPS down -76% on a year ago; free cash flow only 55% of net income over 3 years
+2021-05-20,EBAY,SELL,81333.43,59.470001220703125,65.07,quality failed 2 reviews in a row: trailing EPS down -32% on a year ago; free cash flow only 65% of net income over 3 years
+2021-05-20,COO,BUY,107969.8,97.27749633789062,86.38,replaces a forced sale
+2021-05-20,CRM,BUY,107969.8,223.77999877929688,86.38,replaces a forced sale
+2021-05-20,DGX,BUY,107969.8,131.4499969482422,86.38,replaces a forced sale
+2021-05-20,CINF,BUY,107969.8,121.16999816894531,86.38,replaces a forced sale
+2021-05-20,ROK,BUY,107969.8,258.3500061035156,86.38,replaces a forced sale
+2021-08-20,NEM,SELL,63405.22,56.349998474121094,50.72,quality failed 2 reviews in a row: trailing EPS down -25% on a year ago
+2021-08-20,GM,BUY,106833.35,48.79999923706055,85.47,replaces a forced sale
+2021-11-22,PNC,SELL,156030.48,204.14999389648438,124.82,quality failed 2 reviews in a row: trailing EPS down -22% on a year ago
+2021-11-22,TSCO,SELL,149948.47,45.79800033569336,119.96,valuation full: P/E near the top of its 5-year range
+2021-11-22,ZBRA,SELL,127099.09,602.969970703125,101.68,"swapped for GILD (score 0.46 vs 0.74, hurdle 0.15)"
+2021-11-22,AKAM,SELL,90792.56,110.56999969482422,72.63,"swapped for PTC (score 0.47 vs 0.70, hurdle 0.15)"
+2021-11-22,INTC,SELL,94628.48,49.83000183105469,75.7,"swapped for LYB (score 0.47 vs 0.69, hurdle 0.15)"
+2021-11-22,CAH,BUY,44973.07,48.290000915527344,35.98,weight 3.0% drifted -39% from target 4.9%
+2021-11-22,AIZ,BUY,114163.41,163.33999633789062,91.33,replaces a forced sale
+2021-11-22,OMC,BUY,114163.41,68.0999984741211,91.33,fills an empty slot
+2021-11-22,GILD,BUY,114163.41,69.97000122070312,91.33,swap for ZBRA
+2021-11-22,PTC,BUY,114163.41,115.93000030517578,91.33,swap for AKAM
+2021-11-22,LYB,BUY,114163.41,92.79000091552734,91.33,swap for INTC
+2022-03-10,PGR,SELL,100907.7,104.66999816894531,80.73,quality failed 2 reviews in a row: trailing EPS down -41% on a year ago
+2022-03-10,ALL,SELL,107124.7,122.91000366210938,85.7,quality failed 2 reviews in a row: trailing EPS down -71% on a year ago; return on equity 6% below 10%
+2022-03-10,ROK,SELL,110919.74,262.54998779296875,88.74,quality failed 2 reviews in a row: trailing EPS down -23% on a year ago; debt/equity 1.63 above 1.5
+2022-03-10,BBY,BUY,107019.81,98.66000366210938,85.62,replaces a forced sale
+2022-03-10,NUE,BUY,107019.81,133.55999755859375,85.62,replaces a forced sale
+2022-03-10,AMP,BUY,107019.81,272.5400085449219,85.62,replaces a forced sale
+2022-05-20,COO,SELL,94692.62,85.30249786376953,75.75,quality failed 2 reviews in a row: trailing EPS down -59% on a year ago; free cash flow only 31% of net income over 3 years
+2022-05-20,CRM,SELL,77028.23,159.64999389648438,61.62,quality failed 2 reviews in a row: trailing EPS down -66% on a year ago; interest cover 2.5x below 4.0x
+2022-05-20,TTWO,BUY,32361.62,116.12000274658203,25.89,weight 2.7% drifted -46% from target 4.9%
+2022-05-20,CF,BUY,70595.88,95.79000091552734,56.48,replaces a forced sale
+2022-05-20,TPR,BUY,70595.88,31.40999984741211,56.48,replaces a forced sale
+2022-08-22,TTWO,SELL,96050.16,125.31999969482422,76.84,quality failed 2 reviews in a row: trailing EPS down -30% on a year ago
+2022-08-22,AFL,SELL,123790.83,62.209999084472656,99.03,quality failed 2 reviews in a row: trailing EPS down -20% on a year ago
+2022-08-22,ADBE,SELL,93354.61,411.3500061035156,74.68,quality failed 2 reviews in a row: trailing EPS down -11% on a year ago
+2022-08-22,CINF,SELL,93047.24,101.62000274658203,74.44,quality failed 2 reviews in a row: trailing EPS down -82% on a year ago; return on equity 5% below 10%
+2022-08-22,CAH,SELL,57411.3,67.91000366210938,45.93,weight 7.5% drifted +53% from target 4.9%
+2022-08-22,CVX,BUY,109341.73,156.89999389648438,87.47,replaces a forced sale
+2022-08-22,RHI,BUY,109341.73,78.8499984741211,87.47,replaces a forced sale
+2022-08-22,GLW,BUY,109341.73,35.13999938964844,87.47,replaces a forced sale
+2022-08-22,RL,BUY,109341.73,95.1500015258789,87.47,replaces a forced sale
+2022-11-21,DGX,SELL,123812.2,146.5,99.05,quality failed 2 reviews in a row: trailing EPS down -39% on a year ago
+2022-11-21,GM,SELL,86715.03,39.52000045776367,69.37,quality failed 2 reviews in a row: trailing EPS down -21% on a year ago
+2022-11-21,GILD,SELL,144171.95,84.3499984741211,115.34,quality failed 2 reviews in a row: trailing EPS down -55% on a year ago
+2022-11-21,MAR,BUY,114611.86,160.52999877929688,91.69,replaces a forced sale
+2022-11-21,MPC,BUY,114611.86,120.30999755859375,91.69,replaces a forced sale
+2022-11-21,CPAY,BUY,114611.86,188.8699951171875,91.69,replaces a forced sale
+2023-03-10,SYY,SELL,106754.36,73.12999725341797,85.4,quality failed 2 reviews in a row: trailing EPS down -15% on a year ago
+2023-03-10,AIZ,SELL,83856.13,116.75,67.08,quality failed 2 reviews in a row: trailing EPS down -78% on a year ago; return on equity 6% below 10%
+2023-03-10,LYB,SELL,123352.62,88.93000030517578,98.68,quality failed 2 reviews in a row: trailing EPS down -30% on a year ago
+2023-03-10,BBY,SELL,89115.66,78.61000061035156,71.29,quality failed 2 reviews in a row: trailing EPS down -35% on a year ago
+2023-03-10,OMC,SELL,40320.46,87.45999908447266,32.26,weight 6.6% drifted +35% from target 4.9%
+2023-03-10,CF,BUY,51747.82,78.47000122070312,41.4,weight 2.5% drifted -49% from target 4.9%
+2023-03-10,AVGO,BUY,105658.99,61.483001708984375,84.53,replaces a forced sale
+2023-03-10,EOG,BUY,105658.99,112.18000030517578,84.53,replaces a forced sale
+2023-03-10,FANG,BUY,105658.99,135.91000366210938,84.53,replaces a forced sale
+2023-03-10,AMCR,BUY,105658.99,53.70000076293945,84.53,replaces a forced sale
+2023-05-22,PTC,SELL,132686.78,134.74000549316406,106.15,quality failed 2 reviews in a row: trailing EPS down -34% on a year ago
+2023-05-22,TPR,SELL,97812.96,42.18000030517578,78.25,"swapped for SYY (score 0.47 vs 0.69, hurdle 0.15)"
+2023-05-22,VZ,BUY,114597.1,35.959999084472656,91.68,replaces a forced sale
+2023-05-22,SYY,BUY,114597.1,71.80000305175781,91.68,swap for TPR
+2023-08-21,AMP,SELL,134160.31,333.04998779296875,107.33,quality failed 2 reviews in a row: trailing EPS down -19% on a year ago
+2023-08-21,GLW,SELL,102922.31,32.0,82.34,quality failed 2 reviews in a row: trailing EPS down -69% on a year ago
+2023-08-21,KHC,BUY,116445.69,33.47999954223633,93.16,replaces a forced sale
+2023-08-21,MCHP,BUY,116445.69,80.5199966430664,93.16,replaces a forced sale
+2023-11-20,NUE,SELL,129198.58,157.0500030517578,103.36,quality failed 2 reviews in a row: trailing EPS down -38% on a year ago
+2023-11-20,RHI,SELL,117830.65,82.41999816894531,94.26,quality failed 2 reviews in a row: trailing EPS down -28% on a year ago
+2023-11-20,FANG,SELL,125505.86,156.14999389648438,100.4,quality failed 2 reviews in a row: trailing EPS down -28% on a year ago
+2023-11-20,CMCSA,BUY,123458.56,40.243675231933594,98.77,replaces a forced sale
+2023-11-20,PYPL,BUY,123458.56,56.9900016784668,98.77,replaces a forced sale
+2023-11-20,CVS,BUY,123458.56,68.26000213623047,98.77,replaces a forced sale
+2024-03-11,CF,SELL,122304.06,85.06999969482422,97.84,quality failed 2 reviews in a row: trailing EPS down -52% on a year ago
+2024-03-11,CVX,SELL,112151.11,152.0,89.72,quality failed 2 reviews in a row: trailing EPS down -38% on a year ago
+2024-03-11,CAH,SELL,192844.99,115.4800033569336,154.28,valuation full: P/E near the top of its 5-year range
+2024-03-11,RL,SELL,63620.83,178.38999938964844,50.9,weight 7.0% drifted +42% from target 4.9%
+2024-03-11,AVGO,SELL,77512.97,129.31199645996094,62.01,weight 7.4% drifted +52% from target 4.9%
+2024-03-11,JNJ,BUY,149768.31,161.22999572753906,119.81,replaces a forced sale
+2024-03-11,GE,BUY,149768.31,132.92897033691406,119.81,replaces a forced sale
+2024-03-11,EG,BUY,149768.31,379.6700134277344,119.81,fills an empty slot
+2024-05-20,MPC,SELL,173334.55,176.0800018310547,138.67,quality failed 2 reviews in a row: trailing EPS down -39% on a year ago
+2024-05-20,AMCR,SELL,104387.69,50.349998474121094,83.51,quality failed 2 reviews in a row: trailing EPS down -31% on a year ago; interest cover 3.5x below 4.0x
+2024-05-20,VZ,SELL,137351.12,40.119998931884766,109.88,quality failed 2 reviews in a row: trailing EPS down -48% on a year ago; interest cover 3.8x below 4.0x
+2024-05-20,VRTX,SELL,56055.69,445.8699951171875,44.84,weight 6.7% drifted +37% from target 4.9%
+2024-05-20,LULU,BUY,150302.63,327.07000732421875,120.24,replaces a forced sale
+2024-05-20,PAYC,BUY,150302.63,180.2899932861328,120.24,replaces a forced sale
+2024-05-20,GL,BUY,150302.63,86.01000213623047,120.24,replaces a forced sale
+2024-08-20,EOG,SELL,125666.8,125.25,100.53,quality failed 2 reviews in a row: trailing EPS down -13% on a year ago
+2024-08-20,GE,SELL,192189.66,169.99000549316406,153.75,quality failed 2 reviews in a row: trailing EPS down -45% on a year ago
+2024-08-20,DXCM,BUY,151934.63,72.8499984741211,121.55,replaces a forced sale
+2024-08-20,ACGL,BUY,151934.63,102.80000305175781,121.55,replaces a forced sale
+2024-11-20,AVGO,SELL,191109.78,163.25,152.89,quality failed 2 reviews in a row: trailing EPS down -65% on a year ago; interest cover 3.8x below 4.0x
+2024-11-20,KHC,SELL,113794.93,30.8799991607666,91.04,quality failed 2 reviews in a row: trailing EPS down -54% on a year ago; interest cover 3.3x below 4.0x
+2024-11-20,MCHP,SELL,96153.57,65.12000274658203,76.92,quality failed 2 reviews in a row: trailing EPS down -68% on a year ago
+2024-11-20,LDOS,BUY,162227.46,162.14999389648438,129.78,replaces a forced sale
+2024-11-20,AOS,BUY,162227.46,71.75,129.78,replaces a forced sale
+2024-11-20,ULTA,BUY,162227.46,343.260009765625,129.78,replaces a forced sale
+2025-03-10,CVS,SELL,124475.61,65.2300033569336,99.58,quality failed 2 reviews in a row: trailing EPS down -43% on a year ago; interest cover 2.9x below 4.0x
+2025-03-10,JNJ,SELL,160775.83,167.6999969482422,128.62,quality failed 2 reviews in a row: trailing EPS down -55% on a year ago
+2025-03-10,OMC,SELL,118523.04,85.51000213623047,94.82,"swapped for TPL (score 0.40 vs 0.74, hurdle 0.15)"
+2025-03-10,GL,SELL,56991.72,122.58000183105469,45.59,weight 6.7% drifted +36% from target 4.9%
+2025-03-10,NVDA,BUY,158799.85,106.9800033569336,127.04,replaces a forced sale
+2025-03-10,SNPS,BUY,158799.85,429.8500061035156,127.04,replaces a forced sale
+2025-03-10,TPL,BUY,158799.85,443.75665283203125,127.04,swap for OMC
+2025-05-20,VRTX,SELL,150744.23,447.17999267578125,120.6,quality failed 2 reviews in a row: trailing EPS down -131% on a year ago; interest cover -32.0x below 4.0x
+2025-05-20,EG,SELL,140641.24,347.510009765625,112.51,quality failed 2 reviews in a row: trailing EPS down -71% on a year ago; return on equity 6% below 10%
+2025-05-20,CPAY,SELL,206825.64,340.8299865722656,165.46,"swapped for MET (score 0.46 vs 0.70, hurdle 0.15)"
+2025-05-20,RL,SELL,68969.95,280.20001220703125,55.18,weight 6.9% drifted +40% from target 4.9%
+2025-05-20,CMCSA,BUY,63826.36,33.355201721191406,51.06,weight 3.1% drifted -37% from target 4.9%
+2025-05-20,ADBE,BUY,171078.21,417.6099853515625,136.86,replaces a forced sale
+2025-05-20,LRCX,BUY,171078.21,84.29000091552734,136.86,replaces a forced sale
+2025-05-20,MET,BUY,171078.21,80.33000183105469,136.86,swap for CPAY
+2025-08-20,PAYC,SELL,190969.27,226.9499969482422,152.78,quality failed 2 reviews in a row: trailing EPS down -11% on a year ago
+2025-08-20,DXCM,SELL,170329.47,81.66999816894531,136.26,quality failed 2 reviews in a row: trailing EPS down -11% on a year ago
+2025-08-20,ACGL,SELL,144299.42,92.83999633789062,115.44,quality failed 2 reviews in a row: trailing EPS down -32% on a year ago
+2025-08-20,ACN,BUY,173330.13,255.0500030517578,138.66,replaces a forced sale
+2025-08-20,PGR,BUY,173330.13,252.67999267578125,138.66,replaces a forced sale
+2025-08-20,NWSA,BUY,173330.13,29.610000610351562,138.66,replaces a forced sale
+2026-03-10,TPL,SELL,187505.51,520.760009765625,150.0,valuation full: P/E near the top of its 5-year range
+2026-03-10,GL,SELL,186655.43,142.91000366210938,149.32,"swapped for DXCM (score 0.45 vs 0.78, hurdle 0.15)"
+2026-03-10,LDOS,SELL,174809.24,172.50999450683594,139.85,"swapped for CI (score 0.46 vs 0.74, hurdle 0.15)"
+2026-03-10,ULTA,SELL,121863.51,647.22998046875,97.49,weight 8.1% drifted +66% from target 4.9%
+2026-03-10,NVDA,SELL,90322.79,184.77000427246094,72.26,weight 7.3% drifted +49% from target 4.9%
+2026-03-10,LRCX,SELL,256017.12,215.22999572753906,204.81,weight 11.7% drifted +139% from target 4.9%
+2026-03-10,PYPL,BUY,85973.49,45.02000045776367,68.78,weight 2.6% drifted -47% from target 4.9%
+2026-03-10,LULU,BUY,107540.93,166.42999267578125,86.03,weight 2.0% drifted -58% from target 4.9%
+2026-03-10,ADBE,BUY,71312.8,275.1300048828125,57.05,weight 3.0% drifted -39% from target 4.9%
+2026-03-10,ALL,BUY,184022.62,207.5,147.22,fills an empty slot
+2026-03-10,DXCM,BUY,184022.62,67.79000091552734,147.22,swap for GL
+2026-03-10,CI,BUY,184022.62,262.44000244140625,147.22,swap for LDOS
+2026-05-20,SNPS,SELL,184320.13,498.92999267578125,147.46,quality failed 2 reviews in a row: trailing EPS down -52% on a year ago; interest cover 1.4x below 4.0x
+2026-05-20,MET,SELL,180998.25,82.51000213623047,144.8,quality failed 2 reviews in a row: trailing EPS down -13% on a year ago
+2026-05-20,LRCX,SELL,249738.28,292.0899963378906,199.79,valuation full: P/E near the top of its 5-year range
+2026-05-20,ULTA,SELL,140205.55,493.1199951171875,112.16,"swapped for CRM (score 0.46 vs 0.71, hurdle 0.15)"
+2026-05-20,AOS,SELL,132185.79,56.68000030517578,105.75,"swapped for AMP (score 0.50 vs 0.67, hurdle 0.15)"
+2026-05-20,MAR,SELL,88839.56,369.75,71.07,weight 7.3% drifted +48% from target 4.9%
+2026-05-20,PTC,BUY,184422.54,147.9600067138672,147.54,replaces a forced sale
+2026-05-20,VEEV,BUY,184422.54,164.9600067138672,147.54,replaces a forced sale
+2026-05-20,WTW,BUY,184422.54,254.0500030517578,147.54,fills an empty slot
+2026-05-20,CRM,BUY,184422.54,180.10000610351562,147.54,swap for ULTA
+2026-05-20,AMP,BUY,184422.54,457.2699890136719,147.54,swap for AOS
+2026-11-20,CMCSA,SELL,137226.3,24.899999618530273,109.78,quality failed 2 reviews in a row: trailing EPS down -47% on a year ago
+2026-11-20,LULU,SELL,113467.54,102.62000274658203,90.77,quality failed 2 reviews in a row: trailing EPS down -17% on a year ago
+2026-11-20,NWSA,SELL,148249.08,25.049999237060547,118.6,quality failed 2 reviews in a row: trailing EPS down -46% on a year ago
+2026-11-20,CVS,BUY,198826.6,80.83999633789062,159.06,replaces a forced sale
+2026-11-20,MPC,BUY,198826.6,367.19000244140625,159.06,replaces a forced sale
+2026-11-20,VRT,BUY,198826.6,166.24000549316406,159.06,replaces a forced sale

@@ -1,0 +1,194 @@
+ticker,name,sector,cik
+AABA,AABA,Unknown,
+AAL,"American Airlines Group, Inc.",Industrials,6201
+AAP,Advance Auto Parts Inc.,Consumer Discretionary,1158449
+ABMD,ABMD,Unknown,
+ADS,ADS,Unknown,
+AES,The AES Corporation,Utilities,
+AET,AET,Unknown,
+AGN,AGN,Unknown,
+AIV,Apartment Investment and Manage,Real Estate,922864
+ALK,"Alaska Air Group, Inc.",Industrials,766421
+ALXN,ALXN,Unknown,
+AMG,"Affiliated Managers Group, Inc.",Financials,1004434
+AMTM,"Amentum Holdings, Inc.",Industrials,2011286
+AN,"AutoNation, Inc.",Consumer Discretionary,350698
+ANDV,ANDV,Unknown,
+ANSS,Leverage Shares 1X Short Anthro,Unknown,
+APC,ARKO Petroleum Corp.,Energy,2080921
+ATVI,ATVI,Unknown,
+AVB,"AvalonBay Communities, Inc.",Real Estate,
+AYI,Acuity Inc.,Industrials,1144215
+BBBY,"Bed Bath & Beyond, Inc.",Unknown,
+BBWI,"Bath & Body Works, Inc.",Consumer Discretionary,701985
+BCR,BCR,Unknown,
+BHF,"Brighthouse Financial, Inc.",Financials,1685040
+BIO,"Bio-Rad Laboratories, Inc.",Health Care,12208
+BLDR,"Builders FirstSource, Inc.",Industrials,1316835
+BWA,BorgWarner Inc.,Consumer Discretionary,908255
+CA,CA,Unknown,
+CAG,"ConAgra Brands, Inc.",Consumer Staples,23217
+CE,Celanese Corporation,Materials,1306830
+CELG,CELG,Unknown,
+CERN,CERN,Unknown,
+CHK,CHK,Unknown,
+CMA,CMA,Unknown,
+COL,COL,Unknown,
+COTY,Coty Inc.,Consumer Staples,1024305
+CPB,The Campbell's Company,Consumer Staples,16732
+CPRI,Capri Holdings Limited,Consumer Discretionary,1530721
+CSRA,Cohen & Steers Real Assets Acti,Unknown,
+CTLT,CTLT,Unknown,
+CTRA,CTRA,Unknown,
+CTVA,"Corteva, Inc.",Materials,1755672
+CTXS,CTXS,Unknown,
+CXO,CXO,Unknown,
+CZR,"Caesars Entertainment, Inc.",Consumer Discretionary,1590895
+DAY,DAY,Unknown,
+DFS,DFS,Unknown,
+DISCK,DISCK,Unknown,
+DISH,DISH,Unknown,
+DNB,DNB,Unknown,
+DRE,DRE,Unknown,
+DXC,DXC Technology Company,Information Technology,1688568
+EA,Electronic Arts Inc.,Communication Services,
+EMN,Eastman Chemical Company,Materials,915389
+ENDP,ENDP,Unknown,
+ENPH,"Enphase Energy, Inc.",Information Technology,1463101
+EPAM,"EPAM Systems, Inc.",Information Technology,1352010
+EQR,Equity Residential,Real Estate,
+ESRX,ESRX,Unknown,
+ETFC,ETFC,Unknown,
+ETSY,"Etsy, Inc.",Consumer Discretionary,1370637
+EVHC,EVHC,Unknown,
+FBHS,FBHS,Unknown,
+FL,FL,Unknown,
+FLIR,FLIR,Unknown,
+FLR,Fluor Corporation,Industrials,1124198
+FLS,Flowserve Corporation,Industrials,30625
+FMC,FMC Corporation,Materials,37785
+FRC,FRC,Unknown,
+FTI,TechnipFMC plc,Energy,1681459
+FTR,FTR,Unknown,
+GGP,GGP,Unknown,
+GPS,GPS,Unknown,
+GT,The Goodyear Tire & Rubber Comp,Consumer Discretionary,42582
+HAR,HAR,Unknown,
+HBI,HBI,Unknown,
+HES,HES,Unknown,
+HFC,HFC,Unknown,
+HOG,"Harley-Davidson, Inc.",Consumer Discretionary,793952
+HOLX,HOLX,Unknown,
+HP,"Helmerich & Payne, Inc.",Energy,46765
+HRB,"H&R Block, Inc.",Consumer Discretionary,12659
+INFO,Harbor PanAgora Dynamic Large C,Unknown,
+IPG,IPG,Unknown,
+IPGP,IPG Photonics Corporation,Information Technology,1111928
+JEF,Jefferies Financial Group Inc.,Financials,96223
+JNPR,JNPR,Unknown,
+JWN,JWN,Unknown,
+K,K,Unknown,
+KMX,CarMax Inc,Consumer Discretionary,1170010
+KORS,KORS,Unknown,
+KSS,Kohl's Corporation,Consumer Discretionary,885639
+KSU,KSU,Unknown,
+KVUE,Kenvue Inc.,Consumer Staples,
+LEG,"Leggett & Platt, Incorporated",Consumer Discretionary,
+LKQ,LKQ Corporation,Consumer Discretionary,1065696
+LLL,LLL,Unknown,
+LLTC,LLTC,Unknown,
+LNC,Lincoln National Corporation,Financials,59558
+LUMN,"Lumen Technologies, Inc.",Communication Services,18926
+LVLT,LVLT,Unknown,
+LW,"Lamb Weston Holdings, Inc.",Consumer Staples,1679273
+M,Macy's Inc,Consumer Discretionary,794367
+MAC,Macerich Company (The),Real Estate,912242
+MAT,"Mattel, Inc.",Consumer Discretionary,63276
+MHK,"Mohawk Industries, Inc.",Consumer Discretionary,851968
+MJN,MJN,Unknown,
+MKTX,"MarketAxess Holdings, Inc.",Financials,1278021
+MNK,MNK,Unknown,
+MOH,Molina Healthcare Inc,Health Care,1179929
+MON,MON,Unknown,
+MRO,MRO,Unknown,
+MTCH,"Match Group, Inc.",Communication Services,891103
+MUR,Murphy Oil Corporation,Energy,717423
+MXIM,MXIM,Unknown,
+MYL,MYL,Unknown,
+NAVI,"Navient Holdings, Inc.",Financials,2152623
+NBL,NBL,Unknown,
+NFX,Corgi NFLX 2x Daily ETF,Unknown,
+NKTR,Nektar Therapeutics,Health Care,906709
+NLSN,NLSN,Unknown,
+NOV,NOV Inc.,Energy,1021860
+NWL,Newell Brands Inc.,Consumer Staples,814453
+OGN,Organon & Co.,Health Care,1821825
+PARA,"Parabolic Technologies, Inc.",Information Technology,1826011
+PAYC,"Paycom Software, Inc.",Information Technology,1590955
+PBCT,PBCT,Unknown,
+PBI,Pitney Bowes Inc.,Industrials,78814
+PDCO,PDCO,Unknown,
+PENN,"PENN Entertainment, Inc.",Consumer Discretionary,921738
+POOL,Pool Corporation,Industrials,945841
+PRGO,Perrigo Company plc,Health Care,1585364
+PSKY,Paramount Skydance Corporation,Communication Services,
+PVH,PVH Corp.,Consumer Discretionary,78239
+PX,PX,Unknown,
+PXD,PXD,Unknown,
+QRVO,"Qorvo, Inc.",Information Technology,
+R,"Ryder System, Inc.",Industrials,85961
+RAI,RAI,Unknown,
+RHI,Robert Half Inc.,Industrials,315213
+RHT,RHT,Unknown,
+RIG,Transocean Ltd (Switzerland),Energy,1451505
+RRC,Range Resources Corporation,Energy,315852
+RTN,RTN,Unknown,
+SBNY,"Signature Bank (New York, NY)",Financials,
+SCG,SCG,Unknown,
+SE,Sea Limited,Consumer Discretionary,1703399
+SEDG,"SolarEdge Technologies, Inc.",Information Technology,1419612
+SEE,SEE,Unknown,
+SIG,Signet Jewelers Limited,Consumer Discretionary,832988
+SIVB,SIVB,Unknown,
+SLG,SL Green Realty Corp,Real Estate,1040971
+SNI,SNI,Unknown,
+SOLS,Solstice Advanced Materials Inc,Materials,2064953
+SPLS,PIMCO US Stocks PLUS Active Bon,Unknown,
+SRCL,SRCL,Unknown,
+STI,"Solidion Technology, Inc.",Industrials,1881551
+STJ,STJ,Unknown,
+SWN,SWN,Unknown,
+TAP,Molson Coors Beverage Company,Consumer Staples,24545
+TDC,Teradata Corporation,Information Technology,816761
+TECH,Bio-Techne Corp,Health Care,
+TFX,Teleflex Incorporated,Health Care,96943
+TGNA,TGNA,Unknown,
+TIF,TIF,Unknown,
+TRIP,"TripAdvisor, Inc.",Consumer Discretionary,1526520
+TSS,TSS,Unknown,
+TTD,"The Trade Desk, Inc.",Communication Services,1671933
+TWTR,TWTR,Unknown,
+TWX,TWX,Unknown,
+UA,"Under Armour, Inc.",Consumer Discretionary,1336917
+UAA,"Under Armour, Inc.",Consumer Discretionary,1336917
+UNM,Unum Group,Financials,5513
+URBN,"Urban Outfitters, Inc.",Consumer Discretionary,912615
+VAR,VAR,Unknown,
+VFC,V.F. Corporation,Consumer Discretionary,103379
+VIAB,VIAB,Unknown,
+VNO,Vornado Realty Trust,Real Estate,899689
+VNT,Vontier Corporation,Information Technology,1786842
+WBA,WBA,Unknown,
+WBD,"Warner Bros. Discovery, Inc. - ",Communication Services,
+WCG,WCG,Unknown,
+WFM,WFM,Unknown,
+WHR,Whirlpool Corporation,Consumer Discretionary,106640
+WRK,WRK,Unknown,
+WU,Western Union Company (The),Financials,1365135
+WYND,WYND,Unknown,
+XEC,XEC,Unknown,
+XL,XL,Unknown,
+XLNX,XLNX,Unknown,
+XRAY,DENTSPLY SIRONA Inc.,Health Care,818479
+XRX,Xerox Holdings Corporation,Industrials,1770450
+ZION,Zions Bancorporation N.A.,Financials,109380

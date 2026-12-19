@@ -1,7 +1,10 @@
 {
   "market": "us",
-  "run_at_utc": "2026-12-19 01:39",
-  "days_booked": [],
+  "run_at_utc": "2026-12-19 10:04",
+  "days_booked": [
+    "2026-12-18"
+  ],
   "ok": true,
-  "message": "nothing new to book (market closed or already up to date)"
+  "nav": 1042032.93,
+  "next_review": "2027-03-10"
 }

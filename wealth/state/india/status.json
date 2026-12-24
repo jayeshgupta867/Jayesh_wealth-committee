@@ -1,15 +1,7 @@
 {
   "market": "india",
-  "run_at_utc": "2026-12-24 11:29",
-  "days_booked": [
-    "2026-12-24"
-  ],
+  "run_at_utc": "2026-12-24 17:56",
+  "days_booked": [],
   "ok": true,
-  "stale_marks": {
-    "2026-12-24": [
-      "HINDUNILVR.NS"
-    ]
-  },
-  "nav": 9715231.5,
-  "next_review": "2027-02-20"
+  "message": "nothing new to book (market closed or already up to date)"
 }

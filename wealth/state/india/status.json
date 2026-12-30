@@ -1,15 +1,7 @@
 {
   "market": "india",
-  "run_at_utc": "2026-12-30 11:54",
-  "days_booked": [
-    "2026-12-30"
-  ],
+  "run_at_utc": "2026-12-30 18:42",
+  "days_booked": [],
   "ok": true,
-  "stale_marks": {
-    "2026-12-30": [
-      "DABUR.NS"
-    ]
-  },
-  "nav": 9572433.47,
-  "next_review": "2027-02-20"
+  "message": "nothing new to book (market closed or already up to date)"
 }

@@ -1,15 +1,7 @@
 {
   "market": "us",
-  "run_at_utc": "2026-12-31 03:02",
-  "days_booked": [
-    "2026-12-30"
-  ],
+  "run_at_utc": "2026-12-31 12:21",
+  "days_booked": [],
   "ok": true,
-  "stale_marks": {
-    "2026-12-30": [
-      "OXY"
-    ]
-  },
-  "nav": 1041954.58,
-  "next_review": "2027-03-10"
+  "message": "nothing new to book (market closed or already up to date)"
 }

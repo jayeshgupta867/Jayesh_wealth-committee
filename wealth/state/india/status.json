@@ -1,7 +1,10 @@
 {
   "market": "india",
-  "run_at_utc": "2026-12-30 18:42",
-  "days_booked": [],
+  "run_at_utc": "2026-12-31 12:21",
+  "days_booked": [
+    "2026-12-31"
+  ],
   "ok": true,
-  "message": "nothing new to book (market closed or already up to date)"
+  "nav": 9642444.08,
+  "next_review": "2027-02-20"
 }

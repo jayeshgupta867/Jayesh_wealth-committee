@@ -1,7 +1,5 @@
 {
   "market": "india",
-  "run_at_utc": "2027-01-01 19:01",
-  "days_booked": [],
-  "ok": true,
-  "message": "nothing new to book (market closed or already up to date)"
+  "ok": false,
+  "message": "no run: benchmark ^CNX100 missing on the latest date"
 }
